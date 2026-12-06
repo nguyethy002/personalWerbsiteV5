@@ -1,0 +1,33 @@
+@use "../general" as *
+
+.blog-post
+  @apply w-full max-w-3xl mx-auto
+  @apply pb-24
+  @screen lg
+    @apply pb-8
+
+  .blog-post-back
+    @apply mb-8 p-0
+    @apply bg-transparent border-none cursor-pointer
+    @apply text-base font-semibold text-green-700
+    &:hover
+      @apply text-green-900 underline
+
+  .blog-post-error
+    @apply text-red-600 font-medium
+
+  article
+    h1
+      @apply text-3xl font-bold text-green-700 leading-tight
+      @screen lg
+        @apply text-4xl
+
+    .blog-post-date
+      @apply mt-3 mb-8 pb-6
+      @apply text-sm font-medium text-yellow-700
+      @apply border-b border-orange-300
+
+    .blog-post-body
+      @apply text-lg font-normal text-yellow-950 leading-relaxed
+      white-space: pre-wrap
+      overflow-wrap: anywhere

@@ -1,15 +1,19 @@
 @use "/src/styles/general" as *
 
 .home-container
-  // @extend .common-spacing
   @apply text-yellow-700
-  @apply p-4
+  @apply p-4 w-full
   h1
     @extend .common-h1
+    @apply mb-0
   h2
     @extend .common-h2
+    @apply leading-tight
   p
-    @extend .common-text
+    @apply text-lg font-medium text-yellow-800
+    @apply mt-6 max-w-xl
+    @screen lg
+      @apply text-xl
   .home
     @apply flex flex-col-reverse
     @apply justify-center items-center
@@ -19,25 +23,27 @@
       @apply justify-around items-center
     .content
       @apply flex flex-col
-      @apply justify-center
+      @apply justify-center items-center
       @apply text-center
       @apply h-full
       @screen lg
-        @apply text-left
-      .type-writer
-        @apply leading-loose
-      .name,h2
-        @apply flex flex-row
+        @apply text-left items-start
+      .name
+        @apply flex flex-row flex-wrap justify-center
+        @apply gap-x-3 mb-4
+        @screen lg
+          @apply justify-start
         h1:nth-child(2)
           @apply text-green-700
-          @apply mx-1
-        @apply overflow-hidden
-        @apply border-r-2 border-solid
-        animation: typing 2s steps(40, end), blink-caret .5s step-end infinite
-        @apply whitespace-nowrap
-        @apply duration-500
-      h2
-        max-width: fit-content
+      // Typewriter effect only where the line has room to stay on one line
+      @screen lg
+        .name, h2
+          @apply overflow-hidden whitespace-nowrap
+          @apply border-r-2 border-solid
+          @apply pr-1 pb-2
+          line-height: 1.25
+          max-width: fit-content
+          animation: typing 2s steps(40, end), blink-caret .5s step-end infinite
 
       @keyframes typing
         from

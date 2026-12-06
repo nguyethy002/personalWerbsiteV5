@@ -48,8 +48,9 @@ const Dashboard = () => {
       <div className="intro">
         <div className="intro-content">
           <h1>Thy Nguyen</h1>
-          <p>22</p>
-          <p>Web developer</p>
+          <p>27</p>
+          <p>Software engineer &amp; biophile</p>
+          <p>Coder · Guitarist · Nature lover · Artist</p>
         </div>
       </div>
       <div className="dashboard-wrapper">

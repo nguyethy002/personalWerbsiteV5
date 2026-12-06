@@ -2,11 +2,12 @@
 
 .blog-container
   @extend .common-spacing
+  @apply w-full
   h1
     @extend .common-h1
 
 .blog-list
-  @apply list-none p-0
+  @apply list-none p-0 w-full
   @apply grid grid-cols-1 gap-6
   @screen md
     @apply grid-cols-2
@@ -14,26 +15,34 @@
     @apply grid-cols-3
 
 .blog-card
-  @apply bg-orange-400 p-4 rounded-xl overflow-hidden cursor-pointer
-  @apply max-h-[120px] w-full transition-all duration-300 ease-in-out
-  @apply hover:shadow-lg hover:max-h-[300px]
+  @apply flex flex-col
+  @apply bg-orange-300 rounded-xl overflow-hidden
+  @apply transition-all duration-200 ease-out
+  &:hover
+    @apply shadow-lg
+    transform: translateY(-3px)
 
   a
-    @apply no-underline text-inherit
+    @apply flex flex-col flex-grow
+    @apply p-5 no-underline text-inherit
 
   h3
-    @apply text-lg font-semibold mb-2
+    @apply text-xl font-semibold text-yellow-900 leading-snug mb-3
 
-  .blog-content
-    p
-      @apply m-0 overflow-hidden
-      display: -webkit-box
-      -webkit-line-clamp: 4
-      -webkit-box-orient: vertical
-      @apply transition-all duration-300
+  .blog-excerpt
+    @apply text-base text-yellow-800 leading-relaxed m-0
+    @apply overflow-hidden
+    display: -webkit-box
+    -webkit-line-clamp: 3
+    -webkit-box-orient: vertical
 
-    .blog-card:hover &
-      -webkit-line-clamp: unset
+  .blog-meta
+    @apply flex justify-between items-center
+    @apply mt-auto pt-4
+    @apply text-sm font-medium text-green-700
 
-  button
-    @apply mt-2 text-sm bg-red-500 text-white px-2 py-1 rounded
+  .blog-delete
+    @apply mx-5 mb-4 self-start
+    @apply text-sm bg-red-500 text-white px-3 py-1 rounded-md
+    &:hover
+      @apply bg-red-600

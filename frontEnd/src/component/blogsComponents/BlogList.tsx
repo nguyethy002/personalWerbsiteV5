@@ -47,17 +47,35 @@ const BlogList: React.FC = () => {
         <LoadingBar />
       ) : (
         <ul className="blog-list">
-          {posts.map((post) => (
+          {[...posts]
+            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+            .map((post) => (
             <li key={post._id} className="blog-card">
               <Link to={`/blog/${post._id}`}>
                 <h3>{post.title}</h3>
-                <div className="blog-content">
-                  <p>{post.content}</p>
-                  <small>{new Date(post.date).toLocaleDateString()}</small>
+                <p className="blog-excerpt">{post.content.replace(/\s+/g, " ").trim()}</p>
+                <div className="blog-meta">
+                  <span>
+                    {new Date(post.date).toLocaleDateString(undefined, {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </span>
+                  <span>Read more →</span>
                 </div>
               </Link>
               {isAdmin && (
-                <button onClick={() => deletePost(post._id)}>Delete</button>
+                <button
+                  className="blog-delete"
+                  onClick={() => {
+                    if (window.confirm(`Delete "${post.title}"? This also removes it from the live site.`)) {
+                      deletePost(post._id);
+                    }
+                  }}
+                >
+                  Delete
+                </button>
               )}
             </li>
           ))}

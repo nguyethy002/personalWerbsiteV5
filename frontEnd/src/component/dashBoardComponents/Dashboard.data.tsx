@@ -1,12 +1,12 @@
 export const hobbieGraph = {
-  labels: ["Swimming", "Playing guitar", "Drawing"],
+  labels: ["Playing guitar", "Nature", "Art"],
   datasets: [
     {
-      label: "My First Dataset",
-      data: [20, 40, 40],
+      label: "Hobbies",
+      data: [35, 35, 30],
       backgroundColor: [
-        "rgba(191, 219, 254)",
         "rgba(221, 214, 254)",
+        "rgba(187, 247, 208)",
         "rgba(254, 202, 202)",
       ],
       borderColor: "rgba(4, 120, 87,0.5)",
@@ -19,7 +19,7 @@ export const academicList = [
     title: "Education",
     content: (
       <div>
-        <h3>Portland State Uni</h3>
+        <h3>Portland State University</h3>
         <p>Major: Computer Science.</p>
         <p>
           Relevant Coursework: Full-Stack, Database, Algorithm, Programing

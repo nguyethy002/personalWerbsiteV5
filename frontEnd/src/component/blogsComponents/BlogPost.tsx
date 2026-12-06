@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
 import LoadingBar from "../globalComponents/LoadingBar";
+import "../../styles/blogs/BlogPost.sass";
 
 interface Post {
   _id: string;
@@ -60,41 +61,26 @@ const BlogPost: React.FC = () => {
   const handleBack = () => navigate("/blog");
 
   return (
-    <div style={{ maxWidth: "800px", margin: "0 auto", padding: "20px" }}>
-      <button
-        onClick={handleBack}
-        style={{
-          padding: "8px 16px",
-          marginBottom: "20px",
-          cursor: "pointer",
-          backgroundColor: "#f97216",
-          color: "white",
-          border: "none",
-          borderRadius: "4px",
-        }}
-      >
-        Back to Blog List
+    <div className="blog-post">
+      <button className="blog-post-back" onClick={handleBack}>
+        ← All posts
       </button>
 
       {loading && <LoadingBar />}
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <p className="blog-post-error">{error}</p>}
 
       {!loading && post && (
         <article>
-          <h1 style={{ fontSize: "2em", marginBottom: "16px" }}>{post.title}</h1>
-          <p style={{ color: "#666", marginBottom: "24px" }}>
-            {new Date(post.date).toLocaleDateString()}
+          <h1>{post.title}</h1>
+          <p className="blog-post-date">
+            {new Date(post.date).toLocaleDateString(undefined, {
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })}
           </p>
-          <div
-            style={{
-              whiteSpace: "pre-wrap",
-              lineHeight: "1.6",
-              fontSize: "1.1em",
-            }}
-          >
-            {post.content}
-          </div>
+          <div className="blog-post-body">{post.content}</div>
         </article>
       )}
     </div>
