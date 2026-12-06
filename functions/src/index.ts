@@ -37,7 +37,7 @@ app.use(express.json());
 
 // ✅ MongoDB connection
 mongoose
-  .connect("mongodb+srv://minhthy0120032003:498yNSz6nnFHdWmp@cluster0.ohtbnqy.mongodb.net/blog?retryWrites=true&w=majority&appName=Cluster0")
+  .connect(process.env.MONGODB_URI as string)
   .then(() => console.log("✅ Connected to MongoDB"))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 

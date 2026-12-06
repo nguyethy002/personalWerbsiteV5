@@ -60,7 +60,7 @@ app.use((0, cors_1.default)({
 app.use(express_1.default.json());
 // Connect to MongoDB
 mongoose_1.default
-    .connect("mongodb://localhost:27017/blog")
+    .connect(process.env.MONGODB_URI || "mongodb://localhost:27017/blog")
     .then(() => console.log("✅ Connected to MongoDB"))
     .catch((err) => console.error("❌ Error connecting to MongoDB:", err));
 // Define Blog Schema and Model (Mongoose auto-generates _id as ObjectId)
@@ -145,5 +145,5 @@ app.use((err, req, res, next) => {
 });
 // Start the server
 app.listen(port, () => {
-    console.log(`🚀 Server running at http://localhost:${port}`);
+    console.log(`Server running at http://localhost:${port}`);
 });

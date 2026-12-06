@@ -16,7 +16,7 @@ app.use(express.json());
 
 // Connect to MongoDB
 mongoose
-  .connect("mongodb://localhost:27017/blog")
+  .connect(process.env.MONGODB_URI || "mongodb://localhost:27017/blog")
   .then(() => console.log("✅ Connected to MongoDB"))
   .catch((err) => console.error("❌ Error connecting to MongoDB:", err));
 
@@ -108,4 +108,9 @@ app.get("/api/posts/:id", async (req: Request, res: Response): Promise<Response>
 app.use((err: any, req: Request, res: Response, next: any) => {
   console.error("Unexpected error:", err.stack);
   res.status(500).send("Something broke!");
+});
+
+// Start the server
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
 });
