@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import Icon from "./Icon"; // Adjust the path to where your Icon component is located
 import "../styles/Sidebar.sass";
-import { Logo } from "../assets";
+import { LogoAnimated as Logo } from "../assets";
 
 // Define the navigation items with correct FontAwesome icon styles
 const NAV_ITEMS: { to: string; label: string; icon: [string, string] }[] = [
