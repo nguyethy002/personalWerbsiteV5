@@ -111,11 +111,16 @@ const Gallery = () => {
           {ARTWORKS.map((art, i) => (
             <li key={art.file} className="exhibit" style={{ animationDelay: `${i * 90}ms` }}>
               {art.scan ? (
-                <RobotVision src={art.src} alt={art.title} scan={art.scan} onExpand={() => setOpen(i)} />
+                <RobotVision src={art.src} alt={art.title} scan={art.scan} focus={art.focus} onExpand={() => setOpen(i)} />
               ) : (
                 <button className={`art-frame frame-${art.frame}`} onClick={() => setOpen(i)} aria-label={`View ${art.title}`}>
                   <span className="art-mat">
-                    <img src={art.src} alt={art.title} loading="lazy" />
+                    <img
+                      src={art.src}
+                      alt={art.title}
+                      loading="lazy"
+                      style={{ objectPosition: art.focus ? `${art.focus[0]}% ${art.focus[1]}%` : undefined }}
+                    />
                   </span>
                 </button>
               )}

@@ -9,6 +9,7 @@ export type ArtLabel = {
   place?: string; // where it was made or taken
   note?: string; // a sentence or two about the piece
   frame?: "wood" | "black" | "white" | "gold";
+  focus?: [number, number]; // which part to keep when the frame crops it, % [x, y] (default center)
   scan?: RobotScan; // show the piece through the animated robot-vision scanner
 };
 
@@ -49,6 +50,7 @@ export const LABELS: Record<string, ArtLabel> = {
     place: "Gentle Monster flagship store, Seoul, Korea",
     note: "Peace sign for the giant robot.",
     frame: "black",
+    focus: [50, 75],
     scan: {
       unit: "ROBOT-VISION v2.7",
       detections: [
@@ -63,7 +65,7 @@ export const LABELS: Record<string, ArtLabel> = {
         from: [37.5, 50.5],
         to: [52, 33],
         cmdAt: [4, 62],
-        replyAt: [42, 9],
+        replyAt: [42, 26],
         part: {
           clip: "33% 22%, 45% 20.5%, 60% 21%, 70% 24%, 72.5% 31%, 71% 39%, 62% 42.5%, 45% 42.5%, 35% 40%, 31.5% 31%",
           origin: [52, 42],
@@ -79,6 +81,7 @@ export const LABELS: Record<string, ArtLabel> = {
     place: "New York, NY",
     note: "Sitting still while a robot arm rakes slow circles into the sand.",
     frame: "white",
+    focus: [100, 50],
     scan: {
       unit: "ROBOT-VISION v2.7",
       reveal: "ripple",
@@ -93,7 +96,7 @@ export const LABELS: Record<string, ArtLabel> = {
         reply: "on it, director ◯",
         from: [39.5, 50],
         to: [80, 39],
-        cmdAt: [3, 27],
+        cmdAt: [13, 27],
         replyAt: [36, 16],
         part: {
           clip: "69% 50%, 70% 44%, 73% 37%, 78% 34%, 83% 35.5%, 88% 42%, 94% 48%, 99% 52%, 99.5% 64%, 95% 64.5%, 92% 55%, 86% 49%, 80% 45%, 77% 52%",

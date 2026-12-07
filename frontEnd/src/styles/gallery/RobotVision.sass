@@ -25,8 +25,11 @@ $panel: #0b1517
 .rv-screen
   @apply relative overflow-hidden rounded-md
   background: #000
+  aspect-ratio: 2 / 3
+  .rv-stage
+    @apply absolute
   .rv-photo
-    @apply block w-full h-auto
+    @apply block w-full h-full
     transition: filter 0.4s
 
 .rv-on .rv-photo

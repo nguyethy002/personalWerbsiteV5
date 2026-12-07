@@ -59,21 +59,36 @@ const DirectorScene = ({ d, delay }: { d: Direction; delay: number }) => {
 const SCAN_MS = 1800;
 const LOCK_GAP_MS = 650;
 
+// Every piece on the wall uses this frame shape (width / height), so they line up
+export const FRAME_RATIO = 2 / 3;
+
 const RobotVision = ({
   src,
   alt,
   scan,
+  focus,
   onExpand,
 }: {
   src: string;
   alt: string;
   scan: RobotScan;
+  focus?: [number, number]; // which part of the photo to keep when cropping, % [x, y]
   onExpand: () => void;
 }) => {
   const [on, setOn] = useState(true);
   const [run, setRun] = useState(0); // bump to replay the scan
   const ripple = scan.reveal === "ripple";
   const origin = scan.origin ?? [50, 50];
+
+  // Fit the photo's stage to cover the shared frame, cropping around `focus`
+  const [ratio, setRatio] = useState(FRAME_RATIO);
+  const [fx, fy] = (focus ?? [50, 50]).map((n) => n / 100);
+  const stageStyle: React.CSSProperties =
+    ratio < FRAME_RATIO
+      ? // taller than the frame: full width, crop top/bottom
+        { width: "100%", height: `${(FRAME_RATIO / ratio) * 100}%`, left: 0, top: `${(1 - FRAME_RATIO / ratio) * fy * 100}%` }
+      : // wider than the frame: full height, crop the sides
+        { height: "100%", width: `${(ratio / FRAME_RATIO) * 100}%`, top: 0, left: `${(1 - ratio / FRAME_RATIO) * fx * 100}%` };
 
   const lockAt = (i: number) => SCAN_MS + 200 + i * LOCK_GAP_MS;
   const direct = scan.direct;
@@ -93,12 +108,20 @@ const RobotVision = ({
         {on && <span className="rv-rec">● REC</span>}
       </div>
 
-      <div
-        className={`rv-screen ${ripple ? "rv-ripple" : ""}`}
-        key={run}
-        style={{ "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as React.CSSProperties}
-      >
-        <img className="rv-photo" src={src} alt={alt} loading="lazy" />
+      <div className={`rv-screen ${ripple ? "rv-ripple" : ""}`} key={run}>
+        {/* The stage keeps the photo's own shape, so every % position below
+            stays on target; the screen crops it to the shared frame shape. */}
+        <div
+          className="rv-stage"
+          style={{ ...stageStyle, "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as React.CSSProperties}
+        >
+        <img
+          className="rv-photo"
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+        />
         {on && direct && (
           // A blurred "clean plate" hides the original part, then a sharp copy of
           // just that part moves on top of it.
@@ -151,6 +174,11 @@ const RobotVision = ({
               </div>
             ))}
             {direct && <DirectorScene d={direct} delay={directAt} />}
+          </div>
+        )}
+        </div>
+        {on && (
+          <div className="rv-hud" aria-hidden="true">
             <span className="rv-corner tl" />
             <span className="rv-corner tr" />
             <span className="rv-corner bl" />
