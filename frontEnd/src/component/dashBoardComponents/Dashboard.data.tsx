@@ -1,11 +1,12 @@
 export const hobbieGraph = {
-  labels: ["Playing guitar", "Nature", "Art"],
+  labels: ["Playing guitar", "Gaming", "Nature", "Art"],
   datasets: [
     {
       label: "Hobbies",
-      data: [35, 35, 30],
+      data: [30, 20, 25, 25],
       backgroundColor: [
         "rgba(221, 214, 254)",
+        "rgba(191, 219, 254)",
         "rgba(187, 247, 208)",
         "rgba(254, 202, 202)",
       ],

@@ -51,7 +51,7 @@ const Dashboard = () => {
           <h1>Thy Nguyen</h1>
           <p>27</p>
           <p>Software engineer &amp; biophile</p>
-          <p>Coder · Guitarist · Nature lover · Artist</p>
+          <p>Coder · Guitarist · Gamer · Nature lover · Artist</p>
         </div>
       </div>
       <div className="dashboard-wrapper">
