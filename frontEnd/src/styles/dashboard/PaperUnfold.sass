@@ -1,0 +1,34 @@
+.paper-unfold
+  @apply relative inline-block
+  .paper-unfold-defs
+    @apply absolute w-0 h-0 overflow-hidden
+  img
+    @apply block
+    transform-origin: 50% 55%
+    animation: paper-unfold var(--paper-duration, 2.2s) cubic-bezier(.3, .7, .2, 1) both
+
+// Ball tumbles in, then opens up and untwists into the flat photo
+@keyframes paper-unfold
+  0%
+    transform: translateY(-40px) scale(.12, .14) rotate(-160deg)
+    clip-path: polygon(50% 22%, 63% 26%, 74% 34%, 77% 50%, 72% 63%, 62% 74%, 49% 78%, 36% 73%, 27% 64%, 23% 49%, 28% 35%, 38% 27%)
+    opacity: 0
+  12%
+    opacity: 1
+  30%
+    transform: translateY(0) scale(.2, .22) rotate(-40deg)
+    clip-path: polygon(50% 22%, 63% 26%, 74% 34%, 77% 50%, 72% 63%, 62% 74%, 49% 78%, 36% 73%, 27% 64%, 23% 49%, 28% 35%, 38% 27%)
+  60%
+    transform: scale(.75, .7) rotate(6deg)
+    clip-path: polygon(50% 6%, 72% 12%, 90% 26%, 95% 50%, 90% 72%, 74% 89%, 50% 95%, 27% 88%, 10% 72%, 5% 50%, 11% 27%, 29% 11%)
+  85%
+    transform: scale(1.02) rotate(-1deg)
+    clip-path: polygon(50% -30%, 100% -30%, 130% 0%, 130% 50%, 130% 100%, 100% 130%, 50% 130%, 0% 130%, -30% 100%, -30% 50%, -30% 0%, 0% -30%)
+  100%
+    transform: none
+    clip-path: polygon(50% -30%, 100% -30%, 130% 0%, 130% 50%, 130% 100%, 100% 130%, 50% 130%, 0% 130%, -30% 100%, -30% 50%, -30% 0%, 0% -30%)
+
+@media (prefers-reduced-motion: reduce)
+  .paper-unfold img
+    animation: none
+    filter: none !important

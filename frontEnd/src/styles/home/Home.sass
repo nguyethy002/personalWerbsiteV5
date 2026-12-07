@@ -28,22 +28,34 @@
       @apply h-full
       @screen lg
         @apply text-left items-start
+        // Fixed width so the block never shifts while fonts load or text types
+        @apply w-full max-w-5xl
       .name
-        @apply flex flex-row flex-wrap justify-center
-        @apply gap-x-3 mb-4
-        @screen lg
-          @apply justify-start
+        @apply mb-4
+        .typed
+          @apply flex flex-row flex-wrap justify-center
+          // A word space that scales with the heading size
+          h1:first-child
+            margin-right: 0.28em
+          @screen lg
+            @apply justify-start
         h1:nth-child(2)
           @apply text-green-700
-      // Typewriter effect only where the line has room to stay on one line
+      // Typewriter effect only where the line has room to stay on one line.
+      // The outer element keeps the full text width the whole time; only the
+      // inner .typed layer is revealed, so nothing around it moves.
       @screen lg
         .name, h2
-          @apply overflow-hidden whitespace-nowrap
+          @apply relative
+          width: fit-content
+        .typed
+          @apply block overflow-hidden whitespace-nowrap
           @apply border-r-2 border-solid
           @apply pr-1 pb-2
           line-height: 1.25
-          max-width: fit-content
-          animation: typing 2s steps(40, end), blink-caret .5s step-end infinite
+          animation: typing 2s steps(40, end) both, blink-caret .5s step-end infinite
+        .name .typed
+          @apply flex flex-nowrap
 
       @keyframes typing
         from

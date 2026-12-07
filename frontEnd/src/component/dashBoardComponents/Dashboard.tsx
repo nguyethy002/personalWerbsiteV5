@@ -11,6 +11,7 @@ import {
 } from "chart.js";
 import { Radar, Doughnut } from "react-chartjs-2";
 import { DashboardImage } from "../../assets";
+import PaperUnfold from "./PaperUnfold";
 import { Card } from "..";
 import {
   academicList,
@@ -109,7 +110,7 @@ const Dashboard = () => {
         </div>
         <div className="experience-container">
           <div className="experience">
-            <img src={DashboardImage} alt="Dashboard" />
+            <PaperUnfold src={DashboardImage} alt="Thy standing under a tree" />
           </div>
         </div>
       </div>

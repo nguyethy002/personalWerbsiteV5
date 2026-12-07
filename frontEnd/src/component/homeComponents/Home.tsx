@@ -31,10 +31,14 @@ const Home = () => {
       <div className="home">
         <div className="content">
           <div className="name type-writer">
-            <h1>Hello, I'm</h1>
-            <h1>Tea Nguyen.</h1>
+            <div className="typed">
+              <h1>Hello, I'm</h1>
+              <h1>Tea Nguyen.</h1>
+            </div>
           </div>
-          <h2>Software engineer by trade, biophile at heart.</h2>
+          <h2>
+            <span className="typed">Software engineer by trade, biophile at heart.</span>
+          </h2>
           <p>When I'm not writing code, I'm playing guitar, wandering outdoors or making art.</p>
           <figure className="song-frame">
             <span className="song-leaf song-leaf-tl" aria-hidden="true">🌿</span>
