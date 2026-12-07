@@ -1,5 +1,5 @@
 import { Header } from "./component";
-import { Dashboard, Home, Project, BlogList, CreatePost, BlogPost } from "./component";
+import { Dashboard, Home, Project, BlogList, CreatePost, BlogPost, YouTube } from "./component";
 import { initializeIconList } from "./utils/iconInitializer";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./styles/main/theme.sass";
@@ -20,6 +20,7 @@ function App() {
             <Route path="/project" element={<Project />} />
             <Route path="/blog" element={<BlogList />} />
             <Route path="/blog/:id" element={<BlogPost />} />
+            <Route path="/youtube" element={<YouTube />} />
             {isDevelopment && <Route path="/admin/create" element={<CreatePost />} />}
           </Routes>
         </div>

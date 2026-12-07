@@ -8,3 +8,4 @@ export { default as Home } from "./homeComponents/Home";
 export { default as Dashboard } from "./dashBoardComponents/Dashboard";
 export { default as Project } from "./projectComponents/Project";
 export { default as BlogPost } from "./blogsComponents/BlogPost";
+export { default as YouTube } from "./youtubeComponents/YouTube";

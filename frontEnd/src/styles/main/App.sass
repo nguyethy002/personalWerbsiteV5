@@ -6,7 +6,7 @@
   @apply bg-orange-200
   min-height: 100vh
   font-family: $font-primary
-  @screen lg
+  @screen md
     @apply flex flex-row-reverse
   .app
     @extend .common-spacing
@@ -17,3 +17,10 @@
       @apply text-2xl text-green-300
       @apply w-screen h-screen
       @apply bg-blue-800
+// Keep page content clear of the fixed sidebar (closed: 4rem, open: 16rem)
+@screen md
+  .app-container .app
+    transition: padding-left 300ms ease-in-out
+    padding-left: max(10%, 6rem)
+  body.sidebar-open .app-container .app
+    padding-left: 18rem

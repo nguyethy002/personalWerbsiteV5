@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import Icon from "./Icon"; // Adjust the path to where your Icon component is located
 import "../styles/Sidebar.sass";
@@ -10,10 +10,16 @@ const NAV_ITEMS: { to: string; label: string; icon: [string, string] }[] = [
   { to: "/dashboard", label: "About", icon: ["fas", "info-circle"] }, // Solid Info Circle Icon
   { to: "/project", label: "Project", icon: ["fas", "folder"] }, // Solid Folder Icon
   { to: "/blog", label: "Blog", icon: ["fas", "pen"] }, // Solid Pen Icon
+  { to: "/youtube", label: "YouTube", icon: ["fab", "youtube"] },
 ];
 
 const Header = () => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
+
+  // Push the page over while the sidebar is open instead of covering it
+  useEffect(() => {
+    document.body.classList.toggle("sidebar-open", isSidebarOpen);
+  }, [isSidebarOpen]);
 
   const toggleSidebar = () => {
     setSidebarOpen((prevState) => !prevState);
@@ -22,7 +28,7 @@ const Header = () => {
   return (
     <>
       {/* Sidebar for large screens */}
-      <div className="sidebar-container hidden lg:flex">
+      <div className="sidebar-container hidden md:flex">
         <div className="header">
           <div className={`sidebar ${isSidebarOpen ? "open" : "closed"}`}>
           <img src={Logo} alt="Logo" className="sidebar-logo" />
@@ -58,7 +64,7 @@ const Header = () => {
       </div>
 
       {/* Bottom nav for small screens */}
-      <nav className="bottom-nav flex lg:hidden">
+      <nav className="bottom-nav flex md:hidden">
         {NAV_ITEMS.map((item) => (
           <NavLink
             key={item.to}

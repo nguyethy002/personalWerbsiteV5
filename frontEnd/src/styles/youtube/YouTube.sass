@@ -1,0 +1,91 @@
+@use "../general" as *
+
+.yt-container
+  @apply w-full max-w-6xl mx-auto
+  @apply flex flex-col gap-12
+  @apply pb-24
+  @screen md
+    @apply pb-8
+  h2
+    @apply text-2xl font-extrabold text-green-700 mb-4
+    @screen lg
+      @apply text-3xl
+
+.yt-header
+  @apply flex flex-col items-center text-center gap-6
+  @screen md
+    @apply flex-row text-left
+  h1
+    @extend .common-h1
+    @apply mb-2
+  p
+    @apply text-lg text-yellow-800
+  .yt-avatar
+    @apply w-32 h-32 rounded-full shadow-md
+    @apply border-4 border-white
+    @screen lg
+      @apply w-40 h-40
+
+.yt-actions
+  @apply mt-4 flex flex-wrap items-center justify-center gap-4
+  @screen md
+    @apply justify-start
+  .yt-subscribe
+    @apply inline-flex items-center gap-2
+    @apply px-5 py-2 rounded-full
+    @apply text-white font-semibold no-underline
+    @apply transition-all duration-200
+    background-color: #ff0000
+    &:hover, &:focus
+      @apply shadow-md
+      background-color: #cc0000
+  .yt-channel
+    @apply text-green-700 font-semibold no-underline
+    &:hover
+      @apply underline
+
+// 16:9 box that holds either a thumbnail or a player
+.yt-frame
+  @apply relative w-full overflow-hidden rounded-xl bg-black
+  aspect-ratio: 16 / 9
+  iframe, .yt-thumb
+    @apply absolute inset-0 w-full h-full border-0
+
+.yt-featured .yt-frame
+  @apply shadow-lg
+
+.yt-grid
+  @apply list-none p-0 m-0
+  @apply grid grid-cols-1 gap-6
+  @screen sm
+    @apply grid-cols-2
+  @screen xl
+    @apply grid-cols-3
+
+.yt-card
+  @apply flex flex-col
+  @apply bg-orange-300 rounded-xl overflow-hidden
+  @apply transition-all duration-200
+  &:hover
+    @apply shadow-lg
+    transform: translateY(-3px)
+  .yt-frame
+    @apply rounded-none
+  .yt-thumb
+    @apply p-0 cursor-pointer bg-black
+    img
+      @apply w-full h-full object-cover
+      @apply transition-transform duration-300
+    &:hover img
+      transform: scale(1.05)
+  .yt-play
+    @apply absolute inset-0 flex items-center justify-center
+    @apply text-6xl
+    color: #ff0000
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5))
+  .yt-info
+    @apply p-4
+    h3
+      @apply text-lg font-semibold text-yellow-900 leading-snug
+    span
+      @apply text-sm text-green-700 font-medium
