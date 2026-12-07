@@ -41,32 +41,25 @@
             @apply justify-start
         h1:nth-child(2)
           @apply text-green-700
-      // Typewriter effect only where the line has room to stay on one line.
-      // The outer element keeps the full text width the whole time; only the
-      // inner .typed layer is revealed, so nothing around it moves.
-      @screen lg
-        .name, h2
-          @apply relative
-          width: fit-content
-        .typed
-          @apply block overflow-hidden whitespace-nowrap
-          @apply border-r-2 border-solid
-          @apply pr-1 pb-2
-          line-height: 1.25
-          animation: typing 2s steps(40, end) both, blink-caret .5s step-end infinite
-        .name .typed
-          @apply flex flex-nowrap
+      // Typewriter (see Typewriter.tsx): the untyped text keeps its space but
+      // stays invisible, and a zero-width caret follows the typing.
+      .type-rest
+        visibility: hidden
+      // Positioned out of flow so moving it never changes any line's height
+      .type-caret
+        @apply relative
+        &::after
+          content: ""
+          @apply absolute
+          left: 0
+          top: 0.1em
+          bottom: 0.05em
+          border-left: 2px solid currentColor
+          animation: blink-caret 1s step-end infinite
 
-      @keyframes typing
-        from
-          width: 0
-        to
-          width: 100%
       @keyframes blink-caret
-        from, to
-          @apply border-transparent
         50%
-          @apply border-yellow-700
+          border-color: transparent
 
   img
     @apply bg-gray-700

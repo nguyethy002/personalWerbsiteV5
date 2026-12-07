@@ -10,6 +10,7 @@ const NAV_ITEMS: { to: string; label: string; icon: [string, string] }[] = [
   { to: "/dashboard", label: "About", icon: ["fas", "info-circle"] }, // Solid Info Circle Icon
   { to: "/project", label: "Project", icon: ["fas", "folder"] }, // Solid Folder Icon
   { to: "/blog", label: "Blog", icon: ["fas", "pen"] }, // Solid Pen Icon
+  { to: "/adventure", label: "Adventure", icon: ["fas", "compass"] },
   { to: "/youtube", label: "YouTube", icon: ["fab", "youtube"] },
 ];
 

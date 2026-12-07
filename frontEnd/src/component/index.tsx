@@ -9,3 +9,4 @@ export { default as Dashboard } from "./dashBoardComponents/Dashboard";
 export { default as Project } from "./projectComponents/Project";
 export { default as BlogPost } from "./blogsComponents/BlogPost";
 export { default as YouTube } from "./youtubeComponents/YouTube";
+export { default as Gallery } from "./galleryComponents/Gallery";

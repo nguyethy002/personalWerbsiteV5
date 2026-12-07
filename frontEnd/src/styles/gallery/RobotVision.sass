@@ -1,0 +1,262 @@
+// Robot-vision scanner for a featured photo
+$cyan: #5eead4
+$cyan-dim: rgba(94, 234, 212, 0.35)
+$panel: #0b1517
+
+.rv
+  @apply relative z-10 w-full
+  @apply rounded-xl p-2
+  background: $panel
+  box-shadow: 0 18px 30px -10px rgba(10, 30, 30, 0.55), 0 0 0 1px rgba(94, 234, 212, 0.25), 0 0 24px rgba(94, 234, 212, 0.15)
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace
+  transition: box-shadow 0.4s
+  &.rv-off
+    box-shadow: 0 18px 30px -10px rgba(10, 30, 30, 0.45)
+
+.rv-bar
+  @apply flex items-center justify-between
+  @apply px-2 pb-2 text-xs font-bold
+  color: $cyan
+  letter-spacing: 0.12em
+  .rv-rec
+    color: #f87171
+    animation: rv-blink 1.2s step-end infinite
+
+.rv-screen
+  @apply relative overflow-hidden rounded-md
+  background: #000
+  .rv-photo
+    @apply block w-full h-auto
+    transition: filter 0.4s
+
+.rv-on .rv-photo
+  filter: contrast(1.08) saturate(0.85)
+  animation: rv-reveal 1.8s cubic-bezier(.45, .05, .55, .95) both
+
+.rv-hud
+  @apply absolute inset-0 pointer-events-none
+
+// Teal wash and CRT lines
+.rv-tint
+  @apply absolute inset-0
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.18), rgba(8, 47, 73, 0.28))
+  mix-blend-mode: color
+.rv-lines
+  @apply absolute inset-0
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px)
+  animation: rv-flicker 4s steps(1) infinite
+
+// Sweeping scan beam
+.rv-beam
+  @apply absolute left-0 right-0
+  height: 3px
+  top: 0
+  background: $cyan
+  box-shadow: 0 0 12px 3px rgba(94, 234, 212, 0.8), 0 -40px 60px rgba(94, 234, 212, 0.25)
+  animation: rv-sweep 1.8s cubic-bezier(.45, .05, .55, .95) both
+
+// Targeting boxes with corner brackets
+.rv-box
+  @apply absolute
+  --c: #{$cyan}
+  --l: 12px
+  background: linear-gradient(var(--c), var(--c)) top left / var(--l) 2px, linear-gradient(var(--c), var(--c)) top left / 2px var(--l), linear-gradient(var(--c), var(--c)) top right / var(--l) 2px, linear-gradient(var(--c), var(--c)) top right / 2px var(--l), linear-gradient(var(--c), var(--c)) bottom left / var(--l) 2px, linear-gradient(var(--c), var(--c)) bottom left / 2px var(--l), linear-gradient(var(--c), var(--c)) bottom right / var(--l) 2px, linear-gradient(var(--c), var(--c)) bottom right / 2px var(--l)
+  background-repeat: no-repeat
+  outline: 1px dashed $cyan-dim
+  outline-offset: -1px
+  opacity: 0
+  animation: rv-lock 0.5s cubic-bezier(.2, .9, .3, 1.3) both, rv-pulse 2.4s 2.6s ease-in-out infinite
+  &:nth-of-type(odd)
+    --c: #fde047
+  .rv-tag
+    @apply absolute left-0 whitespace-nowrap
+    @apply px-1.5 py-0.5 rounded-sm
+    bottom: calc(100% + 4px)
+    font-size: 10px
+    font-weight: 700
+    line-height: 1.25
+    letter-spacing: 0.06em
+    color: $panel
+    background: var(--c)
+    small
+      @apply block font-normal
+      font-size: 9px
+      letter-spacing: 0.02em
+  // Tiny targets hang their tag below, so it stays inside the photo
+  &.rv-box-small
+    --l: 6px
+    --c: #f9a8d4
+    .rv-tag
+      left: auto
+      bottom: auto
+      right: 0
+      top: calc(100% + 4px)
+
+// Viewfinder corners
+.rv-corner
+  @apply absolute
+  width: 18px
+  height: 18px
+  border: 0 solid $cyan
+  &.tl
+    top: 8px
+    left: 8px
+    border-top-width: 2px
+    border-left-width: 2px
+  &.tr
+    top: 8px
+    right: 8px
+    border-top-width: 2px
+    border-right-width: 2px
+  &.bl
+    bottom: 8px
+    left: 8px
+    border-bottom-width: 2px
+    border-left-width: 2px
+  &.br
+    bottom: 8px
+    right: 8px
+    border-bottom-width: 2px
+    border-right-width: 2px
+
+.rv-expand
+  @apply absolute flex items-center justify-center
+  @apply w-8 h-8 rounded-full text-lg
+  right: 12px
+  bottom: 12px
+  color: #fff
+  background: rgba(0, 0, 0, 0.45)
+  transition: background 0.2s
+  &:hover, &:focus-visible
+    background: rgba(0, 0, 0, 0.7)
+
+// Terminal readout
+.rv-console
+  @apply px-2 pt-2 text-left
+  min-height: 3.9rem
+  p
+    @apply m-0 text-xs
+    color: $cyan
+    line-height: 1.3rem
+    opacity: 0
+    animation: rv-line 0.35s ease-out both
+    &:last-child::after
+      content: "▌"
+      animation: rv-blink 1s step-end infinite
+
+.rv-controls
+  @apply flex items-center justify-between gap-2 px-2 pt-1 pb-1
+  button
+    @apply text-xs font-bold
+    letter-spacing: 0.06em
+    color: #cbd5e1
+    &:hover, &:focus-visible
+      color: #fff
+  .rv-toggle
+    @apply inline-flex items-center gap-2
+  .rv-switch
+    @apply relative inline-block rounded-full
+    width: 28px
+    height: 16px
+    background: #334155
+    transition: background 0.2s
+    &::after
+      content: ""
+      @apply absolute rounded-full bg-white
+      width: 12px
+      height: 12px
+      top: 2px
+      left: 2px
+      transition: transform 0.2s
+  .rv-toggle[aria-pressed="true"] .rv-switch
+    background: #14b8a6
+    &::after
+      transform: translateX(12px)
+
+@keyframes rv-reveal
+  from
+    clip-path: inset(0 0 100% 0)
+  to
+    clip-path: inset(0 0 0 0)
+@keyframes rv-sweep
+  0%
+    top: 0
+    opacity: 1
+  92%
+    opacity: 1
+  100%
+    top: 100%
+    opacity: 0
+@keyframes rv-lock
+  from
+    opacity: 0
+    transform: scale(1.5)
+  to
+    opacity: 1
+    transform: scale(1)
+@keyframes rv-pulse
+  50%
+    outline-color: transparent
+@keyframes rv-line
+  from
+    opacity: 0
+    transform: translateX(-6px)
+  to
+    opacity: 1
+    transform: none
+@keyframes rv-blink
+  50%
+    opacity: 0
+@keyframes rv-flicker
+  0%, 100%
+    opacity: 1
+  50%
+    opacity: 0.85
+
+@media (prefers-reduced-motion: reduce)
+  .rv-on .rv-photo, .rv-beam, .rv-box, .rv-console p, .rv-lines, .rv-rec
+    animation: none
+  .rv-beam
+    display: none
+  .rv-box, .rv-console p
+    opacity: 1
+
+// Ripple reveal: the photo spreads out from one point like raked sand
+.rv-on .rv-ripple .rv-photo
+  animation: rv-ripple-reveal 1.8s cubic-bezier(.3, .1, .3, 1) both
+.rv-ring
+  @apply absolute rounded-full
+  left: var(--ox)
+  top: var(--oy)
+  width: 0
+  aspect-ratio: 1
+  border: 2px solid $cyan
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.7), inset 0 0 10px rgba(94, 234, 212, 0.5)
+  transform: translate(-50%, -50%)
+  animation: rv-ring 1.9s cubic-bezier(.2, .6, .3, 1) both
+
+@keyframes rv-ripple-reveal
+  from
+    clip-path: circle(0% at var(--ox) var(--oy))
+  to
+    clip-path: circle(150% at var(--ox) var(--oy))
+@keyframes rv-ring
+  0%
+    width: 0
+    opacity: 1
+  80%
+    opacity: 0.8
+  100%
+    width: 300%
+    opacity: 0
+
+@media (prefers-reduced-motion: reduce)
+  .rv-on .rv-ripple .rv-photo
+    animation: none
+  .rv-ring
+    display: none
+
+// Boxes near the right edge anchor their tag to the right
+.rv-box.rv-box-right .rv-tag
+  left: auto
+  right: 0

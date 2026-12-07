@@ -1,0 +1,182 @@
+@use "../general" as *
+
+.gallery-container
+  @apply w-full max-w-6xl mx-auto
+  @apply flex flex-col gap-10
+  @apply pb-24
+  @screen md
+    @apply pb-8
+
+// The exhibition title, like the vinyl lettering at a museum entrance
+.gallery-entrance
+  @apply flex flex-col items-center text-center
+  @apply pt-4
+  .gallery-kicker
+    @apply text-xs font-bold uppercase text-green-700
+    letter-spacing: 0.35em
+  h1
+    @extend .common-h1
+    @apply my-2
+  p
+    @apply text-lg text-yellow-800 max-w-xl
+  .gallery-count
+    @apply mt-4 px-4 py-1 rounded-full
+    @apply text-sm font-semibold text-green-800
+    @apply border border-green-700/40
+    &::before
+      content: "● "
+      @apply text-green-600
+
+// The wall: warm plaster with a soft spotlight over each piece
+.gallery-wall
+  @apply relative grid gap-x-10 gap-y-14
+  @apply px-6 py-12 rounded-3xl
+  @apply list-none m-0
+  grid-template-columns: repeat(auto-fit, minmax(260px, 22rem))
+  justify-content: center
+  align-items: start
+  background: radial-gradient(ellipse at 50% 0%, #fffdf8 0%, #f6efe3 60%, #efe5d4 100%)
+  box-shadow: inset 0 2px 12px rgba(120, 85, 40, 0.12), 0 12px 30px rgba(120, 85, 40, 0.12)
+  @screen md
+    @apply px-12 py-16
+  // Picture rail along the top of the wall
+  &::before
+    content: ""
+    @apply absolute left-6 right-6 top-4 h-1 rounded-full
+    background: linear-gradient(90deg, #b8a283, #d9c7a8, #b8a283)
+
+.exhibit
+  @apply relative flex flex-col items-center
+  animation: hang 0.7s cubic-bezier(.2, .8, .3, 1.2) both
+  // Spotlight cone from the ceiling
+  &::before
+    content: ""
+    @apply absolute pointer-events-none
+    left: -12%
+    right: -12%
+    top: -3rem
+    height: 85%
+    background: radial-gradient(ellipse at 50% 0%, rgba(255, 236, 179, 0.55), rgba(255, 236, 179, 0) 70%)
+    z-index: 0
+
+@keyframes hang
+  from
+    opacity: 0
+    transform: translateY(-14px) rotate(-1.5deg)
+  to
+    opacity: 1
+    transform: none
+
+// Frames
+.art-frame
+  @apply relative block w-full p-3 cursor-zoom-in
+  @apply transition-transform duration-300
+  z-index: 1
+  border: none
+  box-shadow: 0 14px 22px -8px rgba(40, 25, 10, 0.45), 0 2px 4px rgba(40, 25, 10, 0.25)
+  &:hover, &:focus-visible
+    transform: translateY(-4px) scale(1.02)
+    box-shadow: 0 22px 30px -10px rgba(40, 25, 10, 0.5), 0 2px 4px rgba(40, 25, 10, 0.25)
+  &:focus-visible
+    outline: 3px solid #15803d
+    outline-offset: 4px
+  .art-mat
+    @apply block p-4
+    background: #fbf8f1
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.12)
+    img
+      @apply block w-full h-auto
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08)
+
+.frame-wood
+  background: linear-gradient(135deg, #8b5a2b, #a9713d 30%, #7a4a20 60%, #9c6433)
+.frame-black
+  background: linear-gradient(135deg, #2a2a2a, #111 50%, #333)
+.frame-white
+  background: linear-gradient(135deg, #ffffff, #f1efe9)
+  box-shadow: 0 14px 22px -8px rgba(40, 25, 10, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08)
+.frame-gold
+  background: linear-gradient(135deg, #b8862b, #f2d47a 25%, #c79a3a 50%, #f5dc8c 75%, #a8771f)
+
+// Museum wall label
+.wall-label
+  @apply relative mt-6 w-full max-w-xs
+  @apply px-4 py-3 text-left
+  @apply bg-white rounded-sm
+  z-index: 1
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12)
+  .wall-label-no
+    @apply text-xs font-bold text-green-700
+    letter-spacing: 0.15em
+  h3
+    @apply text-base font-bold text-gray-800 mt-1 leading-snug
+  .wall-label-meta
+    @apply text-sm italic text-gray-500 mt-0.5
+  .wall-label-place
+    @apply text-sm text-green-700 font-semibold mt-1
+  .wall-label-note
+    @apply text-sm text-gray-600 mt-2 leading-relaxed
+
+// Empty wall while there is no art yet
+.gallery-empty
+  @apply items-center
+  .art-frame
+    @apply cursor-default opacity-70
+    &:hover
+      transform: none
+    .art-mat
+      @apply block w-full
+      aspect-ratio: 4 / 5
+  p
+    @apply col-span-full text-center text-lg italic text-yellow-800
+
+// Full-screen viewing
+.lightbox
+  @apply fixed inset-0 z-50
+  @apply flex items-center justify-center p-4
+  background: rgba(15, 12, 8, 0.92)
+  animation: fade-in 0.25s ease both
+  figure
+    @apply flex flex-col items-center m-0
+    @apply max-w-5xl
+    img
+      @apply block max-w-full object-contain
+      max-height: 75vh
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6)
+    .wall-label
+      @apply mt-4
+  .lightbox-nav, .lightbox-close
+    @apply absolute flex items-center justify-center
+    @apply w-12 h-12 rounded-full
+    @apply text-3xl text-white
+    @apply transition-colors
+    background: rgba(255, 255, 255, 0.12)
+    &:hover, &:focus-visible
+      background: rgba(255, 255, 255, 0.25)
+  .lightbox-nav
+    top: 50%
+    transform: translateY(-50%)
+    &.prev
+      left: 1rem
+    &.next
+      right: 1rem
+  .lightbox-close
+    top: 1rem
+    right: 1rem
+
+@keyframes fade-in
+  from
+    opacity: 0
+
+@media (prefers-reduced-motion: reduce)
+  .exhibit, .lightbox
+    animation: none
+  .art-frame
+    @apply transition-none
+
+// A single piece gets the whole wall, centered like a feature work
+.gallery-wall > .exhibit:only-child
+  grid-column: 1 / -1
+  justify-self: center
+  width: 100%
+  max-width: 26rem
