@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { EXHIBITION, LABELS, ArtLabel } from "./Gallery.data";
 import RobotVision from "./RobotVision";
+import RobotMode from "./RobotMode";
 import "../../styles/gallery/Gallery.sass";
 
 type Artwork = ArtLabel & { file: string; src: string };
@@ -138,6 +139,8 @@ const Gallery = () => {
           <p>The pieces are being hung. Come back soon.</p>
         </div>
       )}
+
+      <RobotMode />
 
       {open !== null && <Lightbox index={open} onClose={close} onMove={move} />}
     </div>

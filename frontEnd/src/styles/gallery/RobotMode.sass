@@ -1,0 +1,144 @@
+// "Turn me into a robot" camera booth
+$cyan: #5eead4
+$panel: #0b1517
+
+.robot-mode
+  @apply w-full max-w-2xl mx-auto
+  @apply flex flex-col items-center gap-5
+
+.rm-copy
+  @apply text-center
+  .rm-kicker
+    @apply text-xs font-bold uppercase text-green-700
+    letter-spacing: 0.35em
+  h2
+    @apply text-3xl font-extrabold text-green-700 mt-1
+  p
+    @apply text-lg text-yellow-800 mt-1
+
+.rm-stage
+  @apply relative w-full overflow-hidden rounded-2xl
+  aspect-ratio: 4 / 3
+  background: radial-gradient(ellipse at 50% 30%, #16303a, $panel 70%)
+  box-shadow: 0 18px 30px -10px rgba(10, 30, 30, 0.55), 0 0 0 1px rgba(94, 234, 212, 0.3), 0 0 30px rgba(94, 234, 212, 0.15)
+  video
+    @apply hidden
+  canvas
+    @apply absolute inset-0 w-full h-full
+    object-fit: cover
+  &:not(.rm-live) canvas
+    @apply invisible
+
+.rm-cover
+  @apply absolute inset-0
+  @apply flex flex-col items-center justify-center gap-4 p-6 text-center
+  background-image: repeating-linear-gradient(0deg, rgba(94, 234, 212, 0.05) 0 1px, transparent 1px 4px)
+
+.rm-go
+  @apply relative rounded-full
+  @apply px-7 py-4
+  @apply text-lg font-extrabold
+  color: $panel
+  background: $cyan
+  box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.6), 0 10px 25px rgba(0, 0, 0, 0.4)
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s
+  animation: rm-breathe 2.4s ease-in-out infinite
+  &:hover, &:focus-visible
+    transform: scale(1.06)
+    background: #99f6e4
+    box-shadow: 0 0 0 10px rgba(94, 234, 212, 0.18), 0 0 40px rgba(94, 234, 212, 0.6)
+  &:active
+    transform: scale(0.97)
+  &:disabled
+    @apply cursor-wait
+    animation: none
+  &:focus-visible
+    outline: 3px solid #fff
+    outline-offset: 3px
+
+.rm-note
+  @apply text-sm max-w-sm
+  color: #a7c4c2
+
+.rm-hud
+  @apply absolute left-3 right-3 top-3
+  @apply flex justify-between
+  @apply text-xs font-bold pointer-events-none
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace
+  letter-spacing: 0.12em
+  color: $cyan
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8)
+
+.rm-actions
+  @apply flex gap-3
+  button
+    @apply rounded-full px-5 py-2 font-semibold
+    @apply transition-colors
+    color: #fff
+    background: #15803d
+    &:hover, &:focus-visible
+      background: #166534
+    &:last-child
+      @apply bg-white text-green-800
+      box-shadow: inset 0 0 0 2px #15803d
+      &:hover, &:focus-visible
+        @apply bg-green-50
+
+@keyframes rm-breathe
+  50%
+    box-shadow: 0 0 0 12px rgba(94, 234, 212, 0), 0 10px 25px rgba(0, 0, 0, 0.4)
+
+@media (prefers-reduced-motion: reduce)
+  .rm-go
+    animation: none
+
+// Floating "Turn me" button on the live video: hold a finger on it for 5s
+.rm-turn
+  @apply absolute flex flex-col items-center justify-center rounded-full
+  @apply select-none
+  --p: 0
+  right: 7%
+  top: 12%
+  width: clamp(88px, 22%, 140px)
+  aspect-ratio: 1
+  color: $panel
+  background: rgba(94, 234, 212, 0.88)
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 0 30px rgba(94, 234, 212, 0.6)
+  backdrop-filter: blur(2px)
+  touch-action: none
+  transition: transform 0.2s, background 0.2s
+  animation: rm-breathe 2.4s ease-in-out infinite
+  &.is-held
+    transform: scale(1.1)
+    background: rgba(153, 246, 228, 0.95)
+    animation: none
+  .rm-turn-ring
+    @apply absolute inset-0 w-full h-full pointer-events-none
+    transform: rotate(-90deg) scale(1.14)
+    circle
+      fill: none
+      stroke: #fff
+      stroke-width: 6
+      stroke-linecap: round
+      stroke-dasharray: 100
+      stroke-dashoffset: calc(100 - var(--p) * 100)
+      filter: drop-shadow(0 0 4px #fff)
+  .rm-turn-label
+    @apply font-extrabold leading-none
+    font-size: clamp(14px, 2.2vw, 20px)
+  .rm-turn-count
+    @apply font-bold mt-1 opacity-0 transition-opacity
+    font-family: ui-monospace, Consolas, monospace
+    font-size: clamp(16px, 2.6vw, 24px)
+  &.is-held .rm-turn-count
+    @apply opacity-100
+
+.rm-hint
+  @apply absolute left-0 right-0 bottom-3 text-center pointer-events-none
+  @apply text-sm font-semibold
+  color: #fff
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8)
+
+@media (prefers-reduced-motion: reduce)
+  .rm-turn
+    animation: none
