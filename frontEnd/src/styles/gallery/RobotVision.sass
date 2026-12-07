@@ -260,3 +260,248 @@ $panel: #0b1517
 .rv-box.rv-box-right .rv-tag
   left: auto
   right: 0
+
+// ---------------------------------------------------------------------------
+// Director scene: one 6s loop shared by every piece.
+//   0-12%  I call "action" (hand pulse + my bubble)
+//  12-26%  signal flies from me to the robot
+//  26-40%  robot acknowledges
+//  30-64%  robot moves (head nods / arm sweeps, fresh sand rings)
+//  44-92%  robot answers
+// ---------------------------------------------------------------------------
+$loop: 6s
+$pink: #f9a8d4
+
+.rv-direct
+  @apply absolute inset-0
+  > *
+    animation-duration: $loop
+    animation-iteration-count: infinite
+    animation-fill-mode: both
+
+// The moving robot part: a cut-out copy of the photo laid exactly on top
+.rv-part
+  @apply absolute inset-0 w-full h-full pointer-events-none
+  opacity: 0
+  will-change: transform
+  filter: contrast(1.08) saturate(0.85)
+.rv-part-nod
+  animation: rv-appear 0.01s both, rv-nod $loop ease-in-out infinite
+.rv-part-sweep
+  animation: rv-appear 0.01s both, rv-sweep-arm $loop ease-in-out infinite
+
+.rv-pulse
+  @apply absolute rounded-full
+  width: 0
+  aspect-ratio: 1
+  border: 2px solid $pink
+  box-shadow: 0 0 10px $pink
+  transform: translate(-50%, -50%)
+  animation-name: rv-pulse-out
+  animation-timing-function: ease-out
+
+.rv-signal
+  @apply absolute inset-0 w-full h-full overflow-visible
+  line
+    fill: none
+    stroke: $pink
+    stroke-width: 2.5
+    stroke-linecap: round
+    stroke-dasharray: 100
+    filter: drop-shadow(0 0 3px #{$pink})
+    animation: rv-signal $loop linear infinite both
+
+.rv-spark
+  @apply absolute rounded-full
+  width: 10px
+  height: 10px
+  margin: -5px 0 0 -5px
+  background: #fff
+  box-shadow: 0 0 6px 3px $pink, 0 0 16px 6px rgba(249, 168, 212, 0.6)
+  animation-name: rv-spark
+  animation-timing-function: cubic-bezier(.5, 0, .5, 1)
+
+.rv-ack
+  @apply absolute whitespace-nowrap rounded-sm
+  @apply px-1.5 py-0.5
+  font-size: 10px
+  font-weight: 700
+  letter-spacing: 0.08em
+  text-transform: uppercase
+  color: $panel
+  background: $cyan
+  box-shadow: 0 0 14px 4px rgba(94, 234, 212, 0.7)
+  transform: translate(-50%, -50%)
+  animation-name: rv-ack
+
+.rv-sand
+  @apply absolute rounded-full
+  width: 0
+  aspect-ratio: 3 / 1
+  border: 2px solid rgba(255, 250, 235, 0.95)
+  box-shadow: 0 0 6px rgba(94, 234, 212, 0.8)
+  transform: translate(-50%, -50%)
+  animation-name: rv-sand-ring
+  animation-timing-function: ease-out
+
+.rv-bubble
+  @apply absolute whitespace-nowrap rounded-lg
+  @apply px-2 py-1
+  font-size: 11px
+  font-weight: 700
+  line-height: 1.3
+  color: $panel
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35)
+  transform-origin: 20% 100%
+  &::after
+    content: ""
+    @apply absolute
+    left: 14px
+    bottom: -5px
+    border: 5px solid transparent
+    border-bottom: 0
+    border-top-color: inherit
+.rv-bubble-me
+  background: $pink
+  border-color: $pink
+  animation-name: rv-bubble-me
+.rv-bubble-bot
+  background: $cyan
+  border-color: $cyan
+  animation-name: rv-bubble-bot
+
+@keyframes rv-appear
+  from
+    opacity: 0
+  to
+    opacity: 1
+@keyframes rv-nod
+  0%, 30%, 64%, 100%
+    transform: none
+  38%
+    transform: rotate(-5deg) translateY(0.8%)
+  46%
+    transform: rotate(3.5deg)
+  54%
+    transform: rotate(-3deg) translateY(0.5%)
+@keyframes rv-sweep-arm
+  0%, 30%, 64%, 100%
+    transform: none
+  40%
+    transform: rotate(-4deg)
+  52%
+    transform: rotate(3deg)
+@keyframes rv-pulse-out
+  0%
+    width: 0
+    opacity: 1
+  14%
+    width: 22%
+    opacity: 0
+  100%
+    width: 22%
+    opacity: 0
+@keyframes rv-signal
+  0%, 11%
+    stroke-dashoffset: 100
+    opacity: 0
+  12%
+    stroke-dashoffset: 100
+    opacity: 1
+  26%
+    stroke-dashoffset: 0
+    opacity: 1
+  44%
+    stroke-dashoffset: 0
+    opacity: 0.9
+  54%, 100%
+    stroke-dashoffset: 0
+    opacity: 0
+@keyframes rv-spark
+  0%, 11%
+    left: var(--fx)
+    top: var(--fy)
+    opacity: 0
+  12%
+    left: var(--fx)
+    top: var(--fy)
+    opacity: 1
+  26%
+    left: var(--tx)
+    top: var(--ty)
+    opacity: 1
+  30%, 100%
+    left: var(--tx)
+    top: var(--ty)
+    opacity: 0
+@keyframes rv-ack
+  0%, 25%
+    opacity: 0
+    transform: translate(-50%, -50%) scale(0.4)
+  28%
+    opacity: 1
+    transform: translate(-50%, -50%) scale(1.15)
+  31%, 38%
+    opacity: 1
+    transform: translate(-50%, -50%) scale(1)
+  42%, 100%
+    opacity: 0
+    transform: translate(-50%, -50%) scale(1)
+@keyframes rv-sand-ring
+  0%, 30%
+    width: 0
+    opacity: 0
+  33%
+    opacity: 1
+  70%
+    width: 45%
+    opacity: 0
+  100%
+    width: 45%
+    opacity: 0
+@keyframes rv-bubble-me
+  0%
+    opacity: 0
+    transform: scale(0.5)
+  5%
+    opacity: 1
+    transform: scale(1.08)
+  8%, 48%
+    opacity: 1
+    transform: scale(1)
+  54%, 100%
+    opacity: 0
+    transform: scale(0.9)
+@keyframes rv-bubble-bot
+  0%, 43%
+    opacity: 0
+    transform: scale(0.5)
+  47%
+    opacity: 1
+    transform: scale(1.08)
+  50%, 88%
+    opacity: 1
+    transform: scale(1)
+  94%, 100%
+    opacity: 0
+    transform: scale(0.9)
+
+@media (prefers-reduced-motion: reduce)
+  .rv-direct, .rv-part
+    display: none
+
+// Blurred patch over the original robot part, shown only while it moves
+.rv-plate
+  @apply absolute inset-0 w-full h-full pointer-events-none
+  opacity: 0
+  filter: blur(14px) contrast(1.08) saturate(0.85)
+  transform: scale(1.04)
+  animation: rv-appear 0.01s both, rv-plate $loop ease-in-out infinite
+@keyframes rv-plate
+  0%, 28%, 66%, 100%
+    opacity: 0
+  32%, 62%
+    opacity: 1
+@media (prefers-reduced-motion: reduce)
+  .rv-plate
+    display: none

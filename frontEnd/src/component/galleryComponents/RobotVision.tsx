@@ -1,6 +1,58 @@
 import React, { useState } from "react";
-import type { RobotScan } from "./Gallery.data";
+import type { Direction, RobotScan } from "./Gallery.data";
 import "../../styles/gallery/RobotVision.sass";
+
+const pct = ([x, y]: [number, number]) => ({ left: `${x}%`, top: `${y}%` });
+
+// Looping scene: I call "action", a signal flies to the robot, it obeys and answers.
+// Every piece shares one 6s loop; the keyframes in RobotVision.sass set the beats.
+const DirectorScene = ({ d, delay }: { d: Direction; delay: number }) => {
+  const t = { animationDelay: `${delay}ms` };
+  return (
+    <div
+      className="rv-direct"
+      style={
+        {
+          "--fx": `${d.from[0]}%`,
+          "--fy": `${d.from[1]}%`,
+          "--tx": `${d.to[0]}%`,
+          "--ty": `${d.to[1]}%`,
+        } as React.CSSProperties
+      }
+    >
+      <span className="rv-pulse" style={{ ...pct(d.from), ...t }} />
+      <svg className="rv-signal" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <line
+          x1={d.from[0]}
+          y1={d.from[1]}
+          x2={d.to[0]}
+          y2={d.to[1]}
+          pathLength={100}
+          vectorEffect="non-scaling-stroke"
+          style={t}
+        />
+      </svg>
+      <span className="rv-spark" style={t} />
+      <span className="rv-ack" style={{ ...pct(d.to), ...t }}>
+        received
+      </span>
+      {d.sand &&
+        [0, 1, 2].map((n) => (
+          <span
+            key={n}
+            className="rv-sand"
+            style={{ ...pct(d.sand!), animationDelay: `${delay + n * 400}ms` }}
+          />
+        ))}
+      <span className="rv-bubble rv-bubble-me" style={{ ...pct(d.cmdAt), ...t }}>
+        {d.cmd}
+      </span>
+      <span className="rv-bubble rv-bubble-bot" style={{ ...pct(d.replyAt), ...t }}>
+        {d.reply}
+      </span>
+    </div>
+  );
+};
 
 // Shows a photo the way the robot in it might see it: a scan beam reveals
 // the picture, then targeting boxes lock onto what it finds.
@@ -24,6 +76,9 @@ const RobotVision = ({
   const origin = scan.origin ?? [50, 50];
 
   const lockAt = (i: number) => SCAN_MS + 200 + i * LOCK_GAP_MS;
+  const direct = scan.direct;
+  // The directing scene starts once every box has locked on
+  const directAt = lockAt(scan.detections.length - 1) + 1200;
   const logAt = (i: number) => (i === 0 ? 0 : lockAt(i === 1 ? 1 : scan.detections.length - 1) + 300);
 
   const rescan = () => {
@@ -44,6 +99,30 @@ const RobotVision = ({
         style={{ "--ox": `${origin[0]}%`, "--oy": `${origin[1]}%` } as React.CSSProperties}
       >
         <img className="rv-photo" src={src} alt={alt} loading="lazy" />
+        {on && direct && (
+          // A blurred "clean plate" hides the original part, then a sharp copy of
+          // just that part moves on top of it.
+          <>
+          <img
+            className="rv-plate"
+            src={src}
+            alt=""
+            aria-hidden="true"
+            style={{ clipPath: `polygon(${direct.part.clip})`, animationDelay: `${directAt}ms, ${directAt}ms` }}
+          />
+          <img
+            className={`rv-part rv-part-${direct.part.motion}`}
+            src={src}
+            alt=""
+            aria-hidden="true"
+            style={{
+              clipPath: `polygon(${direct.part.clip})`,
+              transformOrigin: `${direct.part.origin[0]}% ${direct.part.origin[1]}%`,
+              animationDelay: `${directAt}ms, ${directAt}ms`,
+            }}
+          />
+          </>
+        )}
         {on && (
           <div className="rv-hud" aria-hidden="true">
             <div className="rv-tint" />
@@ -71,6 +150,7 @@ const RobotVision = ({
                 </span>
               </div>
             ))}
+            {direct && <DirectorScene d={direct} delay={directAt} />}
             <span className="rv-corner tl" />
             <span className="rv-corner tr" />
             <span className="rv-corner bl" />

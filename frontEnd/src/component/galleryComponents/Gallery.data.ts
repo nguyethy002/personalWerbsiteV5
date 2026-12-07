@@ -20,6 +20,19 @@ export type RobotScan = {
   log: string[];
   reveal?: "beam" | "ripple"; // beam sweeps top to bottom; ripple spreads out from `origin`
   origin?: [number, number]; // ripple center, % of the photo [x, y]
+  direct?: Direction; // looping "I give an order, the robot obeys" scene after the scan
+};
+
+// All points are % of the photo [x, y]
+export type Direction = {
+  cmd: string; // what I say
+  reply: string; // what the robot answers
+  from: [number, number]; // where the order comes from (my hand / head)
+  to: [number, number]; // where it lands on the robot
+  cmdAt: [number, number]; // top-left of my speech bubble
+  replyAt: [number, number]; // top-left of the robot's speech bubble
+  part: { clip: string; origin: [number, number]; motion: "nod" | "sweep" }; // the bit of robot that moves
+  sand?: [number, number]; // draw fresh sand rings here while it moves
 };
 
 export const EXHIBITION = {
@@ -44,6 +57,19 @@ export const LABELS: Record<string, ArtLabel> = {
         { label: "✌ PEACE SIGN", detail: "threat level: 0", box: [33, 48.5, 7, 5] },
       ],
       log: ["> location: gentle monster flagship, seoul", "> 2 lifeforms found", "> peace detected. hello, human ✌"],
+      direct: {
+        cmd: "🎬 action! wave hello",
+        reply: "beep boop! hello, human ✌",
+        from: [37.5, 50.5],
+        to: [52, 33],
+        cmdAt: [4, 62],
+        replyAt: [42, 9],
+        part: {
+          clip: "33% 22%, 45% 20.5%, 60% 21%, 70% 24%, 72.5% 31%, 71% 39%, 62% 42.5%, 45% 42.5%, 35% 40%, 31.5% 31%",
+          origin: [52, 42],
+          motion: "nod",
+        },
+      },
     },
   },
   "sand-robot.jpg": {
@@ -62,6 +88,20 @@ export const LABELS: Record<string, ArtLabel> = {
         { label: "HUMAN · TEA", detail: "status: mesmerized", box: [25, 46, 39, 53] },
       ],
       log: ["> location: new york, ny", "> pattern: ripples · loops: ∞", "> human is watching. keep raking."],
+      direct: {
+        cmd: "🎬 action! draw a circle",
+        reply: "on it, director ◯",
+        from: [39.5, 50],
+        to: [80, 39],
+        cmdAt: [3, 27],
+        replyAt: [36, 16],
+        part: {
+          clip: "69% 50%, 70% 44%, 73% 37%, 78% 34%, 83% 35.5%, 88% 42%, 94% 48%, 99% 52%, 99.5% 64%, 95% 64.5%, 92% 55%, 86% 49%, 80% 45%, 77% 52%",
+          origin: [72, 52],
+          motion: "sweep",
+        },
+        sand: [93, 62],
+      },
     },
   },
   // "sunset-sketch.jpg": {
