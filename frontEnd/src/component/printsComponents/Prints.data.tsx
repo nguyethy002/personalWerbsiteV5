@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import cameraBox from "../../assets/prints/camera_box.webp";
+import cameraCase from "../../assets/prints/camera_case.webp";
 import cascadeWallet from "../../assets/prints/cascade_wallet.webp";
 import slimHolder from "../../assets/prints/slim_holder.webp";
 import cassetteHolder from "../../assets/prints/cassette_holder.webp";
 import cremeLid from "../../assets/prints/creme_lid_top.webp";
+import gauge from "../../assets/prints/gauge.webp";
 
 export type PrintEntry = {
   id: string;
@@ -18,30 +19,30 @@ export type PrintEntry = {
 export const PRINTS: PrintEntry[] = [
   {
     id: "camera-box",
-    short: "Camera box",
-    title: "A home for my old Sony camera",
+    short: "Camera kit case",
+    title: "A camera kit case, CD and all",
     image: {
-      src: cameraBox,
-      alt: "Rendered camera storage box: a dark grey divided base and a red lid with CAMERA KIT on top",
-      width: 1200,
+      src: cameraCase,
+      alt: "Camera kit case shown locked with two black latches, and open with the small CAMERA KIT box in front, cables behind and the CD in a pocket under the lid",
+      width: 2000,
       height: 800,
-      caption: "Base and lid, rendered from the print files.",
+      caption: "Locked (left) and open (right): small box in front, cables behind, CD in the lid.",
     },
     body: [
-      "I dug out my old Sony Cyber-shot DSC-W350 and wanted everything for it in one place: the camera, the BC-CSN charger, the cable, power cord and wrist strap. So I designed a box around the real measurements of each piece.",
       <>
-        The camera gets its own lane with a raised floor, so it sits near the top and is easy to grab. Finger scoops
-        are cut into the dividers on either side of it. The charger and cables get the other two lanes, and the lid has{" "}
-        <strong>CAMERA KIT</strong> on top.
+        I dug out my old Sony Cyber-shot DSC-W350 and wanted everything for it in one place. First I designed a small
+        box around the real measurements: a raised lane so the camera sits near the top, a lane for the BC-CSN charger,
+        one for the cable and strap, and <strong>CAMERA KIT</strong> on the lid.
       </>,
+      "Then I wanted the software CD in there too, all in one box. So I built a bigger case around the small box I'd already printed. The small box sits in front, cables go in a bin behind it, and the CD rides in a pocket under the lid, held by four corner tabs that never touch the disc. Three snap clips and two flip-up latches keep it shut.",
     ],
     specs: [
-      ["Base", "163 × 99 × 30 mm"],
-      ["Lid", "8.4 mm tall"],
-      ["Compartments", "3 lanes"],
-      ["Supports", "None"],
+      ["Case", "176 × 171 mm"],
+      ["Cable bin", "172 × 57 × 54 mm"],
+      ["CD pocket", "128 × 128 mm"],
+      ["Closes with", "3 clips + 2 latches"],
     ],
-    note: "I almost added a pocket for the software CD that came with it, then realized it doesn't even run on a Mac. Plain lid it is.",
+    note: "Three plates, no supports, no glue: latches (~25 min), tray (~5 h) and lid (~3 h), about 190–240 g of PLA.",
   },
   {
     id: "cascade-wallet",
@@ -135,5 +136,28 @@ export const PRINTS: PrintEntry[] = [
       ["Material", "PLA"],
     ],
     note: "Before printing a whole lid, cut off the bottom 4–5 mm in the slicer and print just that ring. It takes about 10 minutes and tells you right away if the fit is right.",
+  },
+  {
+    id: "gauge",
+    short: "Distance gauge",
+    title: "A case for my Arduino distance gauge",
+    image: {
+      src: gauge,
+      alt: "Three views of a blue enclosure with a grey semicircle dial reading 5 to 50 cm, a red needle, and two round sensor holes in the front",
+      width: 2700,
+      height: 760,
+      caption: "Front, back and inside: the dial, the servo mount, and the pockets for the Arduino and breadboard.",
+    },
+    body: [
+      "For a hardware challenge in my OMSCS class, I built a distance gauge: an ultrasonic sensor measures how far away something is, a Kalman filter smooths the reading, and a servo swings a needle across a dial. It worked, but it was a pile of wires, so I designed a proper enclosure for it.",
+      "The box holds the UNO, the breadboard and the HC-SR04, whose two sensors look out through round holes in the front. The lid has the dial built in. It reads 5 to 50 cm, the same range as the Arduino code, and the SG90 servo mounts behind it so the needle pivots right at the center.",
+    ],
+    specs: [
+      ["Box", "172 × 130 mm"],
+      ["Parts", "Box, dial lid, needle"],
+      ["Dial range", "5–50 cm"],
+      ["Supports", "None"],
+    ],
+    note: "Print the 25-minute fit test first. It checks that the sensor lines up with the holes and that the servo slides in, before you spend 11 hours on the real parts.",
   },
 ];
