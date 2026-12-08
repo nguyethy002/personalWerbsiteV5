@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// "Send it to Tea" photo booth submissions. Visitors may only add a small
+// JPEG/PNG with an optional short name and note. Nobody can read, list,
+// overwrite or delete through the web; Tea views them in the Firebase console.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /submissions/{file} {
+      allow create: if resource == null // new files only, never overwrite
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png)')
+        && request.resource.metadata.keys().hasOnly(['name', 'note'])
+        && request.resource.metadata.get('name', '').size() <= 40
+        && request.resource.metadata.get('note', '').size() <= 200;
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

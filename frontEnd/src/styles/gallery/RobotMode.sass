@@ -203,3 +203,65 @@ $panel: #0b1517
 @media (prefers-reduced-motion: reduce)
   .rm-example
     transition: none
+
+// Review the snapshot: save it, send it to Tea, or retake
+.rm-review
+  @apply w-full flex flex-col sm:flex-row gap-4 items-center sm:items-start
+  @apply bg-white rounded-2xl p-4
+  box-shadow: 0 12px 24px -10px rgba(10, 30, 30, 0.35), 0 0 0 1px rgba(21, 128, 61, 0.15)
+  animation: rm-review-in 0.35s ease-out both
+  img
+    @apply rounded-lg w-full sm:w-1/2
+    aspect-ratio: 4 / 3
+    object-fit: cover
+    transform: rotate(-1.5deg)
+    box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.4)
+
+.rm-send, .rm-sent
+  @apply flex-1 w-full flex flex-col gap-2 text-green-900
+
+.rm-send-title, .rm-sent-title
+  @apply text-xl font-extrabold text-green-700
+
+.rm-send
+  label
+    @apply flex flex-col gap-1 text-sm font-semibold
+    em
+      @apply not-italic font-normal text-green-700/70
+  input, textarea
+    @apply rounded-lg px-3 py-2 font-normal text-base text-green-950 bg-green-50
+    @apply outline-none resize-none
+    box-shadow: inset 0 0 0 1.5px rgba(21, 128, 61, 0.3)
+    &:focus
+      box-shadow: inset 0 0 0 2px #15803d
+
+.rm-send-fine
+  @apply text-xs text-green-800/70
+
+.rm-send-error
+  @apply text-sm font-semibold text-red-700
+
+.rm-review-actions
+  @apply flex flex-wrap gap-2 mt-1
+  button
+    @apply rounded-full px-4 py-2 font-semibold transition-colors
+    color: #fff
+    background: #15803d
+    &:hover, &:focus-visible
+      background: #166534
+    &:disabled
+      @apply cursor-wait opacity-80
+    &.rm-secondary
+      @apply bg-white text-green-800
+      box-shadow: inset 0 0 0 2px #15803d
+      &:hover, &:focus-visible
+        @apply bg-green-50
+
+@keyframes rm-review-in
+  from
+    opacity: 0
+    transform: translateY(10px)
+
+@media (prefers-reduced-motion: reduce)
+  .rm-review
+    animation: none

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "../../styles/gallery/RobotMode.sass";
 import { drawTeaBot, type Face } from "./teaBot";
+import SnapshotReview from "./SnapshotReview";
 import exampleShot from "../../assets/tea-bot-example.jpg";
 
 // "Turn me into a robot": the visitor's camera feed with an original robot
@@ -60,6 +61,7 @@ const RobotMode = () => {
   const [shotCount, setShotCount] = useState<number | null>(null); // 1..3 while counting
   const [flash, setFlash] = useState(false);
   const shotTimerRef = useRef(0);
+  const [shot, setShot] = useState<{ photo: Blob; url: string } | null>(null);
 
   const setStatus = (s: Status) => {
     statusRef.current = s;
@@ -278,20 +280,32 @@ const RobotMode = () => {
     setStatus("ready");
   };
 
+  // Grab the current frame for review (save / send it to Tea / retake)
   const snapshot = () => {
-    canvasRef.current?.toBlob((blob) => {
-      if (!blob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "tea-bot-me.png";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    canvasRef.current?.toBlob(
+      (photo) => {
+        if (!photo) return;
+        setShot((old) => {
+          if (old) URL.revokeObjectURL(old.url);
+          return { photo, url: URL.createObjectURL(photo) };
+        });
+      },
+      "image/jpeg",
+      0.9
+    );
+  };
+
+  const closeShot = () => {
+    setShot((old) => {
+      if (old) URL.revokeObjectURL(old.url);
+      return null;
     });
   };
 
   // Count 1, 2, 3 on screen (not on the canvas, so it isn't in the photo), then snap
   const startShot = () => {
     if (shotCount !== null) return;
+    closeShot();
     const tick = (n: number) => {
       if (n > SHOT_COUNT) {
         setShotCount(null);
@@ -387,6 +401,8 @@ const RobotMode = () => {
           <button onClick={stop}>Camera off</button>
         </div>
       )}
+
+      {shot && <SnapshotReview photo={shot.photo} url={shot.url} onClose={closeShot} />}
     </section>
   );
 };

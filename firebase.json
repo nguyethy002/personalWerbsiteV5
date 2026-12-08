@@ -20,5 +20,8 @@
       "npm --prefix \"./functions\" run lint",
       "npm --prefix \"./functions\" run build"
     ]
+  },
+  "storage": {
+    "rules": "storage.rules"
   }
 }
