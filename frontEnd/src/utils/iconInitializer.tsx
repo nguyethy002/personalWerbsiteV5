@@ -18,6 +18,7 @@ export const initializeIconList = () => {
     fab.faYoutube,
     fas.faInfo,
     fas.faCompass,
+    fas.faCube,
   ];
 
   // Set up icon libraries

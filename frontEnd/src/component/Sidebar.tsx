@@ -5,12 +5,13 @@ import "../styles/Sidebar.sass";
 import { LogoAnimated as Logo } from "../assets";
 
 // Define the navigation items with correct FontAwesome icon styles
-const NAV_ITEMS: { to: string; label: string; icon: [string, string] }[] = [
+const NAV_ITEMS: { to: string; label: string; short?: string; icon: [string, string] }[] = [
   { to: "/", label: "Home", icon: ["fas", "home"] }, // Solid Home Icon
   { to: "/dashboard", label: "About", icon: ["fas", "info-circle"] }, // Solid Info Circle Icon
   { to: "/project", label: "Project", icon: ["fas", "folder"] }, // Solid Folder Icon
   { to: "/blog", label: "Blog", icon: ["fas", "pen"] }, // Solid Pen Icon
   { to: "/adventure", label: "Adventure", icon: ["fas", "compass"] },
+  { to: "/prints", label: "3D Prints", short: "Prints", icon: ["fas", "cube"] },
   { to: "/youtube", label: "YouTube", icon: ["fab", "youtube"] },
 ];
 
@@ -75,7 +76,7 @@ const Header = () => {
             }
           >
             <Icon icon={item.icon} className="bottom-nav-icon" />
-            <span className="bottom-nav-label">{item.label}</span>
+            <span className="bottom-nav-label">{item.short ?? item.label}</span>
           </NavLink>
         ))}
       </nav>
