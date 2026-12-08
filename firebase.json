@@ -15,6 +15,13 @@
         }
       },
       {
+        "source": "/api/valorant",
+        "function": {
+          "functionId": "valorant",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
@@ -33,6 +40,11 @@
     {
       "source": "duolingo-fn",
       "codebase": "duolingo",
+      "runtime": "nodejs22"
+    },
+    {
+      "source": "valorant-fn",
+      "codebase": "valorant",
       "runtime": "nodejs22"
     }
   ],

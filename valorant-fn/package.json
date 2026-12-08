@@ -1,0 +1,14 @@
+{
+  "name": "valorant-fn",
+  "private": true,
+  "description": "Live Valorant rank and recent matches for the About page, served at /api/valorant",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.10.0",
+    "firebase-functions": "^6.6.0"
+  }
+}

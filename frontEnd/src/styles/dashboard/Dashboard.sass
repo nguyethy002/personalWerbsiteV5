@@ -33,6 +33,9 @@
         .social-icon
           @extend .common-spacing
         .span-row
+          @apply grid gap-4
+          @screen md
+            grid-template-columns: repeat(2, minmax(0, 1fr))
           @screen lg
             grid-column: 1 / -1
           .card-container
@@ -49,12 +52,14 @@
             max-width: 28rem
             li
               @apply grid items-center gap-3 text-yellow-900 font-semibold
-              grid-template-columns: 8rem 1fr auto
+              grid-template-columns: auto 1fr auto
             .duo-bar
               @apply block h-2.5 rounded-full overflow-hidden
               background: rgba(255, 255, 255, 0.55)
               span
                 @apply block h-full rounded-full bg-green-700
+            .duo-course-name, .duo-xp
+              @apply whitespace-nowrap
             .duo-xp
               @apply text-sm tabular-nums
           .duo-loading
@@ -68,6 +73,78 @@
               @apply bg-green-800
             &:focus-visible
               @apply outline outline-2 outline-offset-2 outline-green-900
+        .gaming
+          .game-tabs
+            @apply inline-flex rounded-full p-1 mb-2 gap-1
+            background: rgba(255, 255, 255, 0.5)
+            button
+              @apply rounded-full px-4 py-1 font-bold text-yellow-900 transition-colors
+              &:hover
+                background: rgba(255, 255, 255, 0.6)
+              &[aria-selected="true"]
+                @apply text-white bg-rose-700
+              &:focus-visible
+                @apply outline outline-2 outline-offset-2 outline-yellow-900
+          &.league
+            .game-tabs button[aria-selected="true"], .val-link
+              @apply bg-cyan-800
+            .val-link:hover
+              @apply bg-cyan-900
+            .val-rank .val-tier
+              @apply text-cyan-900
+          .val-rank
+            @apply flex items-center gap-3 my-1
+            img
+              @apply w-14 h-14
+            .val-tier
+              @apply text-rose-800 font-extrabold text-xl leading-tight
+            .val-rr
+              @apply text-sm font-semibold text-yellow-900
+            .val-up
+              @apply text-green-800
+            .val-down
+              @apply text-rose-800
+          .val-peak
+            @apply flex items-center gap-1.5 text-sm font-semibold
+            img
+              @apply w-6 h-6
+          .val-summary
+            @apply text-sm mt-2 font-semibold
+          .val-matches
+            @apply my-2 grid gap-1.5
+            li
+              @apply grid items-center gap-x-2 text-yellow-900 font-semibold text-sm rounded-lg pr-2
+              grid-template-columns: 2rem minmax(0, 1fr) auto auto
+              background: rgba(255, 255, 255, 0.45)
+              border-left: 4px solid
+              &.win
+                border-left-color: #15803d
+              &.loss
+                border-left-color: #be123c
+            img
+              @apply w-8 h-8 rounded-l-md
+              background: #1f2937
+            .val-map
+              @apply truncate
+            .val-kda
+              @apply tabular-nums
+            .val-result
+              @apply tabular-nums font-extrabold text-right whitespace-nowrap
+            .win .val-result
+              @apply text-green-800
+            .loss .val-result
+              @apply text-rose-800
+          .val-link
+            @apply inline-block mt-2 rounded-full px-5 py-2 font-bold no-underline
+            @apply text-white bg-rose-700 transition-colors
+            &:hover
+              @apply bg-rose-800
+            &:focus-visible
+              @apply outline outline-2 outline-offset-2 outline-rose-900
+          .val-loading
+            @apply italic
+          .val-legal
+            @apply text-xs mt-2 opacity-80
         .coursework
           @apply grid grid-cols-3 gap-4
           img

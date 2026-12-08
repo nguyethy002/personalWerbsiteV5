@@ -13,6 +13,7 @@ import { Radar, Doughnut } from "react-chartjs-2";
 import { DashboardImage } from "../../assets";
 import PaperUnfold from "./PaperUnfold";
 import LanguagesCard from "./LanguagesCard";
+import GamingCard from "./GamingCard";
 import { Card } from "..";
 import {
   academicList,
@@ -109,6 +110,7 @@ const Dashboard = () => {
             <div>{renderSocialList()}</div>
             <div className="span-row">
               <LanguagesCard />
+              <GamingCard />
             </div>
           </div>
         </div>
