@@ -32,7 +32,7 @@ const entry = (e) =>
   };
 
 export const league = onRequest(
-  { region: "us-central1", memory: "128MiB", maxInstances: 2, secrets: [RIOT_API_KEY] },
+  { region: "us-central1", memory: "256MiB", maxInstances: 2, secrets: [RIOT_API_KEY] },
   async (req, res) => {
     try {
       // PUUIDs differ per API key, so look it up from the Riot ID each time.

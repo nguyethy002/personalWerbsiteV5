@@ -22,7 +22,7 @@ const get = async (path) => {
 const tier = (t) => (t && t.id ? { name: t.name, icon: `${TIERS}/${t.id}/smallicon.png` } : null);
 
 export const valorant = onRequest(
-  { region: "us-central1", memory: "128MiB", maxInstances: 2, secrets: [HENRIK_API_KEY] },
+  { region: "us-central1", memory: "256MiB", maxInstances: 2, secrets: [HENRIK_API_KEY] },
   async (req, res) => {
     try {
       const [mmr, matches] = await Promise.all([
