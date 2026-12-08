@@ -1,0 +1,124 @@
+// The side bar as a little map (see component/map/MiniMap.tsx)
+$ink: #3b2a1a
+$sea: #bfe0dc
+$sand: #f3e3bf
+$coast: #b08a57
+$trail: #8a5a2b
+$width: 150px
+
+.mini-map
+  @apply fixed top-0 left-0 h-screen flex flex-col items-center
+  width: $width
+  z-index: 999
+  padding: 10px 8px 12px
+  color: $ink
+  background: radial-gradient(ellipse at 50% 40%, #cfe9e5 0%, $sea 60%, #a6cdc7 100%)
+  box-shadow: inset -6px 0 0 #f6e7c8, inset -8px 0 0 $coast, 4px 0 14px rgba(0, 0, 0, 0.12)
+
+.mm-title
+  @apply font-extrabold leading-none text-center
+  font-size: 15px
+  color: #14532d
+  text-shadow: 0 1px 0 #f6e7c8
+  margin: 2px 8px 6px 0
+
+.mm-land
+  @apply relative w-full flex-1
+  margin-right: 8px
+  width: calc(100% - 8px)
+
+.mm-ground
+  @apply absolute inset-0 w-full h-full
+  .mm-island
+    fill: $sand
+    stroke: $coast
+    stroke-width: 2.5
+    vector-effect: non-scaling-stroke
+  .mm-trail
+    fill: none
+    stroke: $trail
+    stroke-width: 3
+    stroke-linecap: round
+    stroke-dasharray: 1 8
+    vector-effect: non-scaling-stroke
+    animation: mm-march 1.6s linear infinite
+
+.mm-tree, .mm-place
+  @apply absolute
+  transform: translate(-50%, -50%)
+
+.mm-tree
+  @apply pointer-events-none
+  width: 13px
+
+.mm-place
+  @apply flex flex-col items-center no-underline
+  z-index: 2
+  color: $ink
+  .mm-art
+    @apply block
+    width: min(46px, 6.2vh)
+    transition: transform 0.2s
+  .mm-label
+    @apply whitespace-nowrap rounded font-bold leading-tight
+    margin-top: -3px
+    padding: 1px 6px 2px
+    font-size: 11px
+    background: #fdf6e3
+    box-shadow: 0 0 0 1px $coast
+    transition: background 0.2s, color 0.2s
+  &:hover, &:focus-visible
+    outline: none
+    .mm-art
+      transform: translateY(-3px) scale(1.12)
+    .mm-label
+      background: #15803d
+      color: #fff
+  &:focus-visible .mm-label
+    outline: 2px solid #14532d
+    outline-offset: 2px
+  &.is-here .mm-label
+    background: #c2410c
+    color: #fff
+
+// Tea, bobbing over the page you're on
+.mm-you
+  @apply absolute pointer-events-none
+  width: min(28px, 4vh)
+  bottom: 100%
+  margin-bottom: -8px
+  animation: mm-hop 1.4s ease-in-out infinite
+
+.mm-expand
+  @apply rounded-full font-bold whitespace-nowrap
+  margin: 8px 8px 0 0
+  padding: 6px 12px
+  font-size: 12px
+  color: #fff
+  background: #c2410c
+  box-shadow: 0 0 0 2px #f6e7c8, 0 3px 8px rgba(0, 0, 0, 0.2)
+  transition: background 0.2s, transform 0.2s
+  &:hover, &:focus-visible
+    background: #9a3412
+    transform: scale(1.05)
+  &:focus-visible
+    outline: 2px solid #14532d
+    outline-offset: 2px
+
+// Short windows: drop the extras so the landmarks keep their room
+@media (max-height: 560px)
+  .mm-title, .mm-tree
+    display: none
+  .mm-place .mm-label
+    font-size: 10px
+
+@keyframes mm-march
+  to
+    stroke-dashoffset: -18
+@keyframes mm-hop
+  50%
+    transform: translateY(-4px)
+
+@media (prefers-reduced-motion: reduce)
+  .mm-trail, .mm-you
+    animation: none !important

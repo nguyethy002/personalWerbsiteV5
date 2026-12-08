@@ -17,10 +17,8 @@
       @apply text-2xl text-green-300
       @apply w-screen h-screen
       @apply bg-blue-800
-// Keep page content clear of the fixed sidebar (closed: 4rem, open: 16rem)
+// Keep page content clear of the mini map on the side (150px)
 @screen md
   .app-container .app
     transition: padding-left 300ms ease-in-out
-    padding-left: max(10%, 6rem)
-  body.sidebar-open .app-container .app
-    padding-left: 18rem
+    padding-left: calc(150px + clamp(16px, 4vw, 64px)) // clear of the mini map

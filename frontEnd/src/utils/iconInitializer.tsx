@@ -19,6 +19,7 @@ export const initializeIconList = () => {
     fas.faInfo,
     fas.faCompass,
     fas.faCube,
+    fas.faMap,
   ];
 
   // Set up icon libraries

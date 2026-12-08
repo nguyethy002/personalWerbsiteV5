@@ -1,88 +1,60 @@
 @use "./general" as *
 
-.header
-  @apply flex flex-row
-  @apply justify-center items-center
-  @apply bg-green-700
-  @apply shadow-md
-  z-index: 1000
-  position: relative
-
-  .sidebar
-    @apply fixed top-0 left-0 min-h-screen bg-green-700
-    @apply overflow-hidden
-    @apply transition-all duration-300 ease-in-out
-    z-index: 999
-    display: flex
-    flex-direction: column
-    justify-content: center
-    @apply w-0 // default collapsed width
-   
-
-    &.open
-      @apply w-64 // Open width of the sidebar
-
-    &.closed
-      @apply w-16 // Adjust collapsed state to show just the button
-
-    nav
-      @apply w-full
-      @apply p-1
-      @screen md
-        @apply flex flex-col
-        @apply justify-center items-center
-        @apply h-full p-0
-      flex-grow: 1
-
-    ul
-      @apply flex flex-col items-center
-
-    li
-      a
-        @apply text-white
-        @extend .common-text
-        &:hover, &:focus
-          @apply text-orange-400
-
-    .line
-      @extend .common-spacing
-      @apply h-20 text-orange-400
-
-    .sidebar-buttons
-      display: flex
-      justify-content: center
-      margin-top: auto // This will push the button to the bottom of the sidebar
-
-    .sidebar-toggle
-      @apply p-2 bg-orange-500 text-white rounded-lg
-      @apply hover:bg-orange-700
-      @apply transition-colors duration-300 ease-in-out
-      @apply self-center // To center the button horizontally
-      @apply mb-4 // To add some margin from the bottom
-
-// Bottom nav styles for mobile
+// Phone bottom bar: a parchment strip with the map's landmarks
 .bottom-nav
-  @apply fixed bottom-0 left-0 w-full flex justify-around items-center bg-green-700 z-50
-  @apply py-2
-  border-top: 2px solid #e5e7eb
-  box-shadow: 0 -2px 8px rgba(0,0,0,0.08)
+  @apply fixed bottom-0 left-0 w-full flex justify-around items-stretch z-50
+  padding: 6px 2px calc(6px + env(safe-area-inset-bottom))
+  background: #fdf6e3
+  border-top: 2px solid #b08a57
+  box-shadow: 0 -4px 12px rgba(59, 42, 26, 0.12)
 
   .bottom-nav-link
-    @apply flex flex-col items-center justify-center text-white px-2
-    font-size: 1rem
-    &.selected
-      @apply text-orange-400 font-bold
-    &:hover, &:focus
-      @apply text-orange-400
+    @apply flex flex-1 flex-col items-center justify-center rounded-lg no-underline
+    min-width: 0
+    min-height: 48px
+    padding: 2px 1px
+    color: #3b2a1a
+    &:hover .bottom-nav-art
+      transform: translateY(-2px)
+    &:focus-visible
+      outline: 2px solid #14532d
+      outline-offset: 1px
+    &.selected .bottom-nav-label
+      color: #fff
+      background: #c2410c
 
-  .bottom-nav-icon
-    font-size: 1.5rem
-    margin-bottom: 2px
+  .bottom-nav-art
+    @apply block
+    width: 30px
+    height: 30px
+    transition: transform 0.15s
+    svg
+      @apply w-full h-full
 
   .bottom-nav-label
-    font-size: 0.75rem
+    @apply rounded-full font-bold whitespace-nowrap leading-tight
     margin-top: 1px
+    padding: 0 5px
+    font-size: 0.66rem
 
 @screen md
   .bottom-nav
     display: none !important
+
+// Floating map button on phones, just above the bottom bar
+.map-fab
+  @apply fixed grid place-items-center rounded-full text-white
+  @apply transition-colors duration-200
+  right: 14px
+  bottom: calc(86px + env(safe-area-inset-bottom))
+  width: 52px
+  height: 52px
+  z-index: 60
+  font-size: 1.35rem
+  background: #c2410c
+  box-shadow: 0 0 0 3px #fdf6e3, 0 6px 14px rgba(0, 0, 0, 0.3)
+  &:hover
+    background: #9a3412
+  &:focus-visible
+    outline: 3px solid #14532d
+    outline-offset: 3px
