@@ -328,6 +328,7 @@ const RobotMode = () => {
         <span className="rm-kicker">Interactive</span>
         <h2 id="robot-mode-title">Your turn</h2>
         <p>Step into the exhibit and become a robot.</p>
+        <p className="rm-invite">📸 Then snap a photo and send it to me. I'd love to see you! 💌</p>
       </div>
 
       {!live && (
@@ -400,6 +401,10 @@ const RobotMode = () => {
           {status === "suited" && <button onClick={turnBack}>Turn back</button>}
           <button onClick={stop}>Camera off</button>
         </div>
+      )}
+
+      {status === "suited" && !shot && (
+        <p className="rm-nudge">Looking good! Take a snapshot and send it to me 💌</p>
       )}
 
       {shot && <SnapshotReview photo={shot.photo} url={shot.url} onClose={closeShot} />}
