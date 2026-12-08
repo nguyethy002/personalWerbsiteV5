@@ -8,7 +8,7 @@ import { onRequest } from "firebase-functions/v2/https";
 const USERNAME = "tea34999";
 const PROFILE = `https://www.duolingo.com/2017-06-30/users?username=${USERNAME}`;
 
-export const duolingo = onRequest({ region: "us-central1", memory: "128MiB", maxInstances: 2 }, async (req, res) => {
+export const duolingo = onRequest({ region: "us-central1", memory: "256MiB", maxInstances: 2 }, async (req, res) => {
   try {
     const r = await fetch(PROFILE, { headers: { "User-Agent": "Mozilla/5.0 (personal website stats card)" } });
     if (!r.ok) throw new Error(`Duolingo answered ${r.status}`);

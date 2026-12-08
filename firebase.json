@@ -22,6 +22,13 @@
         }
       },
       {
+        "source": "/api/league",
+        "function": {
+          "functionId": "league",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
@@ -45,6 +52,11 @@
     {
       "source": "valorant-fn",
       "codebase": "valorant",
+      "runtime": "nodejs22"
+    },
+    {
+      "source": "league-fn",
+      "codebase": "league",
       "runtime": "nodejs22"
     }
   ],
