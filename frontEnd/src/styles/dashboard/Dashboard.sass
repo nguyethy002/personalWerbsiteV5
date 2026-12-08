@@ -32,6 +32,42 @@
           @apply mr-4
         .social-icon
           @extend .common-spacing
+        .span-row
+          @screen lg
+            grid-column: 1 / -1
+          .card-container
+            @apply min-h-0
+        .languages
+          .duo-stats
+            @apply flex flex-wrap gap-x-6 gap-y-1 my-1
+          .duo-stat
+            @apply flex items-center gap-1.5
+            b
+              @apply text-green-800 font-extrabold text-xl
+          .duo-courses
+            @apply my-2 grid gap-1.5
+            max-width: 28rem
+            li
+              @apply grid items-center gap-3 text-yellow-900 font-semibold
+              grid-template-columns: 8rem 1fr auto
+            .duo-bar
+              @apply block h-2.5 rounded-full overflow-hidden
+              background: rgba(255, 255, 255, 0.55)
+              span
+                @apply block h-full rounded-full bg-green-700
+            .duo-xp
+              @apply text-sm tabular-nums
+          .duo-loading
+            @apply italic
+          .duo-live
+            @apply text-xs mt-1 opacity-80
+          .duolingo-link
+            @apply inline-block mt-2 rounded-full px-5 py-2 font-bold no-underline
+            @apply text-white bg-green-700 transition-colors
+            &:hover
+              @apply bg-green-800
+            &:focus-visible
+              @apply outline outline-2 outline-offset-2 outline-green-900
         .coursework
           @apply grid grid-cols-3 gap-4
           img

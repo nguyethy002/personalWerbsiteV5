@@ -8,19 +8,34 @@
     ],
     "rewrites": [
       {
+        "source": "/api/duolingo",
+        "function": {
+          "functionId": "duolingo",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
     ]
   },
-  "functions": {
-    "source": "functions",
-    "runtime": "nodejs24",
-    "predeploy": [
-      "npm --prefix \"./functions\" run lint",
-      "npm --prefix \"./functions\" run build"
-    ]
-  },
+  "functions": [
+    {
+      "source": "functions",
+      "runtime": "nodejs24",
+      "predeploy": [
+        "npm --prefix \"./functions\" run lint",
+        "npm --prefix \"./functions\" run build"
+      ],
+      "codebase": "default"
+    },
+    {
+      "source": "duolingo-fn",
+      "codebase": "duolingo",
+      "runtime": "nodejs22"
+    }
+  ],
   "storage": {
     "rules": "storage.rules"
   }

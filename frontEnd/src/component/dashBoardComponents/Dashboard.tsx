@@ -12,6 +12,7 @@ import {
 import { Radar, Doughnut } from "react-chartjs-2";
 import { DashboardImage } from "../../assets";
 import PaperUnfold from "./PaperUnfold";
+import LanguagesCard from "./LanguagesCard";
 import { Card } from "..";
 import {
   academicList,
@@ -30,7 +31,7 @@ ChartJS.register(
   Legend,
   PointElement, // Make sure to register PointElement
   CategoryScale,
-  LinearScale
+  LinearScale,
 );
 
 const Dashboard = () => {
@@ -106,6 +107,9 @@ const Dashboard = () => {
               </div>
             </div>
             <div>{renderSocialList()}</div>
+            <div className="span-row">
+              <LanguagesCard />
+            </div>
           </div>
         </div>
         <div className="experience-container">
