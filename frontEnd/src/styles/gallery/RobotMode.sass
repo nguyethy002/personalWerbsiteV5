@@ -142,3 +142,64 @@ $panel: #0b1517
 @media (prefers-reduced-motion: reduce)
   .rm-turn
     animation: none
+
+// Snapshot countdown (1, 2, 3) and camera flash; kept off the canvas so they
+// don't end up in the photo
+.rm-count
+  @apply absolute inset-0 flex items-center justify-center pointer-events-none
+  @apply font-extrabold
+  font-size: clamp(80px, 22vw, 180px)
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace
+  color: #fff
+  text-shadow: 0 0 20px $cyan, 0 0 50px rgba(94, 234, 212, 0.7), 0 4px 12px rgba(0, 0, 0, 0.6)
+  animation: rm-count-pop 1s ease-out both
+
+.rm-flash
+  @apply absolute inset-0 pointer-events-none bg-white
+  animation: rm-flash 0.4s ease-out both
+
+.rm-actions button:disabled
+  @apply cursor-wait opacity-80
+
+@keyframes rm-count-pop
+  0%
+    transform: scale(1.8)
+    opacity: 0
+  20%
+    transform: scale(1)
+    opacity: 1
+  80%
+    opacity: 1
+  100%
+    transform: scale(0.85)
+    opacity: 0
+
+@keyframes rm-flash
+  from
+    opacity: 0.9
+  to
+    opacity: 0
+
+@media (prefers-reduced-motion: reduce)
+  .rm-count
+    animation: none
+
+// Example snapshot shown before the camera is on, as a tilted instant photo
+.rm-example
+  @apply bg-white p-2 pb-1 rounded-sm
+  width: min(300px, 80%)
+  transform: rotate(-2.5deg)
+  box-shadow: 0 12px 24px -8px rgba(10, 30, 30, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.06)
+  transition: transform 0.25s
+  &:hover
+    transform: rotate(0) scale(1.03)
+  img
+    @apply w-full block
+    aspect-ratio: 4 / 3
+    object-fit: cover
+  figcaption
+    @apply text-center text-sm font-semibold text-green-800 py-1.5
+
+@media (prefers-reduced-motion: reduce)
+  .rm-example
+    transition: none

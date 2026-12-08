@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "../../styles/gallery/RobotMode.sass";
-import { drawHelmet, type Face } from "./robotHelmet";
+import { drawTeaBot, type Face } from "./teaBot";
+import exampleShot from "../../assets/tea-bot-example.jpg";
 
 // "Turn me into a robot": the visitor's camera feed with an original robot
 // helmet that follows their face. Everything runs in the browser; no video
@@ -14,6 +15,7 @@ const HAND_MODEL_URL =
   "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
 const SUIT_UP_MS = 2600; // the armor assembles piece by piece
 const HOLD_MS = 5000; // how long to hold a finger on "Turn me"
+const SHOT_COUNT = 3; // snapshot counts 1, 2, 3, then takes the picture
 
 type Status = "idle" | "starting" | "ready" | "suited" | "error";
 type HandTracker = {
@@ -55,13 +57,23 @@ const RobotMode = () => {
   const [status, setStatusState] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [count, setCount] = useState(5);
+  const [shotCount, setShotCount] = useState<number | null>(null); // 1..3 while counting
+  const [flash, setFlash] = useState(false);
+  const shotTimerRef = useRef(0);
 
   const setStatus = (s: Status) => {
     statusRef.current = s;
     setStatusState(s);
   };
 
+  const cancelShot = useCallback(() => {
+    clearTimeout(shotTimerRef.current);
+    setShotCount(null);
+    setFlash(false);
+  }, []);
+
   const stop = useCallback(() => {
+    cancelShot();
     cancelAnimationFrame(rafRef.current);
     streamRef.current?.getTracks().forEach((t) => t.stop());
     streamRef.current = null;
@@ -73,7 +85,7 @@ const RobotMode = () => {
     holdRef.current = 0;
     statusRef.current = "idle";
     setStatusState("idle");
-  }, []);
+  }, [cancelShot]);
 
   useEffect(() => stop, [stop]);
 
@@ -169,7 +181,7 @@ const RobotMode = () => {
           : target;
       }
       if (faceRef.current) {
-        drawHelmet(ctx, faceRef.current, now, suit);
+        drawTeaBot(ctx, faceRef.current, now, suit);
       } else {
         ctx.fillStyle = "#5eead4";
         ctx.font = `bold ${Math.round(W / 28)}px ui-monospace, Consolas, monospace`;
@@ -260,6 +272,7 @@ const RobotMode = () => {
   };
 
   const turnBack = () => {
+    cancelShot();
     holdRef.current = 0;
     faceRef.current = null;
     setStatus("ready");
@@ -270,10 +283,27 @@ const RobotMode = () => {
       if (!blob) return;
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "robot-me.png";
+      a.download = "tea-bot-me.png";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
+  };
+
+  // Count 1, 2, 3 on screen (not on the canvas, so it isn't in the photo), then snap
+  const startShot = () => {
+    if (shotCount !== null) return;
+    const tick = (n: number) => {
+      if (n > SHOT_COUNT) {
+        setShotCount(null);
+        snapshot();
+        setFlash(true);
+        shotTimerRef.current = window.setTimeout(() => setFlash(false), 400);
+        return;
+      }
+      setShotCount(n);
+      shotTimerRef.current = window.setTimeout(() => tick(n + 1), 1000);
+    };
+    tick(1);
   };
 
   const live = status === "ready" || status === "suited";
@@ -285,6 +315,13 @@ const RobotMode = () => {
         <h2 id="robot-mode-title">Your turn</h2>
         <p>Step into the exhibit and become a robot.</p>
       </div>
+
+      {!live && (
+        <figure className="rm-example">
+          <img src={exampleShot} alt="Example snapshot: Tea in the tea-bot suit, making a peace sign" loading="lazy" />
+          <figcaption>Example snapshot ✌️</figcaption>
+        </figure>
+      )}
 
       <div className={`rm-stage ${live ? "rm-live" : ""}`}>
         <video ref={videoRef} playsInline muted />
@@ -324,9 +361,16 @@ const RobotMode = () => {
           </>
         )}
 
+        {shotCount !== null && (
+          <div className="rm-count" key={shotCount} role="status" aria-live="assertive">
+            {shotCount}
+          </div>
+        )}
+        {flash && <div className="rm-flash" aria-hidden="true" />}
+
         {status === "suited" && (
           <div className="rm-hud" aria-hidden="true">
-            <span>SUIT ONLINE</span>
+            <span>TEA-BOT ONLINE</span>
             <span>{faceTrackerRef.current ? "FACE LOCK ●" : "MANUAL FIT"}</span>
           </div>
         )}
@@ -334,7 +378,11 @@ const RobotMode = () => {
 
       {live && (
         <div className="rm-actions">
-          {status === "suited" && <button onClick={snapshot}>📸 Snapshot</button>}
+          {status === "suited" && (
+            <button onClick={startShot} disabled={shotCount !== null}>
+              {shotCount !== null ? "Say tea! 🍵" : "📸 Snapshot"}
+            </button>
+          )}
           {status === "suited" && <button onClick={turnBack}>Turn back</button>}
           <button onClick={stop}>Camera off</button>
         </div>
