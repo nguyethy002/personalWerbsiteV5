@@ -9,27 +9,47 @@
   h2
     @extend .common-h2
   h3
-    @extend .common-h3
+    @apply text-2xl font-semibold mb-2
   p
     @extend .common-small-text
+  // Photo beside the name, then the cards below in two even columns
   .intro
+    @apply flex flex-col items-center gap-8 w-full max-w-5xl mb-10 text-center
+    @screen md
+      @apply flex-row text-left gap-12
+    .intro-photo
+      @apply flex-none
+      img
+        max-height: 340px
+        width: auto
     .intro-content
-      @extend .common-spacing
-      @apply text-green-700
+      @apply flex flex-col items-center
+      @screen md
+        @apply items-start
+      h1
+        @apply mb-3
+    .intro-names
+      @apply text-green-800 m-0 mb-2 italic
+      span
+        @apply not-italic
+    .intro-role
+      @apply text-yellow-900 m-0 mb-4
+    .intro-tags
+      @apply flex flex-wrap justify-center gap-2 list-none p-0 m-0
+      @screen md
+        @apply justify-start
+      li
+        @apply text-sm font-semibold text-green-800 rounded-full px-3 py-1
+        border: 1px solid rgba(21, 128, 61, 0.35)
   .dashboard-wrapper
-    @apply flex flex-col-reverse
-    @screen xl
-      @apply grid
-      grid-template-columns: 2fr 1fr
+    @apply w-full max-w-5xl
     .dashboard
       @apply flex-grow w-full
       @extend  .common-spacing
       .cards-display
         @screen lg
-          @apply grid grid-cols-2 gap-2
+          @apply grid grid-cols-2 gap-4
           @apply my-4
-        @screen xl
-          @apply mr-4
         .social-icon
           @extend .common-spacing
         .span-row
@@ -55,7 +75,7 @@
               grid-template-columns: auto 1fr auto
             .duo-bar
               @apply block h-2.5 rounded-full overflow-hidden
-              background: rgba(255, 255, 255, 0.55)
+              background: rgba(146, 64, 14, 0.1)
               span
                 @apply block h-full rounded-full bg-green-700
             .duo-course-name, .duo-xp
@@ -76,11 +96,11 @@
         .gaming
           .game-tabs
             @apply inline-flex rounded-full p-1 mb-2 gap-1
-            background: rgba(255, 255, 255, 0.5)
+            background: rgba(146, 64, 14, 0.08)
             button
               @apply rounded-full px-4 py-1 font-bold text-yellow-900 transition-colors
               &:hover
-                background: rgba(255, 255, 255, 0.6)
+                background: rgba(146, 64, 14, 0.12)
               &[aria-selected="true"]
                 @apply text-white bg-rose-700
               &:focus-visible
@@ -115,7 +135,7 @@
             li
               @apply grid items-center gap-x-2 text-yellow-900 font-semibold text-sm rounded-lg pr-2
               grid-template-columns: 2rem minmax(0, 1fr) auto auto
-              background: rgba(255, 255, 255, 0.45)
+              background: rgba(146, 64, 14, 0.06)
               border-left: 4px solid
               &.win
                 border-left-color: #15803d
@@ -151,29 +171,3 @@
             @apply w-12
           p
             @extend  .common-spacing
-    .experience-container
-      @extend .common-spacing
-      .experience
-        // background-image: linear-gradient(0deg, rgba(19,20,23,1), rgba(19,20,23,0.2) 10%),linear-gradient(180deg, rgba(19,20,23,1), rgba(19,20,23,0.2) 50%), linear-gradient(90deg, rgba(19,20,23,1), rgba(19,20,23,0.5) 50%),url('../../asset/DashboardImage.png')
-        // background-position: bottom center
-        // background-size: cover
-        @apply flex flex-col
-        @apply justify-center items-center
-        img
-          max-height: 700px
-
-      .social-icon
-        @apply my-5
-        @screen lg
-          @apply flex flex-row
-          @apply justify-start items-center
-        a
-          @apply flex flex-row 
-          @apply justify-start items-center
-          width: 135.93px
-          @screen lg
-            @apply justify-center
-          svg
-            @apply h-10 w-10
-            @apply my-2 mr-2
-            @apply text-green-300

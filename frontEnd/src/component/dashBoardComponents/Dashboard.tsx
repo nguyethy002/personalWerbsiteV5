@@ -35,6 +35,15 @@ ChartJS.register(
   LinearScale,
 );
 
+const TAGS = [
+  "Coder",
+  "Guitarist",
+  "Gamer",
+  "Demon Slayer fan",
+  "Nature lover",
+  "Artist",
+];
+
 const Dashboard = () => {
   const renderSocialList = () =>
     courseList.map((ele) => (
@@ -48,19 +57,30 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-container">
-      <div className="intro">
-        <div className="intro-content">
-          <h1>Thy Nguyen</h1>
-          <p>27</p>
-          <p>Software engineer &amp; biophile</p>
-          <p>Coder · Guitarist · Gamer · Nature lover · Artist</p>
+      <header className="intro">
+        <div className="intro-photo">
+          <PaperUnfold src={DashboardImage} alt="Thy standing under a tree" />
         </div>
-      </div>
+        <div className="intro-content">
+          <span className="page-kicker">About me</span>
+          <h1>Thy Nguyen</h1>
+          <p className="intro-names">
+            Tea to friends · <span lang="ja">ミカ</span> Mika in Japanese
+          </p>
+          <p className="intro-role">27 · Software engineer &amp; biophile</p>
+          <ul className="intro-tags">
+            {TAGS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </header>
       <div className="dashboard-wrapper">
         <div className="dashboard">
           <div className="cards-display">
             <div>{renderAcademicList()}</div>
             <div className="card-container">
+              <h2 className="card-label">A typical day</h2>
               <div className="trait">
                 <Radar
                   data={traitGraph}
@@ -89,6 +109,7 @@ const Dashboard = () => {
               </div>
             </div>
             <div className="card-container">
+              <h2 className="card-label">Free time</h2>
               <div className="hobbie">
                 <Doughnut
                   data={hobbieGraph}
@@ -112,11 +133,6 @@ const Dashboard = () => {
               <LanguagesCard />
               <GamingCard />
             </div>
-          </div>
-        </div>
-        <div className="experience-container">
-          <div className="experience">
-            <PaperUnfold src={DashboardImage} alt="Thy standing under a tree" />
           </div>
         </div>
       </div>

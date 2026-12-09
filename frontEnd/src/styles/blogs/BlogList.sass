@@ -1,8 +1,8 @@
 @use "../general" as *
 
 .blog-container
-  @extend .common-spacing
-  @apply w-full
+  @apply flex flex-col items-center justify-start w-full flex-grow
+  @apply pt-10
   h1
     @extend .common-h1
 
@@ -16,7 +16,8 @@
 
 .blog-card
   @apply flex flex-col
-  @apply bg-orange-300 rounded-xl overflow-hidden
+  @extend .cream-surface
+  @apply rounded-xl overflow-hidden
   @apply transition-all duration-200 ease-out
   &:hover
     @apply shadow-lg

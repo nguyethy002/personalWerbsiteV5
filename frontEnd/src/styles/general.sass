@@ -1,9 +1,21 @@
 .common-h1
-  @apply text-2xl font-extrabold
+  @apply text-3xl font-bold
   @apply text-green-700
   @apply mb-10
   @screen lg
-    @apply text-6xl
+    @apply text-5xl
+
+// Small spaced-out label above a page title, e.g. "ABOUT ME"
+.page-kicker
+  @apply block mb-2
+  @apply text-xs font-bold uppercase text-green-700
+  letter-spacing: 0.35em
+
+// Cream card that sits on the peach background
+.cream-surface
+  background: #fffaf0
+  border: 1px solid rgba(146, 64, 14, 0.12)
+  box-shadow: 0 14px 30px -20px rgba(120, 53, 15, 0.45)
 
 .common-h2
   @apply text-2xl font-extrabold

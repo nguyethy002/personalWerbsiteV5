@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { EXHIBITION, LABELS, ArtLabel } from "./Gallery.data";
 import RobotVision from "./RobotVision";
 import RobotMode from "./RobotMode";
+import AdventureSwitch from "./AdventureSwitch";
 import "../../styles/gallery/Gallery.sass";
 
 type Artwork = ArtLabel & { file: string; src: string };
@@ -105,6 +106,7 @@ const Gallery = () => {
         <span className="gallery-count">
           {ARTWORKS.length > 0 ? `${ARTWORKS.length} ${ARTWORKS.length === 1 ? "piece" : "pieces"} on view` : "Opening soon"}
         </span>
+        <AdventureSwitch />
       </header>
 
       {ARTWORKS.length > 0 ? (

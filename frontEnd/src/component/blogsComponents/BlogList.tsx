@@ -41,7 +41,8 @@ const BlogList: React.FC = () => {
 
   return (
     <div className="blog-container">
-      <h1>All Blog Posts</h1>
+      <span className="page-kicker">Journal</span>
+      <h1>Blog</h1>
 
       {loading ? (
         <LoadingBar />

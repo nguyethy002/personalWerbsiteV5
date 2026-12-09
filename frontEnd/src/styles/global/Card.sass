@@ -6,15 +6,14 @@
   @apply rounded-xl
   // @apply shadow-xs
   // @apply bg-gray-900
-  @apply bg-orange-300
+  @extend .cream-surface
   @apply min-h-64 w-full
   @screen xl
     @apply h-full
-  h2
-    @apply text-green-700
-    @apply border-green-500 border-r-2
-    writing-mode: vertical-lr
-    text-orientation: mixed
+  // section label on top, e.g. "EDUCATION"
+  > .card > h2, > .card-label
+    @apply self-start text-xs font-bold uppercase text-green-700 m-0 mb-3
+    letter-spacing: 0.3em
   h3
     @apply text-yellow-900
   p
@@ -23,11 +22,9 @@
   @screen lg
     @apply my-0
 .card
-  @apply flex flex-row
-  @apply w-full
-  @apply items-center
+  @apply flex flex-col
+  @apply w-full h-full
   .content-container
-    @extend .common-spacing
-    @apply p-4
+    @apply flex flex-col flex-grow w-full
     @apply text-left
 

@@ -1,41 +1,36 @@
 @use "../general" as *
 
 .project-card
-  @extend .common-spacing
-  @apply relative
-  @apply w-full
-  height: 350px
-  @apply mb-10
-  // @apply bg-green-700
-  a
-    @extend .common-button
-  .image,.info-container
-    @apply block top-0 left-0
-    @apply h-full w-full
-    @apply absolute overflow-hidden
-    @apply rounded-lg
-  .image
-    @apply z-10
-    transition: all .3s ease-in-out
-    @apply pr-4 pb-4
+  @extend .cream-surface
+  @apply flex flex-col rounded-xl overflow-hidden
+  @apply transition-all duration-200 ease-out
+  &:hover
+    transform: translateY(-3px)
+    box-shadow: 0 20px 36px -20px rgba(120, 53, 15, 0.55)
+  .project-shot
+    @apply bg-white
+    aspect-ratio: 16 / 10
+    border-bottom: 1px solid rgba(146, 64, 14, 0.12)
     img
-      @apply w-full h-full
-      @apply object-cover object-left-top
-      @apply rounded-lg
-  &:hover >.image
-    left: -600px
-    transform: rotate(2deg)
-    @screen sm
-      top: -300px
-      @apply left-0
-  .info-container
-    @apply pl-4 pt-4
-    .info
-      @apply flex flex-col
-      @apply justify-around
-      @apply rounded-lg  
-      @apply h-full w-full
-      @apply bg-yellow-800
-      @apply p-4 
-      .content
-        @apply h-full
+      @apply w-full h-full object-cover object-left-top
+  .project-body
+    @apply flex flex-col flex-grow gap-3 p-5
+    h3
+      @apply text-xl font-semibold text-yellow-900 m-0
+    p
+      @apply text-base text-yellow-800 leading-relaxed m-0
+  .project-tags
+    @apply flex flex-wrap gap-1.5 list-none p-0 m-0
+    li
+      @apply text-xs font-semibold text-green-800 rounded-full px-2.5 py-0.5
+      background: rgba(21, 128, 61, 0.1)
+  .project-link, .project-status
+    @apply mt-auto pt-2 text-sm font-semibold
+  .project-link
+    @apply text-green-700 no-underline
+    &:hover
+      @apply underline
+    &:focus-visible
+      @apply outline outline-2 outline-offset-2 outline-green-800
+  .project-status
+    @apply text-yellow-700 italic
