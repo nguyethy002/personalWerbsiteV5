@@ -26,3 +26,15 @@
     color: #fff;
   }
 }
+
+// four rooms have to fit on one line on a phone
+@media (max-width: 480px) {
+  .adventure-switch {
+    gap: 0;
+  }
+  .adventure-switch-room {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}

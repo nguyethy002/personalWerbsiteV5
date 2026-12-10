@@ -12,4 +12,5 @@ export { default as YouTube } from "./youtubeComponents/YouTube";
 export { default as Gallery } from "./galleryComponents/Gallery";
 export { default as KyotoAdventure } from "./galleryComponents/KyotoAdventure";
 export { default as TokyoAdventure } from "./galleryComponents/TokyoAdventure";
+export { default as VanGoghAdventure } from "./galleryComponents/VanGoghAdventure";
 export { default as Prints } from "./printsComponents/Prints";

@@ -6,6 +6,7 @@ const ROOMS = [
   { to: "/adventure", label: "Robots", icon: "🤖" },
   { to: "/adventure/kyoto", label: "Kyoto", icon: "🌅" },
   { to: "/adventure/tokyo", label: "Tokyo", icon: "🚪" },
+  { to: "/adventure/vangogh", label: "Van Gogh", icon: "🌻" },
 ];
 
 const AdventureSwitch = () => (

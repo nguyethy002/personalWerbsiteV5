@@ -1,0 +1,256 @@
+// Van Gogh adventure (VanGoghAdventure.tsx): a dark gallery room. Night blue
+// and gold, pictures in thin gilt frames, wall labels on cream paper.
+
+$serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+$night: #0a1233;
+$cream: #f7f0dc;
+$gold: #e3b341;
+$ink: #2a2415;
+
+.vg-container {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rem;
+  padding-bottom: 8rem;
+  color: $cream;
+  > :not(.vg-sky) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------- The sky that paints itself (PaintedSky.tsx) ----------
+.vg-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: $night;
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  // quiet the strokes behind the pictures and words
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba($night, 0.3);
+  }
+}
+
+// ---------- Entrance ----------
+.vg-entrance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  padding: 3rem 1rem 0;
+  text-align: center;
+  text-shadow: 0 1px 12px $night, 0 0 4px $night;
+  .vg-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: $gold;
+  }
+  h1 {
+    margin: 0.75rem 0;
+    font-family: $serif;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  > p {
+    max-width: 30rem;
+    margin: 0;
+    font-family: $serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .adventure-switch {
+    margin-top: 1.5rem;
+    background: rgba(255, 250, 240, 0.94);
+    text-shadow: none;
+  }
+}
+
+// ---------- A picture and its wall label ----------
+.vg-scene {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.75rem;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  &.seen {
+    opacity: 1;
+  }
+  // labels swap sides down the wall
+  &:nth-of-type(even) {
+    flex-direction: row-reverse;
+  }
+  &.vg-strip {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+.vg-pieces {
+  flex: 1;
+  min-width: 0;
+  max-width: 40rem;
+  display: flex;
+  gap: 1.5rem;
+  // a single upright picture: keep it short enough to see whole
+  .vg-tall & {
+    max-width: 30rem;
+  }
+  .vg-strip & {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+// flex-grow is each picture's shape, so a pair ends up the same height
+.vg-frame {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 5px;
+  background: #0b0b10;
+  border: 5px solid $gold;
+  border-color: #f3d27a #c8952c #a97a1f #d9a93a;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+.vg-clip {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 3px solid $cream;
+    outline-offset: 8px;
+  }
+}
+.vg-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  color: $cream;
+  background: rgba($night, 0.35);
+}
+
+.vg-label {
+  flex: none;
+  width: 13rem;
+  padding: 0.9rem 1.1rem 1rem;
+  background: $cream;
+  color: $ink;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  h2 {
+    margin: 0;
+    font-family: $serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  p {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+// ---------- Ending ----------
+.vg-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 34rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  text-shadow: 0 1px 12px $night, 0 0 4px $night;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  &.seen {
+    opacity: 1;
+  }
+  p {
+    margin: 0;
+    font-family: $serif;
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+  .vg-sign {
+    color: $gold;
+  }
+}
+.vg-back {
+  padding: 8px 20px;
+  border: 1px solid $gold;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $cream;
+  background: rgba($night, 0.8);
+  text-decoration: none;
+  text-shadow: none;
+  transition: background 0.2s, color 0.2s;
+  &:hover {
+    color: $ink;
+    background: $gold;
+  }
+  &:focus-visible {
+    outline: 3px solid $cream;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 820px) {
+  .vg-container {
+    gap: 4.5rem;
+  }
+  .vg-scene,
+  .vg-scene:nth-of-type(even) {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .vg-pieces {
+    flex: none;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .vg-frame {
+    padding: 3px;
+    border-width: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-scene,
+  .vg-end {
+    opacity: 1;
+    transition: none;
+  }
+}
