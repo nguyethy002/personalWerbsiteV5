@@ -1,32 +1,11 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment } from "react";
+import useSeen from "./useSeen";
 import { Link } from "react-router-dom";
 import AdventureSwitch from "./AdventureSwitch";
 import KyotoSky from "./KyotoSky";
 import { Charm, Omikuji, OmamoriRow } from "./KyotoCharms";
 import { HERO, KYOTO, SCENES, KyotoScene } from "./Kyoto.data";
 import "../../styles/gallery/Kyoto.scss";
-
-// Plays once when the scene scrolls into view
-const useSeen = <T extends HTMLElement>() => {
-  const ref = useRef<T>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return { ref, seen };
-};
 
 // One photo, shown as is. Its title sits above it and its line below it,
 // on the sky, so nothing covers the picture.
