@@ -31,6 +31,9 @@ $panel: #0b1517
   .rv-photo
     @apply block w-full h-full
     transition: filter 0.4s
+  // the video lies exactly on top of its poster photo
+  .rv-video
+    @apply absolute inset-0
 
 .rv-on .rv-photo
   filter: contrast(1.08) saturate(0.85)
@@ -150,8 +153,8 @@ $panel: #0b1517
 .rv-controls
   @apply flex items-center justify-between gap-2 px-2 pt-1 pb-1
   button
-    @apply text-xs font-bold
-    letter-spacing: 0.06em
+    @apply text-xs font-bold whitespace-nowrap
+    letter-spacing: 0.04em
     color: #cbd5e1
     &:hover, &:focus-visible
       color: #fff

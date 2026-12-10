@@ -1,5 +1,6 @@
 // Current Adventure page: every image placed in src/assets/gallery/ is hung automatically.
 // Add an entry below (keyed by the file name) to give a piece its wall label.
+// A video with the same name as an image (cello.jpg + cello.mp4) plays in its place.
 // Pieces are shown in the order listed here; unlisted files go at the end.
 
 export type ArtLabel = {
@@ -43,6 +44,23 @@ export const EXHIBITION = {
 };
 
 export const LABELS: Record<string, ArtLabel> = {
+  "robot-director.jpg": {
+    title: "The Conductor",
+    medium: "Video",
+    year: "August 21, 2026",
+    place: "New York, NY",
+    note: "I wave my hands, and two robot arms play the cello.",
+    frame: "black",
+    focus: [50, 62],
+    scan: {
+      unit: "ROBOT-VISION v2.7",
+      detections: [
+        { label: "ROBOT DUO", detail: "task: play cello", box: [4, 33, 38, 22] },
+        { label: "HUMAN · TEA", detail: "role: conductor", box: [62, 34, 33, 54] },
+      ],
+      log: ["> location: new york, ny", "> hand signals received ✋", "> following your lead, maestro."],
+    },
+  },
   "robotic.jpg": {
     title: "Robotic",
     medium: "Photograph",

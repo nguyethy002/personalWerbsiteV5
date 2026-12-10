@@ -5,10 +5,16 @@ import RobotMode from "./RobotMode";
 import AdventureSwitch from "./AdventureSwitch";
 import "../../styles/gallery/Gallery.sass";
 
-type Artwork = ArtLabel & { file: string; src: string };
+type Artwork = ArtLabel & { file: string; src: string; video?: string };
 
 // Pick up every image in src/assets/gallery at build time.
 const files = import.meta.glob("../../assets/gallery/*.{png,jpg,jpeg,webp,gif,avif,PNG,JPG,JPEG}", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+
+// A video with the same name as an image plays in its place
+const videos = import.meta.glob("../../assets/gallery/*.mp4", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
@@ -25,7 +31,8 @@ const titleFromFile = (file: string) =>
 const ARTWORKS: Artwork[] = (() => {
   const all = Object.entries(files).map(([path, src]) => {
     const file = path.split("/").pop() as string;
-    return { file, src, ...(LABELS[file] ?? { title: titleFromFile(file) }) };
+    const video = videos[path.replace(/\.[^.]+$/, ".mp4")];
+    return { file, src, video, ...(LABELS[file] ?? { title: titleFromFile(file) }) };
   });
   const order = Object.keys(LABELS);
   const rank = (f: string) => (order.includes(f) ? order.indexOf(f) : order.length);
@@ -73,7 +80,11 @@ const Lightbox = ({
   return (
     <div className="lightbox" role="dialog" aria-modal="true" aria-label={art.title} onClick={onClose}>
       <figure onClick={(e) => e.stopPropagation()}>
-        <img src={art.src} alt={art.title} />
+        {art.video ? (
+          <video src={art.video} poster={art.src} aria-label={art.title} controls muted loop autoPlay playsInline />
+        ) : (
+          <img src={art.src} alt={art.title} />
+        )}
         <figcaption>
           <WallLabel art={art} number={index + 1} />
         </figcaption>
@@ -114,7 +125,7 @@ const Gallery = () => {
           {ARTWORKS.map((art, i) => (
             <li key={art.file} className="exhibit" style={{ animationDelay: `${i * 90}ms` }}>
               {art.scan ? (
-                <RobotVision src={art.src} alt={art.title} scan={art.scan} focus={art.focus} onExpand={() => setOpen(i)} />
+                <RobotVision src={art.src} video={art.video} alt={art.title} scan={art.scan} focus={art.focus} onExpand={() => setOpen(i)} />
               ) : (
                 <button className={`art-frame frame-${art.frame}`} onClick={() => setOpen(i)} aria-label={`View ${art.title}`}>
                   <span className="art-mat">

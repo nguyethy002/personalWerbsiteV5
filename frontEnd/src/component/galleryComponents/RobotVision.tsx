@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { Direction, RobotScan } from "./Gallery.data";
 import "../../styles/gallery/RobotVision.sass";
 
@@ -64,12 +64,14 @@ export const FRAME_RATIO = 2 / 3;
 
 const RobotVision = ({
   src,
+  video,
   alt,
   scan,
   focus,
   onExpand,
 }: {
   src: string;
+  video?: string; // plays in place of the photo, which becomes its poster
   alt: string;
   scan: RobotScan;
   focus?: [number, number]; // which part of the photo to keep when cropping, % [x, y]
@@ -77,6 +79,29 @@ const RobotVision = ({
 }) => {
   const [on, setOn] = useState(true);
   const [run, setRun] = useState(0); // bump to replay the scan
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  // The video plays only while on screen
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (paused) {
+      el.pause();
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        // play() is refused in some power-saving modes; the poster stays then
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [paused, run]);
+
   const ripple = scan.reveal === "ripple";
   const origin = scan.origin ?? [50, 50];
 
@@ -122,6 +147,19 @@ const RobotVision = ({
           loading="lazy"
           onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
         />
+        {video && (
+          <video
+            ref={videoRef}
+            className="rv-photo rv-video"
+            src={video}
+            poster={src}
+            aria-hidden="true"
+            muted
+            loop
+            playsInline
+            preload="none"
+          />
+        )}
         {on && direct && (
           // A blurred "clean plate" hides the original part, then a sharp copy of
           // just that part moves on top of it.
@@ -203,8 +241,13 @@ const RobotVision = ({
       <div className="rv-controls">
         <button className="rv-toggle" aria-pressed={on} onClick={() => setOn((v) => !v)}>
           <span className="rv-switch" />
-          Robot vision {on ? "on" : "off"}
+          Robot vision
         </button>
+        {video && (
+          <button onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play video" : "Pause video"}>
+            {paused ? "▶" : "❚❚"}
+          </button>
+        )}
         <button className="rv-rescan" onClick={rescan}>
           ↻ Rescan
         </button>

@@ -29,13 +29,17 @@
 
 // The wall: warm plaster with a soft spotlight over each piece
 .gallery-wall
-  @apply relative grid gap-x-10 gap-y-14
+  @apply relative flex flex-wrap gap-x-8 gap-y-14
   @apply px-6 py-12 rounded-3xl
   @apply list-none m-0
-  grid-template-columns: repeat(auto-fit, minmax(260px, 22rem))
   justify-content: center
   // Every piece in a row gets the same height, so labels line up
   align-items: stretch
+  // Three to a row when they fit; a leftover piece sits in the middle
+  > *
+    flex: 1 1 260px
+    min-width: 0
+    max-width: 20rem
   background: radial-gradient(ellipse at 50% 0%, #fffdf8 0%, #f6efe3 60%, #efe5d4 100%)
   box-shadow: inset 0 2px 12px rgba(120, 85, 40, 0.12), 0 12px 30px rgba(120, 85, 40, 0.12)
   @screen md
@@ -132,7 +136,10 @@
       @apply block w-full
       aspect-ratio: 4 / 5
   p
-    @apply col-span-full text-center text-lg italic text-yellow-800
+    @apply text-center
+    flex-basis: 100%
+    max-width: none
+    @apply text-lg italic text-yellow-800
 
 // Full-screen viewing
 .lightbox
@@ -143,7 +150,7 @@
   figure
     @apply flex flex-col items-center m-0
     @apply max-w-5xl
-    img
+    img, video
       @apply block max-w-full object-contain
       max-height: 75vh
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6)
@@ -180,7 +187,4 @@
 
 // A single piece gets the whole wall, centered like a feature work
 .gallery-wall > .exhibit:only-child
-  grid-column: 1 / -1
-  justify-self: center
-  width: 100%
   max-width: 26rem
