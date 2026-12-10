@@ -9,14 +9,15 @@ import "../../styles/gallery/Tokyo.scss";
 // little yellow, with round shapes and thick outlines like a cartoon. No
 // characters are drawn here; they only appear in the photos.
 
-// The pink door: swings open when the page loads, and you can close it again
-const PinkDoor = () => {
-  const [open, setOpen] = useState(true);
+// The pink door: swings open by itself when ready, and you can close it again
+const PinkDoor = ({ ready = true }: { ready?: boolean }) => {
+  const [closed, setClosed] = useState(false);
+  const open = ready && !closed;
   return (
     <button
       type="button"
       className={`tk-door${open ? " open" : ""}`}
-      onClick={() => setOpen((o) => !o)}
+      onClick={() => setClosed((c) => !c)}
       aria-label={open ? "Close the pink door" : "Open the pink door"}
       aria-pressed={open}
     >
@@ -90,23 +91,22 @@ const Frame = ({
   );
 };
 
-// The half-moon pocket between the trip and the memories
-const Pocket = () => (
-  <div className="tk-pocket">
-    <svg viewBox="0 0 200 80" aria-hidden="true">
-      <path
-        d="M6 6 H194 A94 70 0 0 1 6 6 Z"
-        fill="#fff"
-        stroke="#1b2a4a"
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
-    </svg>
-    <p>
-      <span lang="ja">思い出</span> out of the pocket: memories
-    </p>
-  </div>
-);
+// The door opens a second time, from the trip back to the memories
+const DoorHome = () => {
+  const { ref, seen } = useSeen<HTMLDivElement>();
+  return (
+    <div ref={ref} className="tk-home">
+      <PinkDoor ready={seen} />
+      <h2 className="tk-title">
+        <span className="tk-title-jp" lang="ja">
+          思い出
+        </span>
+        <span className="tk-title-en">memories</span>
+      </h2>
+      <p className="tk-line">{TOKYO.home}</p>
+    </div>
+  );
+};
 
 const TokyoAdventure = () => {
   const end = useSeen<HTMLDivElement>();
@@ -136,7 +136,7 @@ const TokyoAdventure = () => {
         <Frame key={scene.src} scene={scene} />
       ))}
 
-      <Pocket />
+      <DoorHome />
 
       {MEMORIES.map((scene, i) => (
         <Fragment key={scene.src}>

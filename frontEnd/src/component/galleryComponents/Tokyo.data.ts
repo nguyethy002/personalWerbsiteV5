@@ -1,6 +1,6 @@
 // Tokyo adventure page (/adventure/tokyo): a Doraemon-inspired trip.
 // Part one is the trip (Odaiba, the Fujiko F. Fujio Museum and Asakusa, Sept 2025);
-// part two comes "out of the pocket": the childhood memories and every
+// part two is through a second door: the childhood memories and every
 // Doraemon met since. Captions are placeholders: rewrite them in your own words.
 import odaiba from "../../assets/tokyo/odaiba.jpg";
 import door from "../../assets/tokyo/door.jpg";
@@ -36,6 +36,7 @@ export const TOKYO = {
   jp: "どこでも",
   subtitle:
     "Tokyo, September 2025. Opened the door, and walked into a childhood favorite.",
+  home: "then the door opened again, back to where it all started.",
   end: "close the door gently. it opens again whenever you want.",
 };
 
@@ -93,7 +94,7 @@ export const TRIP: TokyoScene[] = [
     },
     jp: "門",
     place: "the old gates",
-    line: "stone lanterns and red gates: the last afternoon of the trip.",
+    line: "same kimono, a few steps away: stone lanterns and red gates.",
     alt: "Thy in a kimono in front of a stone lantern in a small Asakusa garden",
   },
 ];
