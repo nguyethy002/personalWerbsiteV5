@@ -1,0 +1,319 @@
+// The bookshelf (Books.tsx): a wooden bookcase on a sage wall, with the two
+// cats from "Có hai con mèo ngồi bên cửa sổ" in its window.
+
+$wall: #c3d2b8;
+$ink: #2f2417;
+$wood: #8a5730;
+$wood-light: #a86f42;
+$wood-dark: #54321a;
+$page: #fffaf0;
+// Palatino draws ơ and ư wrong
+$serif: "Times New Roman", "Noto Serif", serif;
+
+.bk-container {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-bottom: 6rem;
+  color: $ink;
+  > :not(.bk-wall) {
+    position: relative;
+    z-index: 1;
+  }
+}
+.bk-wall {
+  position: fixed;
+  inset: 0;
+  background: $wall;
+  pointer-events: none;
+}
+
+.bk-head {
+  margin-bottom: 2rem;
+  text-align: center;
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #14532d;
+  }
+  p {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+}
+
+// ---------- The bookcase ----------
+.bk-case {
+  padding: 1.1rem 1.1rem 0;
+  border-radius: 10px 10px 0 0;
+  background: $wood;
+  box-shadow:
+    inset 0 3px 0 $wood-light,
+    0 18px 30px rgba(47, 36, 23, 0.3);
+}
+.bk-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 15rem;
+  padding: 2rem 1.25rem 0;
+  background: $wood-dark;
+  // the plank everything stands on
+  border-bottom: 1.1rem solid $wood;
+  box-shadow:
+    inset 0 14px 18px -8px rgba(0, 0, 0, 0.45),
+    inset 0 -3px 0 $wood-light;
+}
+
+// ---------- The window ----------
+.bk-window {
+  position: relative;
+  border-bottom: 1.1rem solid $wood;
+  > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #e9d9bd;
+  }
+}
+.bk-sill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: #f8f1e2;
+  .cat {
+    position: absolute;
+    bottom: 100%;
+    width: clamp(3.2rem, 12vw, 5.2rem);
+    // the bottom third of the drawing is the tail, hanging over the sill
+    margin-bottom: calc(clamp(3.2rem, 12vw, 5.2rem) * -31 / 60);
+    fill: currentColor;
+  }
+  .cat-still {
+    left: 24%;
+    color: #241a12;
+  }
+  .cat-mover {
+    left: 40%;
+    color: #c2410c;
+    animation: bk-cat 16s ease-in-out infinite;
+  }
+  .cat-tail {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linecap: round;
+    transform-origin: 43px 57px;
+    animation: bk-tail 3.4s ease-in-out infinite alternate;
+  }
+}
+// one sits still, one changes places
+@keyframes bk-cat {
+  0%,
+  28% {
+    left: 40%;
+    transform: none;
+  }
+  30% {
+    transform: translateY(-1.2rem);
+  }
+  32%,
+  60% {
+    left: 70%;
+    transform: none;
+  }
+  62% {
+    transform: translateY(-1.2rem);
+  }
+  64%,
+  94% {
+    left: 55%;
+    transform: none;
+  }
+  97% {
+    transform: translateY(-1.2rem);
+  }
+}
+@keyframes bk-tail {
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+// ---------- Books ----------
+.bk-book {
+  // stand on the plank, not over its edge
+  margin-bottom: 3px;
+  width: min(100%, 8.5rem);
+  padding: 0;
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+  &:hover,
+  &:focus-visible,
+  &.is-open {
+    transform: scale(1.06);
+  }
+  &:focus-visible {
+    outline: 3px solid $page;
+    outline-offset: 3px;
+  }
+}
+.bk-cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 2px 5px 5px 2px;
+  // the hinge, and the edge of the pages
+  box-shadow:
+    inset 7px 0 0 rgba(0, 0, 0, 0.16),
+    3px 0 0 #efe4cc,
+    6px 4px 10px rgba(0, 0, 0, 0.45);
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+.bk-cover-title {
+  position: absolute;
+  inset: 8% 5% auto 10%;
+  font-family: $serif;
+  font-size: clamp(0.68rem, 2.5vw, 1.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: #fff6df;
+}
+.bk-cover-planet .bk-cover-title {
+  top: 13%;
+  font-size: clamp(0.72rem, 2.6vw, 1.2rem);
+  white-space: nowrap;
+  color: #2b3350;
+}
+.bk-plant {
+  grid-column: -2;
+  width: min(80%, 6.5rem);
+}
+
+// ---------- The open book ----------
+.bk-desk {
+  display: block;
+  min-height: 0;
+  padding: 2rem 1.25rem 0;
+}
+.bk-open {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 36rem;
+  margin: 0 auto;
+  border-radius: 6px 6px 2px 2px;
+  background: $page;
+  box-shadow:
+    0 0 0 5px #7a2e24,
+    0 10px 16px rgba(0, 0, 0, 0.5);
+  animation: bk-turn 0.45s ease-out;
+}
+@keyframes bk-turn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.bk-page {
+  padding: 1.75rem 1.5rem;
+  &:first-child {
+    box-shadow: inset -16px 0 16px -14px rgba(84, 50, 26, 0.45);
+  }
+  &:last-child {
+    display: grid;
+    place-items: center;
+    box-shadow: inset 16px 0 16px -14px rgba(84, 50, 26, 0.45);
+  }
+  h2 {
+    margin: 0;
+    font-family: $serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #14532d;
+    text-wrap: balance;
+  }
+  p {
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .bk-author {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    color: #8a4b1c;
+  }
+  a {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-weight: 600;
+    color: #14532d;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  blockquote {
+    margin: 0;
+    font-family: $serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+    span {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  // let the bookcase use more of a phone's width
+  .bk-case {
+    margin: 0 -1.4rem;
+  }
+  .bk-case {
+    padding: 0.7rem 0.7rem 0;
+  }
+  .bk-shelf {
+    gap: 1rem;
+    min-height: 12rem;
+    padding: 1.5rem 1rem 0;
+  }
+  .bk-open {
+    grid-template-columns: 1fr;
+  }
+  .bk-page,
+  .bk-page:first-child,
+  .bk-page:last-child {
+    padding: 1.4rem 1.25rem;
+    box-shadow: none;
+  }
+  .bk-page:last-child {
+    margin: 0 1.25rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid #dccbaa;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-sill .cat-mover,
+  .bk-sill .cat-tail,
+  .bk-open {
+    animation: none;
+  }
+  .bk-book {
+    transition: none;
+  }
+}

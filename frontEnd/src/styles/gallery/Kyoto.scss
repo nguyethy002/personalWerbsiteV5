@@ -178,6 +178,9 @@ $cream: #fffaf0;
 
 // Same entrance as the robot room
 .kyo-entrance {
+  > p {
+    text-wrap: balance;
+  }
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -293,6 +296,7 @@ $cream: #fffaf0;
 
 // Caption under the photo, like a film subtitle on the sky
 .kyo-line {
+  text-wrap: balance;
   margin: 0.4rem 0 0;
   padding: 0 1rem;
   text-align: center;
@@ -310,6 +314,9 @@ $cream: #fffaf0;
 
 // Closing lines, on the night sky
 .kyo-end {
+  p {
+    text-wrap: balance;
+  }
   width: 100%;
   max-width: 34rem;
   padding: 2rem 1.5rem;
@@ -399,11 +406,10 @@ $cream: #fffaf0;
 // A charm between scenes: one centered line between two hairlines
 .kyo-charm {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
   gap: 0.2rem 0.6rem;
-  max-width: 34rem;
+  max-width: 100%;
   margin: -0.5rem 0;
   font-family: $jp;
   font-size: 0.85rem;
@@ -430,6 +436,7 @@ $cream: #fffaf0;
   text-transform: uppercase;
 }
 .kyo-charm-note {
+  text-wrap: balance;
   font-style: italic;
 }
 
@@ -550,6 +557,12 @@ $cream: #fffaf0;
     > :last-child {
       margin-top: 1.5rem;
     }
+  }
+}
+@media (max-width: 1000px) {
+  .kyo-charm {
+    flex-wrap: wrap;
+    max-width: 34rem;
   }
   .kyo-charm::before,
   .kyo-charm::after {

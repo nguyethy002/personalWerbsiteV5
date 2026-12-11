@@ -23,7 +23,7 @@ export const academicList = [
         <h3>Portland State University</h3>
         <p>Major: Computer Science.</p>
         <p>
-          Relevant Coursework: Full-Stack, Database, Algorithm, Programing
+          Relevant Coursework: Full-Stack, Database, Algorithm, Programming
           Systems, Application Development.
         </p>
       </div>
@@ -51,25 +51,25 @@ export const courseList = [
     content: (
       <div className="coursework">
         <p>
-          <img src="https://img.icons8.com/dusk/50/000000/github.png" /> Github
+          <img alt="" src="https://img.icons8.com/dusk/50/000000/github.png" /> Github
         </p>
         <p>
-          <img src="https://img.icons8.com/bubbles/64/000000/react.png" /> React
+          <img alt="" src="https://img.icons8.com/bubbles/64/000000/react.png" /> React
         </p>
         <p>
-          <img src="https://img.icons8.com/dusk/64/000000/c-plus-plus.png" />
+          <img alt="" src="https://img.icons8.com/dusk/64/000000/c-plus-plus.png" />
           C++
         </p>
         <p>
-          <img src="https://img.icons8.com/color/50/000000/typescript.png" />{" "}
+          <img alt="" src="https://img.icons8.com/color/50/000000/typescript.png" />{" "}
           Typescript
         </p>
         <p>
-          <img src="https://img.icons8.com/dusk/64/000000/html-5.png" />
+          <img alt="" src="https://img.icons8.com/dusk/64/000000/html-5.png" />
           HTML
         </p>
         <p>
-          <img src="https://img.icons8.com/color/48/000000/css-filetype.png" />
+          <img alt="" src="https://img.icons8.com/color/48/000000/css-filetype.png" />
           CSS
         </p>
       </div>

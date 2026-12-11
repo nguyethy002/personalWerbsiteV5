@@ -35,6 +35,9 @@ ChartJS.register(
   LinearScale,
 );
 
+// match the rest of the site
+ChartJS.defaults.font.family = "KoHo, sans-serif";
+
 const TAGS = [
   "Coder",
   "Guitarist",
@@ -78,7 +81,10 @@ const Dashboard = () => {
       <div className="dashboard-wrapper">
         <div className="dashboard">
           <div className="cards-display">
-            <div>{renderAcademicList()}</div>
+            <div className="span-row">
+              {renderAcademicList()}
+              {renderSocialList()}
+            </div>
             <div className="card-container">
               <h2 className="card-label">A typical day</h2>
               <div className="trait">
@@ -128,7 +134,6 @@ const Dashboard = () => {
                 />
               </div>
             </div>
-            <div>{renderSocialList()}</div>
             <div className="span-row">
               <LanguagesCard />
               <GamingCard />

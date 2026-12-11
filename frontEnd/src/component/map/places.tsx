@@ -1,5 +1,5 @@
 import type { ComponentType, CSSProperties } from "react";
-import { Cinema, Lighthouse, Peak, PostOffice, PrintFactory, TeaHouse, Workshop } from "./mapArt";
+import { Cinema, Library, Lighthouse, Peak, PostOffice, PrintFactory, TeaHouse, Workshop } from "./mapArt";
 
 // Shared by the full map and the mini map in the side bar.
 // Positions are percentages of the map: [x, y] on wide screens and on tall ones.
@@ -7,25 +7,26 @@ export type Pos = [number, number];
 export type Place = { art: ComponentType; name: string; wide: Pos; tall: Pos; mini: Pos };
 
 export const PLACES: Record<string, Place> = {
-  "/": { art: TeaHouse, name: "The Tea House", wide: [17, 62], tall: [27, 21], mini: [34, 10] },
-  "/dashboard": { art: Lighthouse, name: "The Lighthouse", wide: [29, 31], tall: [72, 29], mini: [66, 22] },
-  "/project": { art: Workshop, name: "The Workshop", wide: [43, 60], tall: [29, 40], mini: [34, 35] },
-  "/blog": { art: PostOffice, name: "The Post Office", wide: [56, 29], tall: [72, 51], mini: [66, 48] },
-  "/adventure": { art: Peak, name: "Explorer's Peak", wide: [68, 62], tall: [28, 62], mini: [34, 61] },
-  "/prints": { art: PrintFactory, name: "The Print Factory", wide: [80, 31], tall: [72, 72], mini: [66, 74] },
-  "/youtube": { art: Cinema, name: "The Cinema", wide: [85, 70], tall: [36, 84], mini: [36, 87] },
+  "/": { art: TeaHouse, name: "The Tea House", wide: [15, 62], tall: [27, 19], mini: [34, 9] },
+  "/dashboard": { art: Lighthouse, name: "The Lighthouse", wide: [26, 31], tall: [72, 27], mini: [66, 20] },
+  "/project": { art: Workshop, name: "The Workshop", wide: [37, 62], tall: [29, 37], mini: [34, 31] },
+  "/blog": { art: PostOffice, name: "The Post Office", wide: [48, 29], tall: [72, 46], mini: [66, 42] },
+  "/books": { art: Library, name: "The Little Library", wide: [58, 62], tall: [28, 56], mini: [34, 53] },
+  "/adventure": { art: Peak, name: "Explorer's Peak", wide: [69, 30], tall: [72, 65], mini: [66, 65] },
+  "/prints": { art: PrintFactory, name: "The Print Factory", wide: [83, 42], tall: [29, 74], mini: [34, 76] },
+  "/youtube": { art: Cinema, name: "The Cinema", wide: [76, 76], tall: [66, 84], mini: [66, 87] },
 };
 
 // Little extras on the map, each [wide, tall]
 export const TREES: [Pos, Pos][] = [
   [[23, 46], [50, 26]],
-  [[37, 44], [16, 51]],
+  [[37, 44], [14, 47]],
   [[50, 46], [52, 44]],
-  [[62, 44], [85, 61]],
+  [[62, 44], [86, 56]],
   [[75, 48], [50, 67]],
-  [[30, 80], [60, 89]],
-  [[56, 80], [14, 75]],
-  [[13, 40], [83, 41]],
+  [[30, 80], [40, 89]],
+  [[56, 80], [12, 66]],
+  [[13, 40], [87, 36]],
 ];
 export const WAVES: [Pos, Pos][] = [
   [[4, 22], [5, 35]],

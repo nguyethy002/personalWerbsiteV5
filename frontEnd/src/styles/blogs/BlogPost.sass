@@ -29,5 +29,24 @@
 
     .blog-post-body
       @apply text-lg font-normal text-yellow-950 leading-relaxed
-      white-space: pre-wrap
       overflow-wrap: anywhere
+      h2
+        @apply text-xl font-bold text-green-800 leading-snug mt-10 mb-2
+        @screen lg
+          @apply text-2xl
+      p
+        @apply m-0 mb-5
+      .is-item
+        @apply mb-2
+      .is-item + :not(.is-item)
+        @apply mt-5
+      pre
+        @apply rounded-xl p-4 my-5 overflow-x-auto text-sm leading-relaxed
+        color: #f7ead2
+        background: #2f2417
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
+        &:focus-visible
+          @apply outline outline-2 outline-offset-2 outline-green-800
+      code
+        font-family: inherit
+        overflow-wrap: normal

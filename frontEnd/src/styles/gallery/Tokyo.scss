@@ -91,6 +91,9 @@ $pink: #f472a8;
 
 // ---------- Entrance with the pink door ----------
 .tk-entrance {
+  > p {
+    text-wrap: balance;
+  }
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -272,6 +275,7 @@ $pink: #f472a8;
 }
 
 .tk-line {
+  text-wrap: balance;
   margin: 0.6rem 0 0;
   padding: 0 1rem;
   text-align: center;
@@ -296,6 +300,7 @@ $pink: #f472a8;
 
 // a short note between memories
 .tk-note {
+  text-wrap: balance;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -319,6 +324,9 @@ $pink: #f472a8;
 
 // ---------- Ending ----------
 .tk-end {
+  p {
+    text-wrap: balance;
+  }
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -57,6 +57,22 @@ export const PostOffice = () => (
   </svg>
 );
 
+export const Library = () => (
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <ellipse cx="32" cy="57" rx="26" ry="4" fill="#000" opacity=".12" />
+    <rect x="11" y="9" width="42" height="46" rx="2" fill="#a86f42" {...s} />
+    <rect x="16" y="14" width="32" height="15" fill="#54321a" {...s} strokeWidth={1.4} />
+    <rect x="16" y="34" width="32" height="16" fill="#54321a" {...s} strokeWidth={1.4} />
+    <path d="M18 17h4v12h-4Z" fill="#dc2626" {...s} strokeWidth={1.2} />
+    <path d="M22 19h4v10h-4Z" fill="#fde68a" {...s} strokeWidth={1.2} />
+    <path d="M26 16h5v13h-5Z" fill="#15803d" {...s} strokeWidth={1.2} />
+    <path d="M39 29c-3 0-4-4-3.5-7l1-4 2.5 2 2.5-2 1 4c.5 3-.5 7-3.5 7Z" fill="#f59e0b" {...s} strokeWidth={1.2} />
+    <path d="M19 38h5v12h-5Z" fill="#60a5fa" {...s} strokeWidth={1.2} />
+    <path d="m26 39 4-1 3 12h-4Z" fill="#f87171" {...s} strokeWidth={1.2} />
+    <path d="M36 46h10v4H36ZM37 42h8v4h-8Z" fill="#fff7e6" {...s} strokeWidth={1.2} />
+  </svg>
+);
+
 export const Peak = () => (
   <svg viewBox="0 0 64 64" aria-hidden="true">
     <ellipse cx="32" cy="56" rx="28" ry="4" fill="#000" opacity=".12" />

@@ -1,69 +1,60 @@
-// "Tea's 3D Print Log": a maker's journal stamped with the 茶 seal.
-// Tea red, charcoal and white, in Zen Kaku Gothic New, on a white sheet.
+@use "../general" as *
+
+// "Tea's 3D Print Log": the same cream card and green headings as the rest of
+// the site, stamped with a tea-red 茶 seal.
 $red: #8e1b1f
-$ink: #1d1f23
-$mute: #5d6067
-$bed: #f4f4f3
-$line: #e3e3e1
+$green: #15803d
+$ink: #713f12
+$mute: #854d0e
+$bed: #f7efe0
+$line: rgba(146, 64, 14, 0.16)
 
 .prints
-  @apply w-full max-w-6xl mx-auto my-6 overflow-hidden rounded-2xl bg-white
+  @apply w-full max-w-6xl mx-auto my-6
   color: $ink
-  font: 17px/1.65 "Zen Kaku Gothic New", system-ui, sans-serif
-  box-shadow: 0 18px 40px -18px rgba(60, 30, 10, 0.35)
+  font-size: 17px
+  font-weight: 500
+  line-height: 1.6
   h1, h2
-    line-height: 1.08
+    @apply text-green-700
+    font-weight: 700
+    line-height: 1.12
     text-wrap: balance
   p
     max-width: 68ch
   strong
-    font-weight: 700
+    font-weight: 600
 
 .pr-hero
-  @apply relative grid items-center
-  grid-template-columns: auto minmax(0, 1fr)
-  gap: clamp(20px, 4vw, 56px)
-  padding: clamp(28px, 4vw, 56px) clamp(16px, 5vw, 56px) 88px // room for the waves
-  background: $red
-  color: #fff
-  > *
-    @apply relative
-    z-index: 1
+  @apply flex flex-col items-center text-center mb-8
+  .pr-title
+    @apply flex items-center gap-4 mb-3
   h1
-    font-size: clamp(30px, 4.6vw, 48px)
-    font-weight: 900
-    margin: 4px 0 14px
+    @extend .common-h1
+    @apply m-0
   p
-    font-size: 18px
-    color: #fbe9e9
-  .pr-kicker
-    @apply text-sm font-bold uppercase
-    letter-spacing: 0.2em
-    color: #f3caca
+    @apply m-0 font-semibold
+    text-wrap: balance
   .pr-by
-    @apply mt-3
-    font-size: 15px
-    color: #f3caca
-  @media (max-width: 640px)
-    grid-template-columns: minmax(0, 1fr)
-
-.pr-waves
-  @apply absolute left-0 right-0 bottom-0 w-full
-  z-index: 0 !important
-  height: 70px
-  opacity: 0.22
+    @apply mt-1 text-sm
+    color: $mute
 
 .pr-seal
-  @apply grid place-items-center
-  width: clamp(96px, 14vw, 160px)
+  @apply flex-none grid place-items-center
+  width: 60px
   aspect-ratio: 1
-  border: 5px solid #fff
-  font-size: clamp(60px, 9vw, 104px)
-  font-weight: 900
-  line-height: 1
+  border: 3px solid $red
+  border-radius: 6px
+  color: $red
+  font: 900 38px/1 "Zen Kaku Gothic New", sans-serif
+  transform: rotate(-4deg)
+
+.pr-sheet
+  @extend .cream-surface
+  @apply overflow-hidden rounded-2xl
 
 .pr-toc
-  @apply flex gap-2.5 overflow-x-auto bg-white
+  @apply flex gap-2.5 overflow-x-auto
   padding: 14px clamp(16px, 5vw, 56px)
   border-bottom: 1px solid $line
   a
@@ -74,12 +65,9 @@ $line: #e3e3e1
     padding: 10px 16px
     border: 1px solid $line
     &:hover, &:focus-visible
-      border-color: $red
-      color: $red
+      border-color: $green
+      color: $green
       outline: none
-  @screen md
-    @apply sticky top-0
-    z-index: 5
 
 .pr-post
   @apply grid items-start
@@ -98,13 +86,16 @@ $line: #e3e3e1
     border-radius: 14px
     img
       @apply block w-full h-auto
+      // the renders sit on off-white: lift it to white, then melt it into the card
+      filter: brightness(1.06)
+      mix-blend-mode: multiply
   figcaption
     font-size: 14px
     color: $mute
     padding: 10px 16px 14px
   h2
     font-size: clamp(26px, 3.2vw, 36px)
-    font-weight: 900
+    font-weight: 700
     margin-bottom: 16px
   p
     margin: 0 0 1em
@@ -131,19 +122,21 @@ $line: #e3e3e1
 
 .pr-num
   color: $red
-  font-weight: 900
+  font-weight: 700
   font-size: 15px
   margin-bottom: 8px !important
 
 .pr-specs
   @apply grid overflow-hidden
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr))
-  background: #fff
   border: 1px solid $line
   border-radius: 10px
   margin: 6px 0 18px
   div
     padding: 10px 14px
+    // an odd one out takes the whole row
+    &:last-child:nth-child(odd)
+      grid-column: 1 / -1
     // right and bottom hairlines; the outer ones are clipped by the border
     box-shadow: 1px 0 0 $line, 0 1px 0 $line
   dt
@@ -155,7 +148,7 @@ $line: #e3e3e1
     font-weight: 700
 
 .pr-note
-  border-left: 3px solid $red
+  border-left: 3px solid $green
   padding: 2px 0 2px 14px
   font-size: 15px
   color: $mute
@@ -166,12 +159,12 @@ $line: #e3e3e1
   background: $bed
   h2
     font-size: 24px
-    font-weight: 900
+    font-weight: 700
     margin-bottom: 12px
   p
     font-size: 15px
     color: $mute
     margin: 0 0 1em
   a
-    color: $red
+    color: $green
     text-decoration: underline

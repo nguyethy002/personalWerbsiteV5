@@ -22,3 +22,17 @@
   .app-container .app
     transition: padding-left 300ms ease-in-out
     padding-left: calc(150px + clamp(16px, 4vw, 64px)) // clear of the mini map
+    padding-right: clamp(16px, 4vw, 64px)
+
+// On phones, keep the end of every page clear of the bottom bar and map button
+@media (max-width: 767px)
+  .app-container .app
+    padding-bottom: calc(160px + env(safe-area-inset-bottom))
+
+.not-found
+  @apply text-center text-lg font-medium text-yellow-900
+  h1
+    @extend .common-h1
+    @apply mb-4
+  a
+    @apply inline-block mt-6 font-semibold text-green-800 underline

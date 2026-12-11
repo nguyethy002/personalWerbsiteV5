@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useParams, useNavigate } from "react-router-dom";
+import PostBody from "./PostBody";
 import LoadingBar from "../globalComponents/LoadingBar";
 import "../../styles/blogs/BlogPost.sass";
 
@@ -26,7 +27,6 @@ const BlogPost: React.FC = () => {
           throw new Error("Post ID is missing.");
         }
 
-        console.log("Fetching post with ID:", id);
         const response = await axios.get(
           `${import.meta.env.VITE_API_URL}/posts/${id}`, // ✅ Fixed here
           {
@@ -80,7 +80,7 @@ const BlogPost: React.FC = () => {
               day: "numeric",
             })}
           </p>
-          <div className="blog-post-body">{post.content}</div>
+          <PostBody content={post.content} />
         </article>
       )}
     </div>

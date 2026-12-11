@@ -25,7 +25,7 @@ export const PRINTS: PrintEntry[] = [
       src: cameraCase,
       alt: "Camera kit case shown locked with two black latches, and open with the small CAMERA KIT box in front, cables behind and the CD in a pocket under the lid",
       width: 2000,
-      height: 800,
+      height: 760,
       caption: "Locked (left) and open (right): small box in front, cables behind, CD in the lid.",
     },
     body: [
