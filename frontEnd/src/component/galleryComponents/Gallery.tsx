@@ -3,6 +3,8 @@ import { EXHIBITION, LABELS, ArtLabel } from "./Gallery.data";
 import RobotVision from "./RobotVision";
 import RobotMode from "./RobotMode";
 import AdventureSwitch from "./AdventureSwitch";
+import NextAdventure from "./NextAdventure";
+import RobotHost from "./RobotHost";
 import "../../styles/gallery/Gallery.sass";
 
 type Artwork = ArtLabel & { file: string; src: string; video?: string };
@@ -18,8 +20,6 @@ const videos = import.meta.glob("../../assets/gallery/*.mp4", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
-
-const FRAMES: NonNullable<ArtLabel["frame"]>[] = ["wood", "black", "white", "gold"];
 
 // "my-first_painting.jpg" -> "My First Painting"
 const titleFromFile = (file: string) =>
@@ -37,13 +37,12 @@ const ARTWORKS: Artwork[] = (() => {
   const order = Object.keys(LABELS);
   const rank = (f: string) => (order.includes(f) ? order.indexOf(f) : order.length);
   return all
-    .sort((a, b) => rank(a.file) - rank(b.file) || a.file.localeCompare(b.file))
-    .map((art, i) => ({ ...art, frame: art.frame ?? FRAMES[i % FRAMES.length] }));
+    .sort((a, b) => rank(a.file) - rank(b.file) || a.file.localeCompare(b.file));
 })();
 
 const WallLabel = ({ art, number }: { art: Artwork; number: number }) => (
   <div className="wall-label">
-    <span className="wall-label-no">No. {String(number).padStart(2, "0")}</span>
+    <span className="wall-label-no">Memory {String(number).padStart(2, "0")}</span>
     <h3>{art.title}</h3>
     {(art.medium || art.year) && (
       <p className="wall-label-meta">{[art.medium, art.year].filter(Boolean).join(", ")}</p>
@@ -110,50 +109,40 @@ const Gallery = () => {
 
   return (
     <div className="gallery-container">
+      <div className="rb-room" aria-hidden="true" />
       <header className="gallery-entrance">
+        <RobotHost />
         <span className="gallery-kicker">{EXHIBITION.kicker}</span>
         <h1>{EXHIBITION.title}</h1>
         <p>{EXHIBITION.subtitle}</p>
-        <span className="gallery-count">
-          {ARTWORKS.length > 0 ? `${ARTWORKS.length} ${ARTWORKS.length === 1 ? "piece" : "pieces"} on view` : "Opening soon"}
-        </span>
         <AdventureSwitch />
+        <div className="rb-boot">
+          {EXHIBITION.boot.map((line, i) => (
+            <span key={line} style={{ animationDelay: `${0.4 + i * 0.9}s` }}>
+              {line}
+            </span>
+          ))}
+        </div>
       </header>
 
-      {ARTWORKS.length > 0 ? (
-        <ul className="gallery-wall">
-          {ARTWORKS.map((art, i) => (
-            <li key={art.file} className="exhibit" style={{ animationDelay: `${i * 90}ms` }}>
-              {art.scan ? (
-                <RobotVision src={art.src} video={art.video} alt={art.title} scan={art.scan} focus={art.focus} onExpand={() => setOpen(i)} />
-              ) : (
-                <button className={`art-frame frame-${art.frame}`} onClick={() => setOpen(i)} aria-label={`View ${art.title}`}>
-                  <span className="art-mat">
-                    <img
-                      src={art.src}
-                      alt={art.title}
-                      loading="lazy"
-                      style={{ objectPosition: art.focus ? `${art.focus[0]}% ${art.focus[1]}%` : undefined }}
-                    />
-                  </span>
-                </button>
-              )}
-              <WallLabel art={art} number={i + 1} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="gallery-wall gallery-empty">
-          {FRAMES.slice(0, 3).map((f) => (
-            <div key={f} className={`art-frame frame-${f}`} aria-hidden="true">
-              <span className="art-mat" />
-            </div>
-          ))}
-          <p>The pieces are being hung. Come back soon.</p>
-        </div>
-      )}
+      <ul className="gallery-wall">
+        {ARTWORKS.map((art, i) => (
+          <li key={art.file} className="exhibit">
+            {art.scan ? (
+              <RobotVision src={art.src} video={art.video} alt={art.title} scan={art.scan} focus={art.focus} onExpand={() => setOpen(i)} />
+            ) : (
+              <button className="plain-memory" onClick={() => setOpen(i)} aria-label={`View ${art.title}`}>
+                <img src={art.src} alt={art.title} loading="lazy" />
+              </button>
+            )}
+            <WallLabel art={art} number={i + 1} />
+          </li>
+        ))}
+      </ul>
 
       <RobotMode />
+
+      <NextAdventure className="rb-next" />
 
       {open !== null && <Lightbox index={open} onClose={close} onMove={move} />}
     </div>

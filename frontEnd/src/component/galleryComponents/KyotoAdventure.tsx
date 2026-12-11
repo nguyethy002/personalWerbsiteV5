@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import useSeen from "./useSeen";
-import { Link } from "react-router-dom";
 import AdventureSwitch from "./AdventureSwitch";
+import NextAdventure from "./NextAdventure";
 import KyotoSky from "./KyotoSky";
 import { Charm, Omikuji, OmamoriRow } from "./KyotoCharms";
 import { HERO, KYOTO, SCENES, KyotoScene } from "./Kyoto.data";
@@ -80,9 +80,7 @@ const KyotoAdventure = () => {
           before you go, draw an omikuji (a fortune slip), like at a shrine:
         </p>
         <Omikuji />
-        <Link to="/adventure" className="kyo-back">
-          ← back to the robots
-        </Link>
+        <NextAdventure className="kyo-next" />
         {/* A quiet nod to Demon Slayer: a tiny checkered mark and Rengoku's line */}
         <p className="kyo-sign">
           <span className="kyo-sign-mark" aria-hidden="true" />

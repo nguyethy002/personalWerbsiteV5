@@ -1,6 +1,6 @@
 import { Fragment } from "react";
-import { Link } from "react-router-dom";
 import AdventureSwitch from "./AdventureSwitch";
+import NextAdventure from "./NextAdventure";
 import SunsetPlanet from "./SunsetPlanet";
 import {
   Dunes,
@@ -96,9 +96,7 @@ const PrinceAdventure = () => {
           </blockquote>
           <figcaption>{PRINCE.quoteBy}</figcaption>
         </figure>
-        <Link to="/adventure" className="pr-back">
-          ← back to the robots
-        </Link>
+        <NextAdventure className="pr-next" />
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
-// Current Adventure page: every image placed in src/assets/gallery/ is hung automatically.
-// Add an entry below (keyed by the file name) to give a piece its wall label.
+// Current Adventure page: every image placed in src/assets/gallery/ becomes one of the
+// robot's memories. Add an entry below (keyed by the file name) to caption it.
 // A video with the same name as an image (cello.jpg + cello.mp4) plays in its place.
 // Pieces are shown in the order listed here; unlisted files go at the end.
 
@@ -9,8 +9,7 @@ export type ArtLabel = {
   year?: string;
   place?: string; // where it was made or taken
   note?: string; // a sentence or two about the piece
-  frame?: "wood" | "black" | "white" | "gold";
-  focus?: [number, number]; // which part to keep when the frame crops it, % [x, y] (default center)
+  focus?: [number, number]; // which part to keep when the scanner crops it, % [x, y] (default center)
   scan?: RobotScan; // show the piece through the animated robot-vision scanner
 };
 
@@ -39,8 +38,9 @@ export type Direction = {
 
 export const EXHIBITION = {
   kicker: "Now exploring",
-  title: "Current Adventure",
-  subtitle: "Where I have been lately and what caught my eye.",
+  title: "Hello, Human",
+  subtitle: "Tea, as seen by a robot. New York and Seoul, 2026.",
+  boot: ["> waking up…", "> 1 human detected: tea", "> status: friendly ✌️"],
 };
 
 export const LABELS: Record<string, ArtLabel> = {
@@ -50,7 +50,6 @@ export const LABELS: Record<string, ArtLabel> = {
     year: "August 21, 2026",
     place: "New York, NY",
     note: "I wave my hands, and two robot arms play the cello.",
-    frame: "black",
     focus: [50, 62],
     scan: {
       unit: "ROBOT-VISION v2.7",
@@ -67,19 +66,18 @@ export const LABELS: Record<string, ArtLabel> = {
     year: "October 11, 2026",
     place: "Gentle Monster flagship store, Seoul, Korea",
     note: "Peace sign for the giant robot.",
-    frame: "black",
     focus: [50, 75],
     scan: {
       unit: "ROBOT-VISION v2.7",
       detections: [
         { label: "GIANT ROBOT", detail: "size: very · status: friendly", box: [19, 21, 67, 57] },
         { label: "HUMAN · TEA", detail: "mood: adventurous", box: [34, 43, 34, 49] },
-        { label: "✌ PEACE SIGN", detail: "threat level: 0", box: [33, 48.5, 7, 5] },
+        { label: "✌️ PEACE SIGN", detail: "threat level: 0", box: [33, 48.5, 7, 5] },
       ],
-      log: ["> location: gentle monster flagship, seoul", "> 2 lifeforms found", "> peace detected. hello, human ✌"],
+      log: ["> location: gentle monster flagship, seoul", "> 2 lifeforms found", "> peace detected. hello, human ✌️"],
       direct: {
         cmd: "🎬 action! wave hello",
-        reply: "beep boop! hello, human ✌",
+        reply: "beep boop! hello, human ✌️",
         from: [37.5, 50.5],
         to: [52, 33],
         cmdAt: [4, 62],
@@ -98,7 +96,6 @@ export const LABELS: Record<string, ArtLabel> = {
     year: "August 21, 2026",
     place: "New York, NY",
     note: "Sitting still while a robot arm rakes slow circles into the sand.",
-    frame: "white",
     focus: [100, 50],
     scan: {
       unit: "ROBOT-VISION v2.7",
@@ -130,6 +127,5 @@ export const LABELS: Record<string, ArtLabel> = {
   //   medium: "Watercolor on paper",
   //   year: "2025",
   //   note: "Painted from the riverbank after work.",
-  //   frame: "wood",
   // },
 };

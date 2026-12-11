@@ -334,7 +334,7 @@ $cream: #fffaf0;
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
   }
 }
-.kyo-back {
+.kyo-next {
   display: inline-block;
   margin-top: 1.25rem;
   padding: 6px 18px;
@@ -600,4 +600,13 @@ $cream: #fffaf0;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.8;
+}
+
+// keep the Japanese and English lines whole; stack them on a phone
+.kyo-sign {
+  flex-wrap: wrap;
+  justify-content: center;
+  > span {
+    white-space: nowrap;
+  }
 }

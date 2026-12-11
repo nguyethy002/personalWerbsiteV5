@@ -1,6 +1,6 @@
 import { Fragment, useState } from "react";
-import { Link } from "react-router-dom";
 import AdventureSwitch from "./AdventureSwitch";
+import NextAdventure from "./NextAdventure";
 import useSeen from "./useSeen";
 import { HERO, MEMORIES, NOTES, TOKYO, TRIP, TokyoScene } from "./Tokyo.data";
 import "../../styles/gallery/Tokyo.scss";
@@ -147,9 +147,7 @@ const TokyoAdventure = () => {
 
       <div ref={end.ref} className={`tk-end${end.seen ? " seen" : ""}`}>
         <p>{TOKYO.end}</p>
-        <Link to="/adventure" className="tk-back">
-          ← back to the robots
-        </Link>
+        <NextAdventure className="tk-next" />
         <p className="tk-sign">
           <Bell />
           <span lang="ja">ミカ</span>

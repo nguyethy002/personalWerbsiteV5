@@ -1,145 +1,214 @@
-@use "../general" as *
+// The robot room (Gallery.tsx): the whole page is what a robot sees. Dark teal,
+// a faint grid, a slow scan line, and Tea-Bot hosting.
+$cyan: #5eead4
+$pink: #f9a8d4
+$room: #06201f
+$text: #d8f3ee
+$mono: ui-monospace, "Cascadia Code", Consolas, monospace
 
 .gallery-container
   @apply w-full max-w-6xl mx-auto
-  @apply flex flex-col gap-10
-  @apply pb-24
-  @screen md
-    @apply pb-8
+  @apply flex flex-col items-center
+  gap: 6rem
+  padding-bottom: 6rem
+  color: $text
+  > :not(.rb-room):not(.lightbox)
+    position: relative
+    z-index: 1
 
-// The exhibition title, like the vinyl lettering at a museum entrance
+.rb-room
+  @apply fixed inset-0 pointer-events-none overflow-hidden
+  background: linear-gradient(rgba(94, 234, 212, 0.06) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(94, 234, 212, 0.06) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(ellipse at 55% 20%, #0f4743 0%, $room 65%)
+  // the slow scan line
+  &::after
+    content: ""
+    @apply absolute left-0 right-0
+    top: 0
+    height: 160px
+    background: linear-gradient(transparent, rgba(94, 234, 212, 0.09))
+    border-bottom: 1px solid rgba(94, 234, 212, 0.3)
+    animation: rb-scan 9s linear infinite
+@keyframes rb-scan
+  from
+    transform: translateY(-160px)
+  to
+    transform: translateY(100vh)
+
+// ---------- Entrance ----------
 .gallery-entrance
-  @apply flex flex-col items-center text-center
-  @apply pt-4
+  @apply flex flex-col items-center text-center w-full
+  padding-top: 2.5rem
   .gallery-kicker
-    @apply text-xs font-bold uppercase text-green-700
+    @apply text-xs font-bold uppercase mt-6
     letter-spacing: 0.35em
+    color: $cyan
   h1
-    @extend .common-h1
-    @apply my-2
-  p
-    @apply text-lg text-yellow-800 max-w-xl
-  .gallery-count
-    @apply mt-4 px-4 py-1 rounded-full
-    @apply text-sm font-semibold text-green-800
-    @apply border border-green-700/40
-    &::before
-      content: "● "
-      @apply text-green-600
+    @apply my-2 font-bold
+    font-family: $mono
+    font-size: clamp(2rem, 6vw, 3.2rem)
+    line-height: 1.15
+    color: #fff
+    text-shadow: 0 0 24px rgba(94, 234, 212, 0.55)
+  > p
+    @apply m-0 text-lg font-semibold
+    text-wrap: balance
+  .adventure-switch
+    background: rgba(255, 250, 240, 0.94)
 
-// The wall: warm plaster with a soft spotlight over each piece
-.gallery-wall
-  @apply relative flex flex-wrap gap-x-8 gap-y-14
-  @apply px-6 py-12 rounded-3xl
-  @apply list-none m-0
-  justify-content: center
-  // Every piece in a row gets the same height, so labels line up
-  align-items: stretch
-  // Three to a row when they fit; a leftover piece sits in the middle
-  > *
-    flex: 1 1 260px
-    min-width: 0
-    max-width: 20rem
-  background: radial-gradient(ellipse at 50% 0%, #fffdf8 0%, #f6efe3 60%, #efe5d4 100%)
-  box-shadow: inset 0 2px 12px rgba(120, 85, 40, 0.12), 0 12px 30px rgba(120, 85, 40, 0.12)
-  @screen md
-    @apply px-12 py-16
-  // Picture rail along the top of the wall
-  &::before
-    content: ""
-    @apply absolute left-6 right-6 top-4 h-1 rounded-full
-    background: linear-gradient(90deg, #b8a283, #d9c7a8, #b8a283)
+// What the robot types as it wakes up
+.rb-boot
+  @apply mt-8 text-left
+  font-family: $mono
+  font-size: 0.95rem
+  line-height: 1.8
+  color: $cyan
+  span
+    @apply block whitespace-nowrap overflow-hidden
+    animation: rb-type 0.8s steps(24) both
+@keyframes rb-type
+  from
+    clip-path: inset(0 100% 0 0)
+  to
+    clip-path: inset(0)
 
-.exhibit
-  @apply relative flex flex-col items-center
-  animation: hang 0.7s cubic-bezier(.2, .8, .3, 1.2) both
-  // Spotlight cone from the ceiling
-  &::before
-    content: ""
-    @apply absolute pointer-events-none
-    left: -12%
-    right: -12%
-    top: -3rem
-    height: 85%
-    background: radial-gradient(ellipse at 50% 0%, rgba(255, 236, 179, 0.55), rgba(255, 236, 179, 0) 70%)
-    z-index: 0
-
-@keyframes hang
+// ---------- Tea-Bot ----------
+.rb-bot
+  @apply relative cursor-pointer rounded-3xl
+  width: 11.5rem
+  padding-top: 3.2rem
+  svg
+    @apply block w-full overflow-visible
+    animation: rb-float 4s ease-in-out infinite alternate
+    filter: drop-shadow(0 0 18px rgba(94, 234, 212, 0.35))
+  &:focus-visible
+    outline: 3px solid $cyan
+    outline-offset: 6px
+  .rb-says
+    @apply absolute top-0 whitespace-nowrap rounded-xl px-4 py-1.5 font-bold
+    left: 50%
+    transform: translateX(-50%)
+    font-family: $mono
+    font-size: 0.85rem
+    color: $room
+    background: $cyan
+    animation: rb-pop 0.35s ease-out
+    &::after
+      content: ""
+      @apply absolute
+      left: calc(50% - 6px)
+      top: 100%
+      border: 6px solid transparent
+      border-bottom: 0
+      border-top-color: $cyan
+  .rb-eyes
+    transform: translate(var(--look-x, 0), var(--look-y, 0))
+    transition: transform 0.15s ease-out
+  .rb-lids
+    transform-box: fill-box
+    transform-origin: center
+    animation: rb-blink 5s infinite
+  .rb-blush
+    opacity: 0.35
+    transition: opacity 0.3s
+  &:hover .rb-blush, &.is-shy .rb-blush
+    opacity: 1
+  .rb-steam
+    animation: rb-steam 3s ease-in-out infinite
+    + .rb-steam
+      animation-delay: -1.5s
+  .rb-arm
+    transform-box: fill-box
+    transform-origin: 100% 100%
+    animation: rb-wave 1.4s ease-in-out infinite alternate
+@keyframes rb-float
+  to
+    transform: translateY(-8px)
+@keyframes rb-pop
   from
     opacity: 0
-    transform: translateY(-14px) rotate(-1.5deg)
-  to
-    opacity: 1
+    transform: translateX(-50%) scale(0.7)
+@keyframes rb-blink
+  0%, 94%, 100%
     transform: none
+  97%
+    transform: scaleY(0.1)
+@keyframes rb-steam
+  0%, 100%
+    opacity: 0
+    transform: translateY(6px)
+  50%
+    opacity: 0.8
+    transform: none
+@keyframes rb-wave
+  to
+    transform: rotate(14deg)
 
-// Frames
-.art-frame
-  @apply relative block w-full p-3 cursor-zoom-in
-  @apply transition-transform duration-300
-  z-index: 1
-  border: none
-  box-shadow: 0 14px 22px -8px rgba(40, 25, 10, 0.45), 0 2px 4px rgba(40, 25, 10, 0.25)
-  &:hover, &:focus-visible
-    transform: translateY(-4px) scale(1.02)
-    box-shadow: 0 22px 30px -10px rgba(40, 25, 10, 0.5), 0 2px 4px rgba(40, 25, 10, 0.25)
-  &:focus-visible
-    outline: 3px solid #15803d
-    outline-offset: 4px
-  .art-mat
-    @apply block p-4
-    background: #fbf8f1
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), inset 0 3px 8px rgba(0, 0, 0, 0.12)
-    img
-      @apply block w-full
-      // Same frame shape for every piece (matches FRAME_RATIO in RobotVision.tsx)
-      aspect-ratio: 2 / 3
-      object-fit: cover
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08)
+// ---------- Memories: picture on one side, its file on the other ----------
+.gallery-wall
+  @apply w-full list-none m-0 p-0 flex flex-col
+  max-width: 54rem
+  gap: 5rem
+.exhibit
+  @apply flex flex-col gap-6
+  > .rv, > .plain-memory
+    max-width: 23rem
+    margin: 0 auto
+  @screen lg
+    @apply flex-row items-center
+    gap: 3.5rem
+    > .rv, > .plain-memory
+      @apply flex-none m-0
+      width: 23rem
+    > .wall-label
+      flex: 1 1 0
+    &:nth-child(even)
+      @apply flex-row-reverse
+.plain-memory
+  @apply block rounded-xl overflow-hidden cursor-zoom-in
+  box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.4)
+  img
+    @apply block w-full
 
-.frame-wood
-  background: linear-gradient(135deg, #8b5a2b, #a9713d 30%, #7a4a20 60%, #9c6433)
-.frame-black
-  background: linear-gradient(135deg, #2a2a2a, #111 50%, #333)
-.frame-white
-  background: linear-gradient(135deg, #ffffff, #f1efe9)
-  box-shadow: 0 14px 22px -8px rgba(40, 25, 10, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08)
-.frame-gold
-  background: linear-gradient(135deg, #b8862b, #f2d47a 25%, #c79a3a 50%, #f5dc8c 75%, #a8771f)
-
-// Museum wall label
+// The memory's file card
 .wall-label
-  @apply relative mt-6 w-full flex-grow
-  @apply px-4 py-3 text-left
-  @apply bg-white rounded-sm
-  z-index: 1
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12)
+  @apply w-full mx-auto rounded-xl px-6 py-5 text-left
+  max-width: 23rem
+  color: $text
+  background: rgba(4, 22, 22, 0.8)
+  border: 1px solid rgba(94, 234, 212, 0.35)
+  border-left: 4px solid $cyan
   .wall-label-no
-    @apply text-xs font-bold text-green-700
+    @apply uppercase font-bold
+    font-family: $mono
+    font-size: 0.8rem
     letter-spacing: 0.15em
+    color: $pink
   h3
-    @apply text-base font-bold text-gray-800 mt-1 leading-snug
-  .wall-label-meta
-    @apply text-sm italic text-gray-500 mt-0.5
-  .wall-label-place
-    @apply text-sm text-green-700 font-semibold mt-1
-  .wall-label-note
-    @apply text-sm text-gray-600 mt-2 leading-relaxed
-
-// Empty wall while there is no art yet
-.gallery-empty
-  @apply items-center
-  .art-frame
-    @apply cursor-default opacity-70
-    &:hover
-      transform: none
-    .art-mat
-      @apply block w-full
-      aspect-ratio: 4 / 5
+    @apply font-bold mt-1 leading-snug text-white
+    font-size: 1.6rem
   p
-    @apply text-center
-    flex-basis: 100%
-    max-width: none
-    @apply text-lg italic text-yellow-800
+    @apply m-0
+  .wall-label-meta
+    @apply mt-1 text-sm font-semibold
+  .wall-label-place
+    @apply mt-1 text-sm font-semibold
+    color: $cyan
+  .wall-label-note
+    @apply mt-3 font-semibold leading-relaxed
+
+.rb-next
+  @apply rounded-full px-6 py-2.5 font-bold no-underline
+  font-family: $mono
+  font-size: 0.9rem
+  color: $cyan
+  border: 1px solid $cyan
+  transition: background 0.2s, color 0.2s
+  &:hover
+    color: $room
+    background: $cyan
+  &:focus-visible
+    outline: 3px solid #fff
+    outline-offset: 3px
 
 // Full-screen viewing
 .lightbox
@@ -147,15 +216,25 @@
   @apply flex items-center justify-center p-4
   background: rgba(15, 12, 8, 0.92)
   animation: fade-in 0.25s ease both
+  // clear of the mini map on the side
+  @screen md
+    left: 150px
+  // and of the bottom bar and map button on a phone
+  @media (max-width: 767px)
+    padding-bottom: calc(72px + env(safe-area-inset-bottom))
+    figure img, figure video
+      max-height: calc(100dvh - 23rem) !important
+    .wall-label
+      padding-right: 4.5rem
   figure
     @apply flex flex-col items-center m-0
     @apply max-w-5xl
     img, video
       @apply block max-w-full object-contain
-      max-height: 75vh
+      max-height: calc(100dvh - 18rem)
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6)
     .wall-label
-      @apply mt-4 max-w-md flex-grow-0
+      @apply mt-4
   .lightbox-nav, .lightbox-close
     @apply absolute flex items-center justify-center
     @apply w-12 h-12 rounded-full
@@ -180,11 +259,7 @@
     opacity: 0
 
 @media (prefers-reduced-motion: reduce)
-  .exhibit, .lightbox
-    animation: none
-  .art-frame
-    @apply transition-none
-
-// A single piece gets the whole wall, centered like a feature work
-.gallery-wall > .exhibit:only-child
-  max-width: 26rem
+  .lightbox, .rb-boot span, .rb-bot svg, .rb-bot .rb-says, .rb-lids, .rb-arm, .rb-steam
+    animation: none !important
+  .rb-room::after
+    display: none

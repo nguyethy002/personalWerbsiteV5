@@ -1,28 +1,60 @@
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { NavLink } from "react-router-dom";
+import { ROOMS } from "./Adventures.data";
 import "../../styles/gallery/AdventureSwitch.scss";
 
-// Each trip is its own room under /adventure. Add new ones here.
-const ROOMS = [
-  { to: "/adventure", label: "Robots", icon: "🤖" },
-  { to: "/adventure/kyoto", label: "Kyoto", icon: "🌅" },
-  { to: "/adventure/tokyo", label: "Tokyo", icon: "🚪" },
-  { to: "/adventure/vangogh", label: "Van Gogh", icon: "🌻" },
-  { to: "/adventure/prince", label: "Little Prince", icon: "🌹" },
-];
-
-const AdventureSwitch = () => (
-  <nav className="adventure-switch" aria-label="Adventures">
+const Rooms = () => (
+  <>
     {ROOMS.map((room) => (
       <NavLink
         key={room.to}
         to={room.to}
         end
-        className={({ isActive }) => `adventure-switch-room${isActive ? " active" : ""}`}
+        className={({ isActive }) =>
+          `adventure-switch-room${isActive ? " active" : ""}`
+        }
       >
-        <span aria-hidden="true">{room.icon}</span> {room.label}
+        <span aria-hidden="true">{room.icon}</span>{" "}
+        <span className="adventure-switch-name">{room.label}</span>
       </NavLink>
     ))}
-  </nav>
+  </>
 );
+
+// The tabs in the page's entrance. Once they scroll away, a copy follows along
+// at the top of the screen, so every adventure is one tap away.
+const AdventureSwitch = () => {
+  const ref = useRef<HTMLElement>(null);
+  const [gone, setGone] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) =>
+      setGone(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <>
+      <nav ref={ref} className="adventure-switch" aria-label="Adventures">
+        <Rooms />
+      </nav>
+      {gone &&
+        createPortal(
+          <nav
+            className="adventure-switch is-floating"
+            aria-label="Switch adventure"
+          >
+            <Rooms />
+          </nav>,
+          document.body,
+        )}
+    </>
+  );
+};
 
 export default AdventureSwitch;

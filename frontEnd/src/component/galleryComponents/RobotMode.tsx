@@ -325,9 +325,9 @@ const RobotMode = () => {
   return (
     <section className="robot-mode" aria-labelledby="robot-mode-title">
       <div className="rm-copy">
-        <span className="rm-kicker">Interactive</span>
-        <h2 id="robot-mode-title">Your turn</h2>
-        <p>Step into the exhibit and become a robot.</p>
+        <span className="rm-kicker">Now scanning</span>
+        <h2 id="robot-mode-title">You</h2>
+        <p>Enough about Tea. Your turn to be the robot.</p>
         <p className="rm-invite">📸 Then snap a photo and send it to me. I'd love to see you! 💌</p>
       </div>
 

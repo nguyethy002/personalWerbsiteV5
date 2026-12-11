@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import AdventureSwitch from "./AdventureSwitch";
+import NextAdventure from "./NextAdventure";
 import PaintedSky from "./PaintedSky";
 import useSeen from "./useSeen";
 import { Piece, SCENES, VANGOGH, VanGoghScene } from "./VanGogh.data";
@@ -117,9 +117,7 @@ const VanGoghAdventure = () => {
 
       <div ref={end.ref} className={`vg-end${end.seen ? " seen" : ""}`}>
         <p>{VANGOGH.end}</p>
-        <Link to="/adventure" className="vg-back">
-          ← back to the robots
-        </Link>
+        <NextAdventure className="vg-next" />
         <p className="vg-sign">Thy</p>
       </div>
     </div>
