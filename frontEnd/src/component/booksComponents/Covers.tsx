@@ -56,6 +56,92 @@ const Wall = () => (
   </>
 );
 
+// the door that goes anywhere, left open among the clouds
+const Door = () => (
+  <>
+    <g fill="#e8f6ff">
+      <path d="M-6 128q4-14 18-10 8-12 22-2 14-2 12 12ZM78 70q3-9 13-6 7-8 16 0 10-1 9 8H78Z" />
+      <path d="M0 152h120v18H0Z" />
+    </g>
+    <path d="M46 66h42v88H46Z" fill="#c73f78" />
+    <path d="M52 72h30v82H52Z" fill="#fff6cf" />
+    <path d="m67 96 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#f4c430" />
+    <path
+      d="M52 72 30 82v82l22-10Z"
+      fill="#f27ba6"
+      stroke="#c73f78"
+      strokeWidth="3"
+      strokeLinejoin="round"
+    />
+    <circle cx="36" cy="121" r="3" fill="#f4c430" />
+  </>
+);
+
+// a magnifying glass over footprints, and a red bow tie
+const Clue = () => (
+  <>
+    <g fill="#474d80">
+      <path d="M0 170V118h20v-16h22v24h18v-34h24v22h18v-12h18v68Z" />
+    </g>
+    <g fill="#f4c95d">
+      <path d="M26 110h5v6h-5ZM66 100h5v6h-5ZM74 112h5v6h-5ZM106 112h5v6h-5ZM8 128h5v6H8Z" />
+    </g>
+    <path
+      d="m78 128 26 28"
+      stroke="#c98a4b"
+      strokeWidth="11"
+      strokeLinecap="round"
+    />
+    <circle
+      cx="58"
+      cy="107"
+      r="28"
+      fill="#dff1f7"
+      stroke="#f3dfb4"
+      strokeWidth="6"
+    />
+    <g fill="#262a4d">
+      <ellipse cx="50" cy="109" rx="5" ry="8" transform="rotate(-12 50 109)" />
+      <ellipse cx="66" cy="99" rx="5" ry="8" transform="rotate(12 66 99)" />
+      <circle cx="51.5" cy="122" r="3.5" />
+      <circle cx="64" cy="112" r="3.5" />
+    </g>
+    <path
+      d="M60 72 40 62v20ZM60 72l20-10v20Z"
+      fill="#d5333f"
+      stroke="#d5333f"
+      strokeWidth="3"
+      strokeLinejoin="round"
+    />
+    <circle cx="60" cy="72" r="5" fill="#a81f2b" />
+  </>
+);
+
+// a kite over the rice fields, between two stands of bamboo
+const Village = () => (
+  <>
+    <circle cx="60" cy="122" r="26" fill="#f4c95d" />
+    <path d="M0 136q30-12 60 0t60-4v38H0Z" fill="#7fa650" />
+    <path d="M0 150q34-10 64 2t56-4v22H0Z" fill="#5c8a3f" />
+    <path
+      d="M6 160q20-6 40 0M66 164q20-6 44-2"
+      fill="none"
+      stroke="#a9c877"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+    <g fill="none" stroke="#2f5a34" strokeWidth="6" strokeLinecap="round">
+      <path d="M14 168q2-44-4-84M106 168q-2-40 5-74" />
+    </g>
+    <g fill="#3f7a3d">
+      <path d="M10 92q14-12 22-8-6 10-22 8ZM11 108q-12-8-16-4 4 9 16 4ZM13 122q14-10 22-6-7 9-22 6ZM110 104q-14-12-22-8 6 10 22 8ZM107 124q-14-9-22-5 8 9 22 5Z" />
+    </g>
+    <path d="M60 94q4 20-6 48" fill="none" stroke="#f7efe0" strokeWidth="1.5" />
+    <path d="M34 78q26-20 52 0-13-5-26 4-13-9-26-4Z" fill="#f7efe0" />
+    <path d="m60 70 7 12-7 14-7-14Z" fill="#2f6f8f" />
+  </>
+);
+
 const Cover = ({ book }: { book: Book }) => (
   <span
     className={`bk-cover bk-cover-${book.cover}`}
@@ -65,6 +151,9 @@ const Cover = ({ book }: { book: Book }) => (
       {book.cover === "cats" && <Cats />}
       {book.cover === "planet" && <Planet />}
       {book.cover === "wall" && <Wall />}
+      {book.cover === "door" && <Door />}
+      {book.cover === "clue" && <Clue />}
+      {book.cover === "village" && <Village />}
     </svg>
     <span className="bk-cover-title" lang={book.lang}>
       {book.title}

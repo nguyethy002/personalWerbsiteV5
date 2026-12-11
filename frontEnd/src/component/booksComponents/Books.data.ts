@@ -7,7 +7,7 @@ export type Book = {
   lang: string; // of the title
   quoteLang: string;
   // drawn cover: one of the drawings in Covers.tsx, or "plain"
-  cover: "cats" | "planet" | "wall" | "plain";
+  cover: "cats" | "planet" | "wall" | "door" | "clue" | "village" | "plain";
   color: string;
   quote: string[];
   note: string;
@@ -53,5 +53,39 @@ export const BOOKS: Book[] = [
       "We cannot change the cards we are dealt, just how we play the hand.",
     ],
     note: "a professor's last talk, about childhood dreams and the brick walls in front of them.",
+  },
+  {
+    id: "doraemon",
+    title: "Doraemon",
+    author: "Fujiko F. Fujio",
+    lang: "vi",
+    quoteLang: "vi",
+    cover: "door",
+    color: "#2f9fdf",
+    quote: ["Chú mèo máy đến từ tương lai."],
+    note: "the robot cat i grew up with. he has his own shelf at my house, so of course he gets a spot on this one.",
+    link: { to: "/adventure/tokyo", label: "walk through the pink door" },
+  },
+  {
+    id: "conan",
+    title: "Thám Tử Lừng Danh Conan",
+    author: "Gosho Aoyama",
+    lang: "vi",
+    quoteLang: "vi",
+    cover: "clue",
+    color: "#262a4d",
+    quote: ["Sự thật chỉ có một!"],
+    note: "a teenage detective stuck in a little kid's body, still solving every case before the grown-ups do.",
+  },
+  {
+    id: "than-dong",
+    title: "Thần Đồng Đất Việt",
+    author: "Lê Linh",
+    lang: "vi",
+    quoteLang: "vi",
+    cover: "village",
+    color: "#b8372b",
+    quote: ["Hiền tài là nguyên khí của quốc gia.", "— Thân Nhân Trung"],
+    note: "trạng tí, the village kid who outsmarts everybody, and his friends sửu ẹo, dần béo and cả mẹo.",
   },
 ];
