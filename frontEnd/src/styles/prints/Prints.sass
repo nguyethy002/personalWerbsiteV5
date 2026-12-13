@@ -168,3 +168,14 @@ $line: rgba(146, 64, 14, 0.16)
   a
     color: $green
     text-decoration: underline
+
+// A short video under a print's story, e.g. the camera kit tour
+.pr-post figure.pr-video
+  order: 3
+  grid-column: 1 / -1
+  justify-self: center
+  width: 100%
+  max-width: 760px
+  video
+    @apply block w-full h-auto
+    background: #000

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import cameraCase from "../../assets/prints/camera_case.webp";
+import cameraKitVideo from "../../assets/prints/camera_kit.mp4";
+import cameraKitPoster from "../../assets/prints/camera_kit_poster.webp";
 import cascadeWallet from "../../assets/prints/cascade_wallet.webp";
 import slimHolder from "../../assets/prints/slim_holder.webp";
 import cassetteHolder from "../../assets/prints/cassette_holder.webp";
@@ -14,6 +16,7 @@ export type PrintEntry = {
   body: ReactNode[];
   specs: [string, string][];
   note?: ReactNode;
+  video?: { src: string; poster: string; label: string; width: number; height: number; caption: string };
 };
 
 export const PRINTS: PrintEntry[] = [
@@ -43,6 +46,14 @@ export const PRINTS: PrintEntry[] = [
       ["Closes with", "3 clips + 2 latches"],
     ],
     note: "Three plates, no supports, no glue: latches (~25 min), tray (~5 h) and lid (~3 h), about 190–240 g of PLA.",
+    video: {
+      src: cameraKitVideo,
+      poster: cameraKitPoster,
+      label: "Video: Tea opens the printed camera kit case, shows the CD held in the lid, the cables and the small CAMERA KIT box, then closes it again",
+      width: 1080,
+      height: 720,
+      caption: "The tour, filmed in Photo Booth: CD in the lid, cables behind, the small box in front, then latched shut again.",
+    },
   },
   {
     id: "cascade-wallet",

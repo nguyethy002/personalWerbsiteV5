@@ -72,6 +72,21 @@ const Prints = () => {
                 {p.note && <p className="pr-note">{p.note}</p>}
               </div>
             </div>
+            {p.video && (
+              <figure className="pr-video">
+                <video
+                  src={p.video.src}
+                  poster={p.video.poster}
+                  width={p.video.width}
+                  height={p.video.height}
+                  aria-label={p.video.label}
+                  controls
+                  playsInline
+                  preload="none"
+                />
+                <figcaption>{p.video.caption}</figcaption>
+              </figure>
+            )}
           </article>
         ))}
 
