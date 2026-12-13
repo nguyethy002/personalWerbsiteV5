@@ -14,6 +14,7 @@ export { default as KyotoAdventure } from "./galleryComponents/KyotoAdventure";
 export { default as TokyoAdventure } from "./galleryComponents/TokyoAdventure";
 export { default as VanGoghAdventure } from "./galleryComponents/VanGoghAdventure";
 export { default as PrinceAdventure } from "./galleryComponents/PrinceAdventure";
+export { default as KoreaAdventure } from "./galleryComponents/KoreaAdventure";
 export { default as Prints } from "./printsComponents/Prints";
 export { default as Books } from "./booksComponents/Books";
 export { default as PageChange } from "./PageChange";

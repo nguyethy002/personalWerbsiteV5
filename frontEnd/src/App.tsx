@@ -1,5 +1,5 @@
 import { Header } from "./component";
-import { Dashboard, Home, Project, BlogList, CreatePost, BlogPost, YouTube, Gallery, KyotoAdventure, TokyoAdventure, VanGoghAdventure, PrinceAdventure, Prints, Books, PageChange, NotFound } from "./component";
+import { Dashboard, Home, Project, BlogList, CreatePost, BlogPost, YouTube, Gallery, KyotoAdventure, TokyoAdventure, VanGoghAdventure, PrinceAdventure, KoreaAdventure, Prints, Books, PageChange, NotFound } from "./component";
 import { initializeIconList } from "./utils/iconInitializer";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./styles/main/theme.sass";
@@ -26,6 +26,7 @@ function App() {
             <Route path="/adventure/tokyo" element={<TokyoAdventure />} />
             <Route path="/adventure/vangogh" element={<VanGoghAdventure />} />
             <Route path="/adventure/prince" element={<PrinceAdventure />} />
+            <Route path="/adventure/korea" element={<KoreaAdventure />} />
             <Route path="/prints" element={<Prints />} />
             <Route path="/books" element={<Books />} />
             <Route path="/youtube" element={<YouTube />} />

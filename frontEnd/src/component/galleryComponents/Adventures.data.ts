@@ -6,4 +6,5 @@ export const ROOMS = [
   { to: "/adventure/tokyo", label: "Tokyo", icon: "🚪" },
   { to: "/adventure/vangogh", label: "Van Gogh", icon: "🌻" },
   { to: "/adventure/prince", label: "Little Prince", icon: "🌹" },
+  { to: "/adventure/korea", label: "Joseon", icon: "👑" },
 ];

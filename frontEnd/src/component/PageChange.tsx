@@ -7,6 +7,7 @@ const TITLES: Record<string, string> = {
   "/adventure/tokyo": "Tokyo",
   "/adventure/vangogh": "Van Gogh",
   "/adventure/prince": "Little Prince",
+  "/adventure/korea": "Joseon",
 };
 
 // On every page change: start at the top, and name the browser tab.
