@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap')
+
+// "Tea's Notebook": a cinematic anime page, ink-black with a red edge.
+$title: "Shippori Mincho B1", "Hiragino Mincho ProN", Georgia, serif
+$ui: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif
+$red: #e11d48
+$ink: #f5f0e6
+$dim: #a9a1b8
+
+.pn
+  @apply w-full mx-auto my-6
+  max-width: 900px
+  color: $ink
+  font-family: $ui
+
+.pn-hero
+  @apply text-center mb-6
+  .pn-kicker
+    @apply block mb-2 font-bold uppercase
+    font-size: 12px
+    letter-spacing: .3em
+    color: $red
+  h1
+    @apply m-0 mb-3
+    font: 800 clamp(30px, 6vw, 54px)/1.1 $title
+    color: #120d16
+    letter-spacing: .02em
+  p
+    @apply m-0 font-semibold mx-auto
+    color: #713f12
+    max-width: 56ch
+    line-height: 1.6
+
+.pn-console
+  background: radial-gradient(120% 80% at 50% 0%, #1a1222, #09070c)
+  border-radius: 20px
+  padding: clamp(10px, 2.5vw, 22px)
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 24px 50px -24px rgba(0, 0, 0, .8)
+
+.pn-hud
+  @apply flex items-center gap-5 mb-3 flex-wrap text-sm font-bold
+  letter-spacing: .04em
+  span:first-child
+    color: #fbbf24
+  button
+    @apply ml-auto cursor-pointer rounded-full text-xs font-bold
+    color: $dim
+    background: rgba(255, 255, 255, .05)
+    border: 1px solid rgba(255, 255, 255, .12)
+    padding: 6px 12px
+    min-height: 32px
+    font-family: $ui
+    &:focus-visible
+      outline: 2px solid $red
+      outline-offset: 2px
+
+.pn-screen
+  @apply relative overflow-hidden
+  aspect-ratio: 16 / 9
+  border-radius: 10px
+  background: #000
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08)
+  canvas
+    @apply block w-full h-full cursor-pointer
+    touch-action: manipulation
+
+.pn-title
+  @apply absolute inset-0 flex flex-col items-end justify-end cursor-pointer text-center
+  padding: 0 4% 3%
+  background: none
+  border: 0
+  color: $ink
+  .pn-logo
+    font: 800 clamp(30px, 7.5vw, 68px)/1 $title
+    color: #fff
+    text-shadow: 0 0 24px rgba(225, 29, 72, .75), 0 2px 0 #3a0612
+    letter-spacing: .03em
+  .pn-jp
+    font: 600 clamp(12px, 2vw, 18px)/1 $title
+    color: $red
+    letter-spacing: .6em
+    margin-left: .6em
+  .pn-start
+    @apply font-bold uppercase rounded-full
+    background: #1a0f0a
+    color: #f5f0e6
+    padding: 8px 16px
+    font-size: clamp(11px, 1.6vw, 14px)
+    letter-spacing: .3em
+    animation: pn-breathe 2.4s ease-in-out infinite
+  &:focus-visible
+    outline: 2px solid $red
+    outline-offset: -8px
+
+.pn-rules
+  @apply absolute inset-0 flex flex-col items-center justify-center text-left overflow-auto
+  background: rgba(6, 4, 10, .86)
+  backdrop-filter: blur(2px)
+  padding: 4% 8%
+  h2
+    @apply m-0 mb-4
+    font: 800 clamp(20px, 3.6vw, 32px)/1 $title
+    color: #fff
+    text-shadow: 0 0 14px rgba(225, 29, 72, .6)
+  ol
+    @apply m-0 mb-5
+    padding-left: 2.4em
+    font: 600 clamp(12px, 1.8vw, 16px)/1.75 $title
+    list-style: upper-roman
+    li::marker
+      color: $red
+
+.pn-btn
+  @apply cursor-pointer whitespace-nowrap font-bold rounded-full
+  font-family: $ui
+  font-size: 15px
+  letter-spacing: .04em
+  color: #fff
+  background: linear-gradient(180deg, #f43f5e, #be123c)
+  border: 0
+  padding: 11px 22px
+  min-height: 44px
+  box-shadow: 0 6px 18px -6px rgba(225, 29, 72, .7)
+  &:hover:not(:disabled)
+    filter: brightness(1.08)
+  &:disabled
+    @apply cursor-not-allowed
+    opacity: .45
+  &:focus-visible
+    outline: 2px solid #fbbf24
+    outline-offset: 3px
+
+.pn-toast
+  @apply absolute pointer-events-none font-bold
+  top: 14%
+  left: 50%
+  transform: translateX(-50%)
+  font-size: 15px
+  color: #fde68a
+  text-shadow: 0 2px 6px #000
+  animation: pn-up 1.1s ease-out forwards
+
+// chapter and FIN cards
+.pn-card
+  @apply absolute inset-0 grid place-items-center pointer-events-none
+  background: #000
+  animation: pn-card 2.6s ease-in-out forwards
+  span
+    font: 600 clamp(13px, 2.6vw, 22px)/1.4 $title
+    letter-spacing: .35em
+    color: $ink
+    text-align: center
+    padding: 0 8%
+  &.is-fin
+    background: rgba(0, 0, 0, .5)
+    animation-duration: 3.4s
+    span
+      font: 800 clamp(40px, 10vw, 96px)/1 $title
+      letter-spacing: .1em
+      color: #fff
+      text-shadow: 0 0 30px rgba(225, 29, 72, .8)
+
+// visual-novel dialog box with a name tag
+.pn-dialog
+  @apply relative cursor-pointer
+  margin-top: 22px
+  min-height: 96px
+  background: linear-gradient(180deg, rgba(30, 20, 38, .95), rgba(12, 8, 16, .98))
+  border: 1px solid rgba(255, 255, 255, .14)
+  border-radius: 14px
+  padding: 20px 22px 16px
+  font: 600 clamp(15px, 2.1vw, 19px)/1.65 $title
+  p
+    @apply m-0
+  &.is-narration p
+    font-style: italic
+    color: #d6cfe2
+  .pn-more
+    @apply ml-2 inline-block text-xs
+    color: $red
+    animation: pn-breathe 1.2s ease-in-out infinite
+  .pn-dots
+    animation: pn-breathe .8s ease-in-out infinite
+
+.pn-name
+  @apply absolute font-bold rounded-full
+  top: -14px
+  left: 18px
+  font: 700 13px/1 $ui
+  letter-spacing: .14em
+  text-transform: uppercase
+  padding: 7px 14px
+  color: #fff
+  &.is-tea
+    background: linear-gradient(90deg, #c98a46, #8a5230)
+  &.is-kuro
+    background: linear-gradient(90deg, #6d4aa8, #3b2458)
+
+.pn-write
+  @apply mt-3 cursor-auto
+  label
+    @apply block mb-2 text-xs font-bold uppercase
+    font-family: $ui
+    letter-spacing: .2em
+    color: $dim
+  div
+    @apply flex gap-2
+  input
+    @apply flex-1 min-w-0 rounded-full
+    font: 600 16px/1 $title
+    color: #fff
+    background: rgba(0, 0, 0, .5)
+    border: 1px solid rgba(225, 29, 72, .6)
+    padding: 10px 16px
+    min-height: 44px
+    &::placeholder
+      color: #6b6378
+    &:focus-visible
+      outline: 2px solid #fbbf24
+      outline-offset: 1px
+
+.pn-shelf
+  @apply mt-6
+  h2
+    @apply m-0 mb-3 text-xs font-bold uppercase
+    font-family: $ui
+    letter-spacing: .25em
+    color: #fbbf24
+  ul
+    @apply grid gap-2 m-0 p-0 list-none
+    grid-template-columns: repeat(10, minmax(0, 1fr))
+    @media (max-width: 600px)
+      grid-template-columns: repeat(5, minmax(0, 1fr))
+  li
+    @apply relative grid place-items-center rounded-xl
+    aspect-ratio: 1
+    font-size: clamp(16px, 3vw, 24px)
+    background: rgba(255, 255, 255, .04)
+    border: 1px solid rgba(255, 255, 255, .1)
+    color: #5d5668
+    &.is-got
+      border-color: rgba(225, 29, 72, .7)
+      background: rgba(225, 29, 72, .1)
+      span[aria-hidden]
+        opacity: .6
+      &::after
+        @apply absolute inset-0 grid place-items-center
+        content: "✕"
+        font-size: 18px
+        color: $red
+
+.pn-help
+  @apply mt-3 mb-0
+  font-size: 13px
+  color: $dim
+  b
+    color: $ink
+
+.pn-reset
+  @apply underline cursor-pointer
+  font: inherit
+  color: $red
+  background: none
+  border: 0
+  padding: 4px 0
+
+@keyframes pn-breathe
+  50%
+    opacity: .35
+@keyframes pn-up
+  from
+    opacity: 1
+    transform: translate(-50%, 6px)
+  to
+    opacity: 0
+    transform: translate(-50%, -18px)
+@keyframes pn-card
+  0%
+    opacity: 0
+  15%, 80%
+    opacity: 1
+  100%
+    opacity: 0
+
+@media (prefers-reduced-motion: reduce)
+  .pn-start, .pn-more, .pn-dots, .pn-toast, .pn-card
+    animation: none

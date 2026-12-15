@@ -85,6 +85,9 @@ const Books = () => {
           <OpenBook key={open.id} book={open} />
         </div>
       </div>
+      <p className="bk-secret">
+        <Link to="/books/notebook">📓 A black notebook fell onto the shelf... open it?</Link>
+      </p>
     </div>
   );
 };
