@@ -1,3 +1,11 @@
+// My own voice reading each book's page
+import haiConMeoAudio from "../../assets/books/hai-con-meo.m4a";
+import hoangTuBeAudio from "../../assets/books/hoang-tu-be.m4a";
+import lastLectureAudio from "../../assets/books/last-lecture.m4a";
+import doraemonAudio from "../../assets/books/doraemon.m4a";
+import conanAudio from "../../assets/books/conan.m4a";
+import thanDongAudio from "../../assets/books/than-dong.m4a";
+
 // The books on the shelf (/books), in order. To add one, add an entry here:
 // three fit on each shelf, and new shelves appear by themselves.
 export type Book = {
@@ -12,11 +20,15 @@ export type Book = {
   quote: string[];
   note: string;
   link?: { to: string; label: string };
+  // a recording of me reading this book's page (title, author, note, quote):
+  // put the file in src/assets/books/, import it at the top, and set it here
+  audio?: string;
 };
 
 export const BOOKS: Book[] = [
   {
     id: "hai-con-meo",
+    audio: haiConMeoAudio,
     title: "Có hai con mèo ngồi bên cửa sổ",
     author: "Nguyễn Nhật Ánh",
     lang: "vi",
@@ -31,6 +43,7 @@ export const BOOKS: Book[] = [
   },
   {
     id: "hoang-tu-be",
+    audio: hoangTuBeAudio,
     title: "Hoàng Tử Bé",
     author: "Antoine de Saint-Exupéry",
     lang: "vi",
@@ -43,6 +56,7 @@ export const BOOKS: Book[] = [
   },
   {
     id: "last-lecture",
+    audio: lastLectureAudio,
     title: "The Last Lecture",
     author: "Randy Pausch, with Jeffrey Zaslow",
     lang: "en",
@@ -56,6 +70,7 @@ export const BOOKS: Book[] = [
   },
   {
     id: "doraemon",
+    audio: doraemonAudio,
     title: "Doraemon",
     author: "Fujiko F. Fujio",
     lang: "vi",
@@ -68,6 +83,7 @@ export const BOOKS: Book[] = [
   },
   {
     id: "conan",
+    audio: conanAudio,
     title: "Thám Tử Lừng Danh Conan",
     author: "Gosho Aoyama",
     lang: "vi",
@@ -79,6 +95,7 @@ export const BOOKS: Book[] = [
   },
   {
     id: "than-dong",
+    audio: thanDongAudio,
     title: "Thần Đồng Đất Việt",
     author: "Lê Linh",
     lang: "vi",
