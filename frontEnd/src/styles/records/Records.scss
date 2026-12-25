@@ -1,0 +1,342 @@
+// The record shelf (Records.tsx): a turntable on a warm wall, with a crate of
+// record sleeves below it.
+
+$wall: #e9d8c4;
+$ink: #2f2417;
+$wood: #8a5730;
+$wood-light: #a86f42;
+$serif: "Times New Roman", "Noto Serif", serif;
+
+.rc-container {
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-bottom: 6rem;
+  color: $ink;
+  > :not(.rc-wall) {
+    position: relative;
+    z-index: 1;
+  }
+}
+.rc-wall {
+  position: fixed;
+  inset: 0;
+  background: $wall;
+  pointer-events: none;
+}
+.rc-head {
+  margin-bottom: 2rem;
+  text-align: center;
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #7a2e24;
+  }
+  p {
+    margin: 0.5rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+}
+
+// ---------- The turntable ----------
+.rc-open {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: linear-gradient(#3a2b22, #2a1f19);
+  color: #f7efe0;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    0 18px 30px rgba(47, 36, 23, 0.35);
+  animation: rc-in 0.5s ease-out;
+}
+@keyframes rc-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.rc-deck {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: linear-gradient(145deg, $wood-light, $wood);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.2);
+}
+.rc-platter {
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  animation: rc-drop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  .rc-vinyl {
+    display: block;
+    width: 100%;
+    animation: rc-spin 1.8s linear infinite paused;
+  }
+}
+.rc-deck.is-spinning .rc-vinyl {
+  animation-play-state: running;
+}
+@keyframes rc-drop {
+  from { opacity: 0; transform: translate(40%, -30%) rotate(-40deg) scale(0.8); }
+}
+@keyframes rc-spin {
+  to { transform: rotate(360deg); }
+}
+// the tonearm swings onto the record
+.rc-arm {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  width: 0.5rem;
+  height: 58%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d9d9d9, #8c8c8c);
+  transform-origin: 50% 0.4rem;
+  transform: rotate(-4deg);
+  transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1);
+  &::before {
+    content: "";
+    position: absolute;
+    top: -0.3rem;
+    left: 50%;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f2f2f2, #777);
+    transform: translateX(-50%);
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -0.3rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 1.2rem;
+    border-radius: 3px;
+    background: #222;
+    transform: translateX(-50%);
+  }
+  &.is-down {
+    transform: rotate(24deg);
+  }
+}
+
+.rc-info {
+  min-width: 0;
+  h2 {
+    margin: 0;
+    font-family: $serif;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .rc-artist {
+    margin: 0.2rem 0 0;
+    font-weight: 700;
+    color: #f5c469;
+  }
+  blockquote {
+    margin: 1rem 0 0;
+    padding-left: 0.9rem;
+    border-left: 3px solid #f5c469;
+    font-family: $serif;
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+  .rc-note {
+    margin: 1rem 0 0;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #e8dccb;
+  }
+}
+.rc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  a,
+  button {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    &:focus-visible { outline: 3px solid #f5c469; outline-offset: 2px; }
+  }
+  a {
+    background: #4a3a30;
+    color: #f7efe0;
+    &:hover { background: #5a483c; }
+  }
+  .rc-sing {
+    background: #c2410c;
+    color: #fff;
+    &:hover { background: #d9541c; }
+  }
+}
+.rc-stage {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 1rem;
+  align-items: flex-end;
+  iframe {
+    flex: none;
+    width: 200px;
+    height: 200px;
+    border: 0;
+    border-radius: 10px;
+    background: #000;
+  }
+}
+.rc-pixels {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+.rc-progress {
+  height: 6px;
+  margin-top: 0.9rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #4a3a30;
+  span {
+    display: block;
+    height: 100%;
+    background: #f5c469;
+    transition: width 0.3s linear;
+  }
+}
+
+// ---------- The crate of sleeves ----------
+.rc-crate {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1.5rem 1rem;
+  margin-top: 2rem;
+  padding: 2.2rem 1.2rem 1.2rem;
+  border-radius: 10px;
+  background: $wood;
+  box-shadow:
+    inset 0 3px 0 $wood-light,
+    0 14px 24px rgba(47, 36, 23, 0.3);
+}
+.rc-pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  &:focus-visible { outline: 3px solid #f5c469; outline-offset: 4px; border-radius: 6px; }
+}
+.rc-sleeve {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  .rc-vinyl {
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    transform: translateY(-14%);
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}
+.rc-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: 0.2rem;
+  padding: 0.7rem;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
+    var(--sleeve);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+  text-align: left;
+  color: #2b1d16;
+}
+.rc-cover.has-art {
+  overflow: hidden;
+  padding-top: 0;
+  background: #fff4e6;
+  svg {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 58%;
+  }
+  .rc-cover-title {
+    font-size: 0.85rem;
+  }
+  .rc-cover-artist {
+    font-size: 0.7rem;
+  }
+}
+.rc-cover-title {
+  font-family: $serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.rc-cover-artist {
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+.rc-pick:hover .rc-vinyl,
+.rc-pick.is-open .rc-vinyl {
+  transform: translateY(-34%) rotate(40deg);
+}
+.rc-pick.is-open .rc-cover {
+  outline: 3px solid #f5c469;
+  outline-offset: 3px;
+}
+
+.rc-back {
+  margin: 28px 0 8px;
+  text-align: center;
+  a {
+    font-weight: 700;
+    color: #7a2e24;
+  }
+}
+
+@media (max-width: 560px) {
+  .rc-open {
+    grid-template-columns: 1fr;
+    padding: 1.2rem;
+  }
+  .rc-deck {
+    width: min(15rem, 100%);
+    margin: 0 auto;
+  }
+  .rc-crate {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rc-stage {
+    flex-direction: column;
+    align-items: center;
+  }
+  .rc-pixels {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-open,
+  .rc-platter,
+  .rc-vinyl,
+  .rc-arm {
+    animation: none !important;
+    transition: none !important;
+  }
+}

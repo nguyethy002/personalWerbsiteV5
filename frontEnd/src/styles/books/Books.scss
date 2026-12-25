@@ -328,6 +328,10 @@ $serif: "Times New Roman", "Noto Serif", serif;
 
 // A small door to the pixel notebook game
 .bk-secret {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   text-align: center;
   margin: 28px 0 8px;
   a {

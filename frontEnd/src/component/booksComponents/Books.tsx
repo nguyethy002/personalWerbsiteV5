@@ -5,6 +5,7 @@ import CatWindow from "./CatWindow";
 import Cover from "./Covers";
 import Reader from "./Reader";
 import { useTape } from "./useTape";
+import RecordShelf from "../recordsComponents/RecordShelf";
 import "../../styles/books/Books.scss";
 
 const PER_SHELF = 3;
@@ -176,12 +177,14 @@ const Books = () => {
             {books.length < PER_SHELF && <Plant />}
           </div>
         ))}
+        <RecordShelf />
         <div className="bk-shelf bk-desk">
           <OpenBook key={open.id} book={open} tape={tape} />
         </div>
       </div>
       <p className="bk-secret">
         <Link to="/books/notebook">📓 A black notebook fell onto the shelf... open it?</Link>
+        <Link to="/books/records">🎶 A record player behind the books... play it?</Link>
       </p>
     </div>
   );

@@ -1,0 +1,102 @@
+// The records in the bookcase on the Books page (RecordShelf.tsx).
+
+.bk-shelf.rs-shelf {
+  grid-template-columns: repeat(4, 1fr);
+  padding-top: 3.6rem; // room for the records to peek out
+}
+.rs-record {
+  display: block;
+  width: min(100%, 8.5rem);
+  margin-bottom: 3px;
+  color: inherit;
+  text-decoration: none;
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.06);
+  }
+  &:focus-visible {
+    outline: 3px solid #fffaf0;
+    outline-offset: 3px;
+  }
+  // the records take turns looking out of their sleeves
+  .rc-vinyl {
+    animation: rs-peek 7.5s ease-in-out var(--turn) infinite;
+  }
+  &.is-leaving .rc-vinyl {
+    animation: rs-leave 0.7s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  }
+  .rc-cover.has-art {
+    padding: 0 0.5rem 0.45rem;
+    gap: 0.1rem;
+    .rc-cover-title { font-size: clamp(0.6rem, 2.2vw, 0.74rem); }
+    .rc-cover-artist {
+      overflow: hidden;
+      font-size: 0.6rem;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+}
+@keyframes rs-peek {
+  0%, 40%, 100% { transform: translateY(-10%); }
+  12%, 28% { transform: translateY(-36%) rotate(70deg); }
+}
+@keyframes rs-leave {
+  from { transform: translateY(-14%); }
+  to { transform: translateY(-85%) rotate(240deg); }
+}
+
+.rs-player {
+  width: min(100%, 9rem);
+  &:focus-visible {
+    outline: 3px solid #fffaf0;
+    outline-offset: 3px;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+}
+.rs-glint {
+  animation: rs-glint 1.8s linear infinite;
+}
+@keyframes rs-glint {
+  to { stroke-dashoffset: -100; }
+}
+.rs-notes path {
+  opacity: 0;
+  animation: rs-note 4.5s ease-out infinite;
+  &:nth-child(2) { animation-delay: 1.5s; }
+  &:nth-child(3) { animation-delay: 3s; }
+}
+@keyframes rs-note {
+  0% { opacity: 0; transform: translateY(12px); }
+  25% { opacity: 1; }
+  70%, 100% { opacity: 0; transform: translate(6px, -22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-record .rc-vinyl,
+  .rs-glint,
+  .rs-notes path {
+    animation: none;
+  }
+  .rs-record { transition: none; }
+}
+
+// sleeves are tiny on a phone: the picture fills them, no words
+@media (max-width: 560px) {
+  .bk-shelf.rs-shelf {
+    gap: 0.6rem;
+    min-height: 8.5rem;
+    padding: 2.6rem 0.7rem 0;
+  }
+  .rs-record .rc-cover.has-art {
+    svg { height: 100%; }
+    .rc-cover-title,
+    .rc-cover-artist { display: none; }
+  }
+}
