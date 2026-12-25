@@ -1,0 +1,79 @@
+// Kuro's notebook on its own shelf in the bookcase (NotebookShelf.tsx).
+
+.ns-note {
+  position: relative;
+  display: block;
+  width: min(80%, 6.8rem);
+  margin-bottom: 3px;
+  &:focus-visible {
+    outline: 3px solid #fffaf0;
+    outline-offset: 6px;
+  }
+  svg { display: block; }
+}
+.ns-book {
+  position: relative;
+  width: 100%;
+  opacity: 0;
+  filter: drop-shadow(5px 4px 5px rgba(0, 0, 0, 0.45));
+  transform: rotate(-7deg);
+  transform-origin: 0 100%;
+  transition: transform 0.25s ease;
+}
+.ns-note.has-fallen .ns-book {
+  opacity: 1;
+  animation: ns-fall 0.9s ease-in;
+}
+.ns-note:hover .ns-book,
+.ns-note:focus-visible .ns-book {
+  transform: rotate(-2deg) scale(1.05);
+}
+@keyframes ns-fall {
+  0% { opacity: 0; transform: translateY(-9rem) rotate(38deg); }
+  15% { opacity: 1; }
+  60% { transform: translateY(0) rotate(6deg); }
+  75% { transform: translateY(-0.7rem) rotate(-11deg); }
+  100% { transform: rotate(-7deg); }
+}
+
+// hidden behind the notebook, he looks out to the right
+.ns-kuro {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  opacity: 0;
+}
+.ns-note.has-fallen .ns-kuro {
+  animation: ns-peek 9s ease-in-out 1.6s infinite;
+}
+.ns-eyes {
+  transform-origin: 40px 46px;
+  animation: ns-blink 3s linear infinite;
+}
+@keyframes ns-peek {
+  0%, 100% { opacity: 1; transform: none; }
+  15%, 55% { opacity: 1; transform: translateX(62%) rotate(6deg); }
+  70% { opacity: 1; transform: none; }
+}
+@keyframes ns-blink {
+  0%, 92%, 100% { transform: none; }
+  96% { transform: scaleY(0.1); }
+}
+.ns-tea {
+  width: min(50%, 3.4rem);
+  margin-bottom: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-note.has-fallen .ns-book,
+  .ns-eyes {
+    animation: none;
+  }
+  .ns-book { transition: none; }
+  .ns-note.has-fallen .ns-kuro {
+    opacity: 1;
+    animation: none;
+    transform: translateX(62%) rotate(6deg);
+  }
+}

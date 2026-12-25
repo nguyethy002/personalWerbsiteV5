@@ -326,29 +326,6 @@ $serif: "Times New Roman", "Noto Serif", serif;
   }
 }
 
-// A small door to the pixel notebook game
-.bk-secret {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-  margin: 28px 0 8px;
-  a {
-    display: inline-block;
-    font-weight: 700;
-    font-size: 15px;
-    color: #f5f0e6;
-    background: #111014;
-    padding: 12px 18px;
-    border-radius: 8px;
-    box-shadow: 3px 3px 0 #8e1b1f;
-    text-decoration: none;
-    &:hover { background: #2a2730; }
-    &:focus-visible { outline: 3px solid #15803d; outline-offset: 2px; }
-  }
-}
-
 // ---------- The audiobook: the picked book becomes a cassette that reads aloud ----------
 // the book leaps off the shelf and spins as it turns into a tape
 .bk-book.is-flying {

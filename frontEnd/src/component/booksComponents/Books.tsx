@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { BOOKS, Book } from "./Books.data";
 import CatWindow from "./CatWindow";
 import Cover from "./Covers";
+import NotebookShelf from "./NotebookShelf";
 import Reader from "./Reader";
 import { useTape } from "./useTape";
 import RecordShelf from "../recordsComponents/RecordShelf";
@@ -177,15 +178,14 @@ const Books = () => {
             {books.length < PER_SHELF && <Plant />}
           </div>
         ))}
+        <NotebookShelf>
+          <Plant />
+        </NotebookShelf>
         <RecordShelf />
         <div className="bk-shelf bk-desk">
           <OpenBook key={open.id} book={open} tape={tape} />
         </div>
       </div>
-      <p className="bk-secret">
-        <Link to="/books/notebook">📓 A black notebook fell onto the shelf... open it?</Link>
-        <Link to="/books/records">🎶 A record player behind the books... play it?</Link>
-      </p>
     </div>
   );
 };
