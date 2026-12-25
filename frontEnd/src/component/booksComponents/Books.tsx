@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { BOOKS, Book } from "./Books.data";
 import CatWindow from "./CatWindow";
 import Cover from "./Covers";
+import Reader from "./Reader";
 import { useTape } from "./useTape";
 import "../../styles/books/Books.scss";
 
@@ -47,7 +48,7 @@ const Reel = ({ fill }: { fill: number }) => (
 // The book you picked, lying open. Books with a recording of me reading
 // become an audiobook: a cassette slides in above the pages.
 const OpenBook = ({ book, tape }: { book: Book; tape: ReturnType<typeof useTape> }) => {
-  const { state, progress, rate, setRate, play, toggle, stop } = tape;
+  const { state, progress, rate, setRate, play, toggle, stop, level } = tape;
   const playing = state === "playing";
   const live = state === "playing" || state === "paused";
   const part = live ? partAt(book, progress) : -1;
@@ -59,43 +60,46 @@ const OpenBook = ({ book, tape }: { book: Book; tape: ReturnType<typeof useTape>
     <article className="bk-open" id="bk-open" key={book.id} aria-live="polite">
       {src && (
         <div className={`bk-deck${playing ? " is-playing" : ""}`}>
-          <div className="bk-tape" style={{ ["--tape" as string]: book.color }}>
-            <div className="bk-tape-label">
-              <span lang={book.lang}>{book.title}</span>
-              <small>read by Tea</small>
+          <Reader state={state} color={book.color} level={level} />
+          <div className="bk-player">
+            <div className="bk-tape" style={{ ["--tape" as string]: book.color }}>
+              <div className="bk-tape-label">
+                <span lang={book.lang}>{book.title}</span>
+                <small>read by Tea</small>
+              </div>
+              <div className="bk-tape-window">
+                <Reel fill={1 - progress} />
+                <span className="bk-tape-band" />
+                <Reel fill={progress} />
+              </div>
             </div>
-            <div className="bk-tape-window">
-              <Reel fill={1 - progress} />
-              <span className="bk-tape-band" />
-              <Reel fill={progress} />
-            </div>
-          </div>
-          <div className="bk-controls">
-            <button
-              type="button"
-              className="bk-play"
-              onClick={() => (live ? toggle() : play(src))}
-              aria-label={playing ? "Pause" : "Play"}
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                {playing ? <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /> : <path d="M4 2l10 6-10 6z" />}
-              </svg>
-            </button>
-            <button type="button" onClick={stop} aria-label="Stop" disabled={state === "idle"}>
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 3h10v10H3z" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className="bk-speed"
-              onClick={() => setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length])}
-              aria-label={`Speed ${rate} times`}
-            >
-              {rate}×
-            </button>
-            <div className="bk-progress" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Listened">
-              <span style={{ width: `${progress * 100}%` }} />
+            <div className="bk-controls">
+              <button
+                type="button"
+                className="bk-play"
+                onClick={() => (live ? toggle() : play(src))}
+                aria-label={playing ? "Pause" : "Play"}
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  {playing ? <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /> : <path d="M4 2l10 6-10 6z" />}
+                </svg>
+              </button>
+              <button type="button" onClick={stop} aria-label="Stop" disabled={state === "idle"}>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 3h10v10H3z" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="bk-speed"
+                onClick={() => setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length])}
+                aria-label={`Speed ${rate} times`}
+              >
+                {rate}×
+              </button>
+              <div className="bk-progress" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Listened">
+                <span style={{ width: `${progress * 100}%` }} />
+              </div>
             </div>
           </div>
         </div>

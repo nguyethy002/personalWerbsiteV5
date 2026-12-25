@@ -9,6 +9,9 @@ export function useTape() {
   const [state, setState] = useState<TapeState>("idle");
   const [progress, setProgress] = useState(0);
   const [rate, setRateState] = useState(1);
+  // A loudness meter on the recording, so the reader's mouth moves with my voice.
+  const meter = useRef<{ node: AnalyserNode; buf: Uint8Array } | null>(null);
+  const ctx = useRef<AudioContext | null>(null);
 
   const audio = () => {
     if (!el.current) {
@@ -23,7 +26,41 @@ export function useTape() {
     return el.current;
   };
 
-  useEffect(() => () => { el.current?.pause(); el.current = null; }, []);
+  useEffect(() => () => {
+    el.current?.pause();
+    el.current = null;
+    ctx.current?.close().catch(() => {});
+  }, []);
+
+  // Only route the audio through Web Audio once the context is actually running,
+  // so a blocked context can never silence the recording.
+  const connect = (a: HTMLAudioElement) => {
+    if (ctx.current) { ctx.current.resume().catch(() => {}); return; }
+    const C = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!C) return;
+    try {
+      const c = new C();
+      ctx.current = c;
+      c.resume().then(() => {
+        if (c.state !== "running" || meter.current) return;
+        const node = c.createAnalyser();
+        node.fftSize = 512;
+        c.createMediaElementSource(a).connect(node);
+        node.connect(c.destination);
+        meter.current = { node, buf: new Uint8Array(node.fftSize) };
+      }).catch(() => {});
+    } catch { /* no meter, the reader just flaps */ }
+  };
+
+  // 0..1, how loud I am right now (null when there's no meter).
+  const level = useCallback(() => {
+    const m = meter.current;
+    if (!m) return null;
+    m.node.getByteTimeDomainData(m.buf);
+    let sum = 0;
+    for (let i = 0; i < m.buf.length; i++) { const v = (m.buf[i] - 128) / 128; sum += v * v; }
+    return Math.min(1, Math.sqrt(sum / m.buf.length) * 4);
+  }, []);
 
   const play = useCallback((src: string) => {
     const a = audio();
@@ -31,6 +68,7 @@ export function useTape() {
     a.currentTime = 0;
     a.playbackRate = rate;
     setProgress(0);
+    connect(a);
     a.play().catch(() => setState("idle"));
   }, [rate]);
 
@@ -53,5 +91,5 @@ export function useTape() {
     if (el.current) el.current.playbackRate = r;
   }, []);
 
-  return { state, progress, rate, setRate, play, toggle, stop };
+  return { state, progress, rate, setRate, play, toggle, stop, level };
 }
