@@ -25,7 +25,7 @@ const corsOptions: cors.CorsOptions = {
       callback(new Error("CORS not allowed"));
     }
   },
-  methods: ["GET", "POST", "DELETE", "OPTIONS"],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 };
@@ -51,7 +51,7 @@ const BlogSchema = new mongoose.Schema({
 });
 const Blog = mongoose.model("Blog", BlogSchema);
 
-// ✅ Anyone can read. Adding or deleting a post needs my key, sent as
+// ✅ Anyone can read. Adding, editing or deleting a post needs my key, sent as
 // "Authorization: Bearer <key>". With no key set, nobody can write.
 const adminKey = defineSecret("BLOG_ADMIN_KEY");
 const sha = (text: string) => createHash("sha256").update(text).digest();
@@ -98,6 +98,20 @@ app.post("/posts", requireAdmin, async (req, res) => {
   } catch (err) {
     console.error(err);
     return res.status(500).send("Error creating post");
+  }
+});
+
+app.put("/posts/:id", requireAdmin, async (req, res) => {
+  const { title, content } = req.body;
+  if (!title || !content) return res.status(400).send("Title and content are required");
+
+  try {
+    const post = await Blog.findByIdAndUpdate(req.params.id, { title, content }, { new: true, runValidators: true });
+    if (!post) return res.status(404).send("Post not found");
+    return res.json(post);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).send("Error updating post");
   }
 });
 
