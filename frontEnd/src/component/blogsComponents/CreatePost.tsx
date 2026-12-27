@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { adminHeaders } from "./admin";
 
 const CreatePost: React.FC = () => {
   const [title, setTitle] = useState("");
@@ -14,7 +15,7 @@ const CreatePost: React.FC = () => {
     console.log("Creating post:", newPost);
 
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/posts`, newPost); // ✅ Fixed path
+      await axios.post(`${import.meta.env.VITE_API_URL}/posts`, newPost, { headers: adminHeaders() }); // ✅ Fixed path
 
       navigate("/blog"); // Redirect after successful creation
     } catch (error) {

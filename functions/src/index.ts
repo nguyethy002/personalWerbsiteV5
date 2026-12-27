@@ -1,4 +1,6 @@
+import { createHash, timingSafeEqual } from "crypto";
 import { onRequest } from "firebase-functions/v2/https";
+import { defineSecret } from "firebase-functions/params";
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
@@ -49,6 +51,20 @@ const BlogSchema = new mongoose.Schema({
 });
 const Blog = mongoose.model("Blog", BlogSchema);
 
+// ✅ Anyone can read. Adding or deleting a post needs my key, sent as
+// "Authorization: Bearer <key>". With no key set, nobody can write.
+const adminKey = defineSecret("BLOG_ADMIN_KEY");
+const sha = (text: string) => createHash("sha256").update(text).digest();
+const requireAdmin: express.RequestHandler = (req, res, next) => {
+  const key = adminKey.value();
+  const sent = (req.get("Authorization") || "").replace(/^Bearer /, "");
+  if (!key || !timingSafeEqual(sha(sent), sha(key))) {
+    res.status(401).send("Not allowed");
+    return;
+  }
+  next();
+};
+
 // ✅ Routes
 app.get("/posts", async (_req, res) => {
   try {
@@ -71,8 +87,7 @@ app.get("/posts/:id", async (req, res) => {
   }
 });
 
-app.post("/posts", async (req, res) => {
-  console.log("🔥 POST /posts", req.body);
+app.post("/posts", requireAdmin, async (req, res) => {
   const { title, content } = req.body;
   if (!title || !content) return res.status(400).send("Title and content are required");
 
@@ -86,7 +101,7 @@ app.post("/posts", async (req, res) => {
   }
 });
 
-app.delete("/posts/:id", async (req, res) => {
+app.delete("/posts/:id", requireAdmin, async (req, res) => {
   try {
     const deletedPost = await Blog.findByIdAndDelete(req.params.id);
     if (!deletedPost) return res.status(404).send("Post not found");
@@ -98,4 +113,4 @@ app.delete("/posts/:id", async (req, res) => {
 });
 
 // ✅ Firebase Function Export
-export const blogApi = onRequest({ cpu: 1 }, app);
+export const blogApi = onRequest({ cpu: 1, secrets: [adminKey] }, app);

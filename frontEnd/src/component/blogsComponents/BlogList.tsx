@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "../../styles/blogs/BlogList.sass";
 import { Link } from "react-router-dom";
+import { adminHeaders } from "./admin";
+import { PICTURE } from "./picture";
 import LoadingBar from "../globalComponents/LoadingBar";
 
 interface Post {
@@ -31,7 +33,7 @@ const BlogList: React.FC = () => {
 
   const deletePost = async (id: string) => {
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/posts/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/posts/${id}`, { headers: adminHeaders() });
       setPosts(posts.filter((post) => post._id !== id));
     } catch (error) {
       console.error("Error deleting post", error);
@@ -54,7 +56,7 @@ const BlogList: React.FC = () => {
             <li key={post._id} className="blog-card">
               <Link to={`/blog/${post._id}`}>
                 <h3>{post.title}</h3>
-                <p className="blog-excerpt">{post.content.replace(/\s+/g, " ").trim()}</p>
+                <p className="blog-excerpt">{post.content.replace(new RegExp(PICTURE, "gm"), "").replace(/\s+/g, " ").trim()}</p>
                 <div className="blog-meta">
                   <span>
                     {new Date(post.date).toLocaleDateString(undefined, {
