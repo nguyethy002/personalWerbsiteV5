@@ -523,6 +523,204 @@ const eyeToEye: Scene = (c, f, q) => {
   }
 };
 
+// ---- "LOOP" ----
+const HIM: Look = { hair: "#2e1c15", top: "#fff1d6", legs: "#34435e", long: false };
+const HER: Look = { hair: "#5a3226", top: "#8fc7e8", legs: "#f7efe0", long: true };
+
+const oval = (c: Ctx, color: string, x: number, y: number, rx: number, ry: number) => {
+  for (let j = -ry; j <= ry; j++) {
+    const half = Math.round(rx * Math.sqrt(1 - (j * j) / (ry * ry)));
+    box(c, color, x - half, y + j, half * 2, 1);
+  }
+};
+const frown = (c: Ctx, x: number, y: number) => {
+  box(c, "#ffd8bf", x + 5, y + 11, 4, 2);
+  box(c, "#a5322c", x + 6, y + 11, 2, 1);
+  box(c, "#a5322c", x + 5, y + 12, 1, 1);
+  box(c, "#a5322c", x + 8, y + 12, 1, 1);
+};
+const rainCloud = (c: Ctx, x: number, y: number, f: number) => {
+  for (let i = 0; i < 9; i++) box(c, "#cfe0f5", x + 3 + i * 4, y + 15 + loop(f * 2 + i * 11, 26), 1, 3);
+  box(c, "#e6ecfa", x + 8, y, 20, 14);
+  box(c, "#e6ecfa", x, y + 5, 40, 9);
+  box(c, "#b4c2e2", x + 2, y + 13, 36, 2);
+};
+
+// 1: round and round on one big record, he is always a few steps behind her
+const goingRound: Scene = (c, f, q) => {
+  bands(c, ["#2f3f78", "#4a62a6", "#6f8fd0", "#a9a6d0", "#ffb79c"], 90);
+  stars(c, f, 40);
+  oval(c, "#141114", 80, 68, 76, 21);
+  [66, 54, 42].forEach((r, i) => {
+    oval(c, "#3a333b", 80, 68, r, 18 - i * 3);
+    oval(c, "#141114", 80, 68, r - 2, 17 - i * 3);
+  });
+  oval(c, "#ff9a76", 80, 68, 20, 6);
+  // the light on the vinyl turns too
+  for (let i = 0; i < 10; i++) {
+    const a = f * 0.09 + (i % 2) * Math.PI + i * 0.04;
+    box(c, "#6b616d", 80 + Math.cos(a) * 71, 68 + Math.sin(a) * 19, 3, 1);
+  }
+  const hers = f * 0.06;
+  const his = hers - mix(1.5, 0.75, q);
+  const spot = (a: number) => ({ x: 73 + Math.cos(a) * 56, y: 27 + Math.sin(a) * 14 });
+  const people = [
+    { look: HER, sad: true, ...spot(hers) },
+    { look: HIM, sad: false, ...spot(his) },
+  ].sort((a, b) => a.y - b.y);
+  people.forEach((p, i) => {
+    const x = Math.round(p.x);
+    const y = Math.round(p.y);
+    person(c, p.look, x, y, f + i * 3, { walk: true, arms: p.sad ? "down" : "wave", blush: !p.sad });
+    if (p.sad) frown(c, x, y);
+  });
+};
+
+// 2: she walks off, the red thread pulls tight, and he doesn't let go
+const holdingOn: Scene = (c, f, q) => {
+  bands(c, ["#ff9a76", "#ffb08c", "#ffc6a0", "#ffdcb4"], 74);
+  // a train rushes by behind them
+  box(c, "#4a62a6", 0, 22, W, 40);
+  box(c, "#fff1d6", 0, 52, W, 3);
+  for (let i = 0; i < 7; i++) {
+    const x = loop(i * 30 - f * 6, 210) - 30;
+    box(c, i % 3 ? "#ffe9a8" : "#2f3f78", x, 30, 20, i % 3 ? 14 : 32);
+  }
+  box(c, "#8a7f9a", 0, 62, W, 28);
+  box(c, "#ffd76a", 0, 66, W, 3);
+  const t = loop(f, 60) / 60;
+  const far = t < 0.65 ? t / 0.65 : 1 - (t - 0.65) / 0.35;
+  const x = Math.round(mix(86, 132, far) - q * 6);
+  const tug = far > 0.8 ? f % 2 : 0;
+  person(c, HIM, 22 + tug, 40, f, { arms: "out", blush: true });
+  person(c, HER, x, 40, f, { arms: "out", walk: true });
+  if (q < 0.7) frown(c, x, 40);
+  const from = 46 + tug;
+  const to = x - 10;
+  for (let i = from; i < to; i++) {
+    const p = (i - from) / (to - from);
+    box(c, "#e2463a", i, 58 + Math.sin(p * Math.PI) * (1 - far) * 18, 1, 2);
+  }
+  heart(c, "#e2463a", (from + to) / 2 - 5, 45 + (1 - far) * 14, 2);
+};
+
+// 3: "u sầu": her own little raincloud, until he pushes it out of the sky
+const blueCloud: Scene = (c, f, q) => {
+  bands(c, ["#46587f", "#566b96", "#6a80ac", "#8296be"], 74);
+  const push = Math.max(0, (q - 0.35) / 0.65);
+  // the sky clears from his side
+  c.save();
+  c.beginPath();
+  c.rect(0, 0, Math.round(push * W), 74);
+  c.clip();
+  bands(c, ["#8fc7e8", "#b4dcee", "#ffe3b8", "#ffd0a4"], 74);
+  box(c, "#fff1d6", 16, 10, 16, 20);
+  box(c, "#fff1d6", 14, 12, 20, 16);
+  c.restore();
+  box(c, "#4f6a5c", 0, 74, W, 16);
+  for (let i = 0; i < 12; i++) {
+    box(c, "#6f8f74", (i * 29 + 6) % W, 78 + ((i * 5) % 9), 3, 1);
+    if (push > i / 12) box(c, ["#ef5f7d", "#ffd76a", "#fffaf0"][i % 3], i * 14 + 3, 76 + ((i * 7) % 10), 2, 2);
+  }
+  const cloud = mix(82, 164, push * 1.1);
+  rainCloud(c, cloud, 10, f);
+  person(c, HIM, mix(18, 62, q * 2.8), 37, f, { arms: q > 0.33 ? "up" : "down", walk: q < 0.35, blush: true });
+  person(c, HER, 95, 37, f, { blush: push > 0.45, arms: push > 0.6 ? "wave" : "down" });
+  if (push < 0.45) frown(c, 95, 37);
+  else heart(c, "#ef5f7d", 84, 24 - Math.round(Math.abs(Math.sin(f / 5)) * 4), 2);
+};
+
+// 4: "let me know": he keeps asking, and her three dots come and go
+const letMeKnow: Scene = (c, f, q) => {
+  bands(c, ["#28325f", "#35427a", "#465796", "#5b70b0"], 90);
+  stars(c, f, 80);
+  const answered = q > 0.65;
+  person(c, HIM, 20, 40, f, { blush: true, arms: answered ? "up" : "down", hearts: answered });
+  person(c, HER, 126, 40, f, { blush: answered });
+  if (!answered) frown(c, 126, 40);
+  box(c, "#141114", 50, 3, 60, 84);
+  box(c, "#fff1d6", 53, 9, 54, 70);
+  box(c, "#6f8fd0", 53, 9, 54, 8);
+  box(c, "#fffaf0", 57, 11, 4, 4);
+  box(c, "#fffaf0", 64, 12, 18, 2);
+  box(c, "#5a525c", 75, 82, 10, 2);
+  c.save();
+  c.beginPath();
+  c.rect(53, 17, 54, 45);
+  c.clip();
+  // his messages climb the screen, one after another
+  for (let i = 0; i < 5; i++) {
+    const y = 78 - loop(f * 0.6 + i * 16, 80);
+    if (answered && y > 38) continue;
+    box(c, "#ff9a76", 76, y, 28, 11);
+    if (i % 2) heart(c, "#fffaf0", 87, y + 3);
+    else {
+      box(c, "#fffaf0", 80, y + 3, 20, 2);
+      box(c, "#fffaf0", 80, y + 7, 12, 2);
+    }
+  }
+  c.restore();
+  if (answered) {
+    box(c, "#8fc7e8", 56, 48, 34, 28);
+    heart(c, "#e2463a", f % 8 < 3 ? 62 : 63, 52, 4);
+  } else if (f % 48 < 34) {
+    box(c, "#8fc7e8", 56, 65, 24, 11);
+    for (let i = 0; i < 3; i++) box(c, "#fffaf0", 61 + i * 6, 69 - (Math.floor(f / 3) % 3 === i ? 2 : 0), 3, 3);
+  }
+};
+
+// 5: the wheel keeps turning, but now they go round together
+const together: Scene = (c, f, q) => {
+  bands(c, ["#2f3f78", "#4a62a6", "#7d86c4", "#c39cc0", "#ffb79c"], 78);
+  stars(c, f, 44);
+  box(c, "#2a2f55", 0, 78, W, 12);
+  for (let i = 0; i < 20; i++) box(c, (i + (f >> 2)) % 3 ? "#5b5f8e" : "#ffe9a8", i * 8 + 2, 81, 2, 2);
+  const turn = f * 0.035 - Math.PI / 2;
+  // legs, rim and spokes
+  for (let i = 0; i < 42; i++) {
+    box(c, "#fff1d6", 80 - i * 0.55, 40 + i, 2, 1);
+    box(c, "#fff1d6", 80 + i * 0.55, 40 + i, 2, 1);
+  }
+  for (let i = 0; i < 120; i++) {
+    const a = (i / 120) * Math.PI * 2;
+    box(c, "#ff9a76", 80 + Math.cos(a) * 31, 40 + Math.sin(a) * 31, 2, 2);
+  }
+  for (let k = 0; k < 8; k++) {
+    const a = turn + (k * Math.PI) / 4;
+    for (let r = 4; r < 31; r += 2) box(c, "#d9c6d8", 80 + Math.cos(a) * r, 40 + Math.sin(a) * r, 1, 1);
+    box(c, (k + (f >> 2)) % 2 ? "#ffe9a8" : "#ef5f7d", 80 + Math.cos(a) * 31, 40 + Math.sin(a) * 31, 3, 3);
+  }
+  box(c, "#e2463a", 77, 37, 7, 7);
+  const car = (k: number) => {
+    const a = turn + (k * Math.PI) / 4;
+    const x = Math.round(80 + Math.cos(a) * 31);
+    const y = Math.round(40 + Math.sin(a) * 31);
+    if (k) {
+      box(c, ["#8fc7e8", "#ffd76a", "#b9a7d6"][k % 3], x - 5, y + 3, 12, 7);
+      return box(c, "#2f3f78", x - 3, y + 4, 8, 3);
+    }
+    // theirs is the big one
+    box(c, "#fffaf0", x - 12, y, 26, 2);
+    box(c, "#fffaf0", x - 12, y, 1, 14);
+    box(c, "#fffaf0", x + 13, y, 1, 14);
+    [[HIM, x - 8], [HER, x + 2]].forEach(([look, at]) => {
+      const { hair, long } = look as Look;
+      const hx = at as number;
+      if (long) box(c, hair, hx - 1, y + 5, 10, 9);
+      box(c, "#ffd8bf", hx, y + 4, 8, 8);
+      box(c, hair, hx, y + 3, 8, 3);
+      box(c, "#2e1c15", hx + 2, y + 7, 1, 2);
+      box(c, "#2e1c15", hx + 5, y + 7, 1, 2);
+      box(c, "#a5322c", hx + 3, y + 10, 2, 1);
+    });
+    box(c, "#e2463a", x - 13, y + 12, 28, 7);
+    heart(c, "#fff1d6", x - 2, y + 13);
+  };
+  [1, 2, 3, 4, 5, 6, 7, 0].forEach(car);
+  const many = Math.round(mix(2, 10, q));
+  for (let i = 0; i < many; i++) heart(c, ["#ef5f7d", "#fff1d6", "#ff9a76"][i % 3], (i * 53 + 8) % W, 78 - loop(f * 0.7 + i * 17, 90), i % 3 ? 1 : 2);
+};
+
 // Any song without its own film gets dancing bars and a heart.
 const bars: Scene = (c, f) => {
   box(c, "#1f1626", 0, 0, W, H);
@@ -537,6 +735,7 @@ const FILMS: Partial<Record<string, Scene[]>> = {
   "nguoi-im-lang": [strangers, walkHome, sinking, umbrella, swapped],
   "ghe-iu-dau": [mirror, ride, compliments, diamonds, sunrise],
   "simp-gai-808": [lookDown, herEyes, heart808, carrying, eyeToEye],
+  loop: [goingRound, holdingOn, blueCloud, letMeKnow, together],
 };
 
 const drawFilm = (c: Ctx, film: Scene[], time: number, duration: number, still: boolean) => {

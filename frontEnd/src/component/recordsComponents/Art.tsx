@@ -190,8 +190,65 @@ const BigEyesLabel = () => (
   </g>
 );
 
+// "LOOP": two people on one endless ribbon. She has a little raincloud, and
+// he won't let go of his end.
+const RIBBON = "M50 34C38 14 12 14 12 34s26 20 38 0 38-20 38 0-26 20-38 0z";
+
+const LoopSleeve = () => (
+  <svg viewBox="0 3 100 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lp-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#3f5596" />
+        <stop offset="0.4" stopColor="#6f8fd0" />
+        <stop offset="0.68" stopColor="#ffb79c" />
+      </linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#lp-sky)" />
+    <g fill="#fffaf0">
+      <circle cx="8" cy="12" r="0.9" />
+      <circle cx="35" cy="9" r="0.7" />
+      <circle cx="50" cy="15" r="0.9" />
+      <circle cx="94" cy="20" r="0.8" />
+      <circle cx="62" cy="9" r="0.6" />
+    </g>
+    <g transform="translate(0 13)">
+      <path d={RIBBON} fill="none" stroke="#2f3f78" strokeWidth="9" opacity="0.35" transform="translate(0 2)" />
+      <path d={RIBBON} fill="none" stroke="#ff9a76" strokeWidth="8" />
+      <path d={RIBBON} fill="none" stroke="#fff1d6" strokeWidth="1.2" strokeDasharray="4 3.4" />
+    </g>
+    {/* him, holding his end of the thread */}
+    <path d="M23 48q0-13 7-13t7 13z" fill="#fff1d6" />
+    <circle cx="30" cy="29" r="6.2" fill="#ffd8bf" />
+    <path d="M23.6 29q-.6-8.4 6.4-8.4t6.4 8.4q-3-4-6.4-4t-6.4 4z" fill="#2e1c15" />
+    <path d="M28.6 32q1.6 1.2 3 0" stroke="#7a2e24" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+    <path d="M35 39l7 1" stroke="#fff1d6" strokeWidth="3" strokeLinecap="round" />
+    <path d="M43 40q8 7 15 0" stroke="#e2463a" strokeWidth="1.2" fill="none" />
+    <path d={HEART} transform="translate(50.5 43) scale(.8)" fill="#e2463a" />
+    {/* her, under a cloud of her own */}
+    <path d="M65 30h12v13H65z" fill="#5a3226" />
+    <path d="M64 48q0-13 7-13t7 13z" fill="#8fc7e8" />
+    <path d="M66 39l-7 1" stroke="#8fc7e8" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="71" cy="29" r="6.2" fill="#ffd8bf" />
+    <path d="M64.6 30q-.6-9.4 6.4-9.4t6.4 9.4q-3-5-6.4-5t-6.4 5z" fill="#5a3226" />
+    <path d="M69.6 33q1.4-1.2 2.8 0" stroke="#7a2e24" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+    <path d="M64 15a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.6 4.6 0 0 1 3 9z" fill="#e6ecfa" />
+    <path d="M65 17l-1 3M71 17l-1 2.4M77 17l-1 3" stroke="#cfe0f5" strokeWidth="1.3" strokeLinecap="round" />
+  </svg>
+);
+
+// the record label: the endless ribbon with a heart where it crosses
+const LoopLabel = () => (
+  <g>
+    <circle cx="100" cy="100" r="36" fill="#6f8fd0" />
+    <path d={RIBBON} transform="translate(65 76.2) scale(.7)" fill="none" stroke="#ff9a76" strokeWidth="9" />
+    <path d={RIBBON} transform="translate(65 76.2) scale(.7)" fill="none" stroke="#fff1d6" strokeWidth="1.6" strokeDasharray="4 3.4" />
+    <path d={HEART} transform="translate(100 82) scale(1.3)" fill="#e2463a" />
+  </g>
+);
+
 export const ART: Partial<Record<string, { sleeve: () => JSX.Element; label: () => JSX.Element }>> = {
   "nguoi-im-lang": { sleeve: QuietTalkativeSleeve, label: QuietTalkativeLabel },
   "ghe-iu-dau": { sleeve: SweetheartSleeve, label: SweetheartLabel },
   "simp-gai-808": { sleeve: BigEyesSleeve, label: BigEyesLabel },
+  loop: { sleeve: LoopSleeve, label: LoopLabel },
 };

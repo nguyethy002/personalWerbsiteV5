@@ -50,6 +50,12 @@
 
 .rs-player {
   width: min(100%, 9rem);
+  // alone on a shelf, it stands in the middle
+  &:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 9rem;
+  }
   &:focus-visible {
     outline: 3px solid #fffaf0;
     outline-offset: 3px;

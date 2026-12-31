@@ -49,6 +49,16 @@ export const SONGS: Song[] = [
     line: "Anh cố nhìn xuống dưới nhưng không hiểu sao cứ nhìn lên mắt em",
     youtube: "6aBnhxRvmok",
   },
+  {
+    id: "loop",
+    title: "LOOP",
+    artist: "Coldzy (feat. TO$KA, Left Hand)",
+    lang: "vi",
+    color: "#6f8fd0",
+    accent: "#ff9a76",
+    line: "I cannot let you go, why you u sầu? Babe, let me know",
+    youtube: "NEoFGaixiC8",
+  },
 ];
 
 // Official versions are found by search, so the link never goes stale.
