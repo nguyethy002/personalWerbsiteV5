@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { SONGS, Song, listenUrl } from "./Records.data";
 import { useTape } from "../booksComponents/useTape";
 import { Sleeve, Vinyl } from "./Sleeve";
+import DiscordLink from "../globalComponents/DiscordLink";
 import PixelScene from "./PixelScene";
 import "../../styles/records/Records.scss";
 
@@ -116,6 +117,11 @@ const Records = () => {
             <Sleeve song={s} />
           </button>
         ))}
+      </div>
+
+      <div className="rc-share">
+        <p>What song can't you stop playing?</p>
+        <DiscordLink>Tell me on Discord</DiscordLink>
       </div>
 
       <p className="rc-back">

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../../styles/home/Home.sass";
+import DiscordLink from "../globalComponents/DiscordLink";
 import { TypedText, useTypewriter, type TypeLine } from "./Typewriter";
 
 // Browsers block sound until the visitor interacts with the page, so the song
@@ -77,6 +78,9 @@ const Home = () => {
             </div>
             <figcaption>♪ Always With Me · Spirited Away</figcaption>
           </figure>
+          <p className="home-discord">
+            <DiscordLink>Join my Discord</DiscordLink>
+          </p>
           {!soundOn && (
             <p className="song-hint" role="status">
               🔊 Tap anywhere to turn on the music

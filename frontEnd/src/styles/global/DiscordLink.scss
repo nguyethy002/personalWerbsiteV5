@@ -1,0 +1,24 @@
+a.discord-link {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: #4752c4;
+  box-shadow: 0 4px 10px rgba(47, 36, 23, 0.25);
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.2s ease, background 0.2s ease;
+  &:hover {
+    background: #3c45a5;
+    transform: translateY(-2px);
+  }
+  &:focus-visible {
+    outline: 3px solid #4752c4;
+    outline-offset: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.discord-link { transition: none; }
+}

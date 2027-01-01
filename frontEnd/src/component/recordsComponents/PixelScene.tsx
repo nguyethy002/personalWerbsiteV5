@@ -721,6 +721,386 @@ const together: Scene = (c, f, q) => {
   for (let i = 0; i < many; i++) heart(c, ["#ef5f7d", "#fff1d6", "#ff9a76"][i % 3], (i * 53 + 8) % W, 78 - loop(f * 0.7 + i * 17, 90), i % 3 ? 1 : 2);
 };
 
+// ---- "Chỉ Một Đêm Nữa Thôi" ----
+const HE: Look = { hair: "#2e1c15", top: "#e6ecfa", legs: "#5b6fa6", long: false };
+const SHE: Look = { hair: "#1f1626", top: "#ef5f7d", legs: "#ffd8bf", long: true };
+const NIGHT = ["#2a2358", "#3b3170", "#51448c", "#7460a6", "#a27ab6"];
+
+const moon = (c: Ctx, x: number, y: number, r: number) => {
+  oval(c, "#ffe9b8", x, y, r, r);
+  oval(c, "#f5d08a", x - Math.round(r * 0.4), y - Math.round(r * 0.3), 3, 2);
+  oval(c, "#f5d08a", x + Math.round(r * 0.3), y + Math.round(r * 0.35), 4, 3);
+};
+const skyline = (c: Ctx, color: string, lit: string, ground: number, f: number) => {
+  for (let i = 0; i < 8; i++) {
+    const h = 12 + ((i * 13) % 21);
+    box(c, color, i * 21 - 3, ground - h, 18, h);
+    for (let k = 0; k < 4; k++)
+      if ((i * 5 + k * 3 + Math.floor(f / 40)) % 4) box(c, lit, i * 21 + 1 + (k % 2) * 7, ground - h + 4 + (k >> 1) * 6, 3, 3);
+  }
+};
+
+// 1: her hand sets off for his, gets shy, goes back, and tries again
+const mayI: Scene = (c, f, q) => {
+  bands(c, NIGHT, 74);
+  stars(c, f, 44);
+  moon(c, 80, 26, 19);
+  skyline(c, "#2f2660", "#ffd98a", 74, f);
+  box(c, "#6f5ca6", 0, 74, W, 3);
+  box(c, "#241d4a", 0, 77, W, 13);
+  const t = loop(f, 48) / 48;
+  const held = q > 0.62;
+  const reach = held ? 1 : Math.sin(t * Math.PI) * mix(0.35, 0.85, q / 0.6);
+  person(c, HE, 50, 36, f, { blush: held });
+  person(c, SHE, 92, 36, f, { blush: true });
+  const long = Math.round(reach * 17);
+  box(c, "#ef5f7d", 88 - long, 55, long + 4, 4);
+  box(c, "#ffd8bf", 85 - long, 55, 3, 4);
+  if (held) {
+    box(c, "#e6ecfa", 64, 55, 3, 4);
+    box(c, "#ffd8bf", 66, 54, 4, 5);
+    heart(c, "#ef5f7d", 71, 38 - Math.round(Math.abs(Math.sin(f / 5)) * 4), 3);
+  } else if (reach > 0.1)
+    for (let i = 0; i < 3; i++) if ((i + (f >> 2)) % 3) box(c, "#fffaf0", 70 + i * 4, 50, 2, 2);
+};
+
+// 2: telling the truth. It starts as one big tangle and comes out as a heart.
+const truth: Scene = (c, f, q) => {
+  bands(c, ["#5b3a72", "#7a4a86", "#9c5f96", "#c47fa4"], 74);
+  box(c, "#3a2858", 0, 74, W, 16);
+  // two lanterns swinging above them
+  [14, 140].forEach((x, i) => {
+    const sway = Math.round(Math.sin(f / 9 + i) * 2);
+    box(c, "#2a1c40", x + 3, 0, 1, 12);
+    box(c, "#ffd98a", x + sway, 12, 8, 10);
+    box(c, "#e2463a", x + sway, 11, 8, 2);
+    box(c, "#e2463a", x + sway, 21, 8, 2);
+  });
+  person(c, HE, 28, 37, f, { blush: q > 0.6, hearts: q > 0.8 });
+  person(c, SHE, 116, 37, f, { talk: true, blush: true, arms: q > 0.5 ? "wave" : "down" });
+  box(c, "#fffaf0", 50, 8, 56, 40);
+  box(c, "#fffaf0", 54, 5, 48, 46);
+  box(c, "#fffaf0", 104, 44, 5, 4);
+  // the thread is loose at first, then every point finds its place in a heart
+  const neat = Math.max(0, Math.min(1, (q - 0.3) / 0.4));
+  for (let i = 0; i < 90; i++) {
+    const a = (i / 90) * Math.PI * 2;
+    const mx = Math.sin(a * 5 + f / 12) * 21;
+    const my = Math.cos(a * 7 + f / 15) * 17;
+    const hx = 16 * Math.sin(a) ** 3 * 1.15;
+    const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 1.05;
+    box(c, neat > 0.95 || i % 3 ? "#ef5f7d" : "#8f7cc0", 78 + mix(mx, hx, neat), 28 + mix(my, hy, neat), 2, 2);
+  }
+  if (neat === 1) heart(c, "#ef5f7d", f % 8 < 3 ? 69 : 71, f % 8 < 3 ? 19 : 20, f % 8 < 3 ? 4 : 3);
+};
+
+// 3: not sure what this feeling is, only that she misses him
+const missing: Scene = (c, f, q) => {
+  box(c, "#4a3f7c", 0, 0, W, 72);
+  for (let i = 0; i < 10; i++) box(c, "#443974", i * 16, 0, 7, 72);
+  box(c, "#2f2658", 0, 72, W, 18);
+  // the window, with the moon crossing it
+  box(c, "#fffaf0", 8, 8, 44, 40);
+  box(c, "#2a2358", 10, 10, 40, 36);
+  c.save();
+  c.beginPath();
+  c.rect(10, 10, 40, 36);
+  c.clip();
+  stars(c, f, 44);
+  moon(c, mix(12, 46, q), 24 - Math.round(Math.sin(q * Math.PI) * 5), 7);
+  c.restore();
+  box(c, "#fffaf0", 29, 10, 2, 36);
+  // the clock runs much too fast
+  oval(c, "#fffaf0", 70, 17, 9, 9);
+  for (let r = 0; r < 7; r++) box(c, "#2e1c15", 70 + Math.cos(f / 5) * r, 17 + Math.sin(f / 5) * r, 1, 1);
+  for (let r = 0; r < 4; r++) box(c, "#e2463a", 70 + Math.cos(f / 60) * r, 17 + Math.sin(f / 60) * r, 1, 1);
+  // her bed
+  box(c, "#7a4a3a", 10, 52, 5, 30);
+  box(c, "#fffaf0", 15, 62, 78, 12);
+  box(c, "#8f7cc0", 15, 72, 80, 8);
+  person(c, SHE, 58, 39, f, { sit: true, blush: true });
+  if (q < 0.7) frown(c, 58, 39);
+  // and the only thing on her mind
+  box(c, "#fffaf0", 78, 40, 3, 3);
+  box(c, "#fffaf0", 84, 34, 5, 4);
+  box(c, "#fffaf0", 94, 10, 58, 54);
+  box(c, "#fffaf0", 90, 15, 66, 44);
+  box(c, "#cfc4ea", 96, 14, 54, 46);
+  person(c, HE, 116, 17 + (f % 12 < 6 ? 0 : 1), f, { arms: "wave", blush: true });
+  for (let i = 0; i < 4; i++) heart(c, "#ef5f7d", 99 + ((i * 41) % 46), 52 - loop(f * 0.5 + i * 10, 38));
+};
+
+// 4: trippin', she falls and falls, and lands safe in his arms
+const safe: Scene = (c, f, q) => {
+  if (q < 0.45) {
+    // the hole: rings rushing outwards past her
+    box(c, "#2a2358", 0, 0, W, H);
+    const rings = ["#51448c", "#a27ab6", "#3b3170", "#ef5f7d", "#2a2358"];
+    const sizes = Array.from({ length: 10 }, (_, i) => ({ r: loop(i * 11 + f * 1.4, 110) + 2, color: rings[i % 5] }));
+    sizes
+      .sort((a, b) => b.r - a.r)
+      .forEach(({ r, color }) => oval(c, color, 80 + Math.sin(f / 9 + r / 14) * 7, 45 + Math.cos(f / 9 + r / 14) * 4, r, Math.max(1, Math.round(r * 0.62))));
+    const x = 73 + Math.sin(f / 5) * 12;
+    const y = mix(4, 34, q / 0.45) + Math.sin(f / 4) * 2;
+    person(c, SHE, x, y, f, { arms: f % 16 < 8 ? "up" : "out", walk: true, blush: true });
+    // stars around her dizzy head
+    for (let i = 0; i < 4; i++) {
+      const a = f * 0.25 + (i * Math.PI) / 2;
+      sparkle(c, x + 7 + Math.cos(a) * 14, y - 1 + Math.sin(a) * 3, (f + i) % 4 < 2);
+    }
+    return;
+  }
+  // a storm outside, and a warm circle that nothing gets into
+  bands(c, ["#2b3350", "#3a4568", "#4a577e", "#5c6a92"], 78);
+  box(c, "#252c46", 0, 78, W, 12);
+  if (f % 50 < 3) [[18, 0], [14, 9], [19, 16], [13, 25]].forEach(([x, y]) => box(c, "#ffe9a8", x, y, 4, 10));
+  for (let i = 0; i < 60; i++) box(c, "#b4c2e2", loop(i * 37 - f, W), loop(i * 23 + f * 5, 94) - 4, 1, 4);
+  const open = Math.min(1, (q - 0.45) / 0.12);
+  const r = Math.round(mix(12, 40, open)) + (f % 12 < 6 ? 0 : 1);
+  oval(c, "#ffd98a", 80, 46, r + 2, r + 2);
+  oval(c, "#ffc79a", 80, 46, r, r);
+  oval(c, "#ffe0b8", 80, 46, r - 6, r - 6);
+  // the last bit of the fall, then he has her
+  person(c, HE, 66, 36, f, { blush: true });
+  person(c, SHE, 81, mix(12, 36, (q - 0.45) / 0.06), f, { blush: true, hearts: q > 0.85 });
+  if (q > 0.52) {
+    box(c, "#cdd6ee", 76, 53, 20, 5);
+    box(c, "#ffd8bf", 93, 53, 4, 5);
+    for (let i = 0; i < 3; i++) {
+      const up = loop(f * 0.5 + i * 9, 27);
+      heart(c, "#ef5f7d", 60 + i * 17 + Math.sin(up / 4) * 2, 34 - up, i === 1 ? 2 : 1);
+    }
+  }
+};
+
+// 5: "right here": the lights go low and they dance
+const slowDance: Scene = (c, f, q) => {
+  bands(c, ["#231a40", "#33265a", "#4b3673", "#6a4a8a"], 72);
+  box(c, "#2a1f4c", 0, 72, W, 18);
+  // little lights along the ceiling
+  for (let i = 0; i < 16; i++) box(c, (i + (f >> 3)) % 3 ? "#ffd98a" : "#ef5f7d", i * 10 + 3, 5 + Math.round(Math.sin(i * 0.8) * 2), 3, 3);
+  // a pool of light on the floor
+  for (let j = 0; j < 72; j++) {
+    c.fillStyle = "rgba(255, 233, 184, 0.13)";
+    c.fillRect(74 - Math.round(j * 0.55), j, 12 + Math.round(j * 1.1), 1);
+  }
+  oval(c, "#8a6aa8", 80, 78, 48, 8);
+  oval(c, "#a583ba", 80, 78, 36, 5);
+  // they circle each other, closer and closer
+  const a = f * 0.09;
+  const gap = mix(26, 11, q * 1.3);
+  const dancers = [
+    { look: HE, a, step: 0 },
+    { look: SHE, a: a + Math.PI, step: 3 },
+  ].sort((m, n) => Math.sin(m.a) - Math.sin(n.a));
+  dancers.forEach(({ look, a: at, step }) =>
+    person(c, look, 73 + Math.cos(at) * gap, 36 + Math.sin(at) * 4, f + step, { walk: true, arms: "wave", blush: true, hearts: q > 0.7 }),
+  );
+  for (let i = 0; i < 7; i++) heart(c, i % 2 ? "#ef5f7d" : "#ffd98a", (i * 43 + 9) % W, 80 - loop(f * 0.5 + i * 15, 86), i % 3 ? 1 : 2);
+};
+
+// 6: the sun tries to come up. She pulls the moon back: just one more night.
+const oneMoreNight: Scene = (c, f, q) => {
+  // dawn climbs, then sinks away again
+  const dawn = q < 0.4 ? q / 0.4 : q < 0.7 ? 1 - (q - 0.4) / 0.3 : 0;
+  bands(c, NIGHT, 74);
+  const edge = Math.round(74 - dawn * 58);
+  c.save();
+  c.beginPath();
+  c.rect(0, edge, W, 74 - edge);
+  c.clip();
+  bands(c, ["#8f7cc0", "#d493b8", "#ffab98", "#ffc79a", "#ffe0a8"], 74);
+  c.restore();
+  stars(c, f, Math.max(6, edge - 8));
+  oval(c, "#fff1d6", 132, Math.round(mix(94, 54, dawn)), 13, 13);
+  const my = Math.round(mix(18, 40, dawn));
+  moon(c, 40, my, 13);
+  skyline(c, "#2f2660", dawn > 0.6 ? "#8f7cc0" : "#ffd98a", 74, f);
+  box(c, "#6f5ca6", 0, 74, W, 3);
+  box(c, "#241d4a", 0, 77, W, 13);
+  const pulling = q > 0.4 && q < 0.7;
+  if (q > 0.36 && q < 0.72) {
+    // the string from her hand to the moon
+    for (let i = 0; i <= 40; i++) box(c, "#ef5f7d", mix(50, 72, i / 40), mix(my + 6, 44, i / 40), 1, 1);
+  }
+  person(c, SHE, 76 + (pulling && f % 6 < 3 ? 1 : 0), 36, f, { arms: q > 0.36 && q < 0.72 ? "up" : "down", blush: true, hearts: q > 0.8 });
+  person(c, HE, mix(112, 96, (q - 0.6) * 4), 36, f, { blush: true, hearts: q > 0.8 });
+  if (q < 0.36 && dawn > 0.4) frown(c, 76, 36);
+  if (q > 0.76) heart(c, "#ef5f7d", 83, 10 + Math.round(Math.sin(f / 5) * 2), 4);
+};
+
+// ---- "TEAM TOMODACHI (KR Remix)" ----
+const STAR: Look = { hair: "#1f1626", top: "#ffd23f", legs: "#3f5596", long: false };
+const FRIENDS: Look[] = [
+  { hair: "#f5d36a", top: "#ef5f7d", legs: "#34435e", long: false },
+  { hair: "#ff8fab", top: "#fffaf0", legs: "#5b6fa6", long: true },
+  { hair: "#5a3226", top: "#8f7cc0", legs: "#2e2a3a", long: false },
+];
+const BULLY: Look = { hair: "#3a3d47", top: "#6b7280", legs: "#4a4f5c", long: false };
+
+const mic = (c: Ctx, x: number, y: number) => {
+  box(c, "#e8e8ee", x, y, 5, 5);
+  box(c, "#3a333b", x + 1, y + 5, 3, 5);
+};
+const neonStreet = (c: Ctx, f: number, slide = 0) => {
+  bands(c, ["#12283f", "#17395a", "#1f5f78", "#2b8c96"], 74);
+  const signs = ["#ef5f7d", "#ffd23f", "#5fe0d6", "#ff8fab"];
+  for (let i = 0; i < 8; i++) {
+    const x = loop(i * 26 - slide, 208) - 26;
+    const h = 34 + ((i * 17) % 26);
+    box(c, i % 2 ? "#0d1d30" : "#14283f", x, 74 - h, 24, h);
+    // some signs flicker
+    if ((f + i * 9) % 40 > 3) box(c, signs[i % 4], x + 4, 80 - h, 5, 16);
+    for (let k = 0; k < 4; k++) box(c, (i + k) % 3 ? "#ffe9a8" : "#2f4a63", x + 13 + (k % 2) * 5, 81 - h + (k >> 1) * 7, 3, 3);
+  }
+  box(c, "#0d1625", 0, 74, W, 16);
+};
+
+// 1: a row of bullies, and one verse that knocks them over like dominoes
+const dominoes: Scene = (c, f) => {
+  neonStreet(c, f);
+  const t = loop(f, 84);
+  const go = t - 22;
+  // the verse, as rings of sound
+  for (let i = 0; i < 3; i++) {
+    const x = 38 + go * 5 - i * 9;
+    if (go > 0 && x > 36 && x < W) box(c, ["#ffd23f", "#ef5f7d", "#5fe0d6"][i], x, 42 - i * 2, 3, 20 + i * 4);
+  }
+  for (let i = 4; i >= 0; i--) {
+    const x = 58 + i * 19;
+    const fall = t > 72 ? 1 - (t - 72) / 12 : Math.min(1, Math.max(0, (go - 4 - i * 4) / 5));
+    c.save();
+    c.translate(x + 7, 78);
+    c.rotate((fall * fall * Math.PI) / 2);
+    person(c, BULLY, -7, -41, f + i * 7, { arms: fall > 0 && fall < 1 ? "up" : "down" });
+    frown(c, -7, -41);
+    box(c, "#2e1c15", -4, -36, 4, 1);
+    box(c, "#2e1c15", 1, -36, 4, 1);
+    c.restore();
+  }
+  person(c, STAR, 18, 37 - (f % 6 < 3 ? 0 : 1), f, { talk: t > 14 && t < 60, arms: go > 0 && t < 72 ? "out" : "down" });
+  mic(c, 33, 42);
+};
+
+// 2: the crew drops in, one friend at a time
+const assemble: Scene = (c, f, q) => {
+  neonStreet(c, f, f * 0.5);
+  const spots = [72, 48, 96, 120];
+  [STAR, ...FRIENDS].forEach((look, i) => {
+    const t = (q - i * 0.16) / 0.05;
+    if (t <= 0) return;
+    const hop = t > 1 && f % 6 < 3 ? 3 : 0;
+    const y = mix(-44, 37, t);
+    person(c, look, spots[i], y - hop, f + i * 5, { arms: t < 1 ? "up" : (["wave", "up", "wave", "out"] as const)[(i + (f >> 4)) % 4], talk: i === (f >> 4) % 4 });
+    // dust when they land
+    if (t > 1 && t < 3) {
+      box(c, "#cfe0f5", spots[i] - 6 - t * 2, 77, 5, 2);
+      box(c, "#cfe0f5", spots[i] + 15 + t * 2, 77, 5, 2);
+    }
+  });
+  // one light per friend, filling up
+  for (let i = 0; i < 4; i++) box(c, q > i * 0.16 + 0.05 ? "#ffd23f" : "#2f4a63", 62 + i * 10, 84, 6, 3);
+};
+
+// 3: friends in two cities. The crew walks from Seoul to Tokyo.
+const twoCities: Scene = (c, f, q) => {
+  bands(c, ["#3a2f70", "#7a4a96", "#c9608f", "#ff9a76", "#ffd0a0"], 70);
+  const shift = Math.round(mix(0, 150, q));
+  const tower = (x: number, colors: string[]) =>
+    // [half width, height] of each part, from the top
+    [[1, 12], [3, 5], [2, 9], [8, 4], [4, 9], [6, 8], [9, 9]].reduce((y, [half, h], i) => {
+      box(c, colors[i % 2], x - half, y, half * 2, h);
+      return y + h;
+    }, 14);
+  // N Seoul Tower on its hill
+  box(c, "#e8eef5", 34 - shift, 12, 2, 16);
+  oval(c, "#cfd8e4", 35 - shift, 33, 9, 5);
+  box(c, "#5fe0d6", 27 - shift, 33, 16, 2);
+  box(c, "#e8eef5", 32 - shift, 37, 6, 22);
+  oval(c, "#3f6f5c", 35 - shift, 78, 46, 22);
+  // the sea in between, and the tower on the other side
+  tower(262 - shift, ["#e2463a", "#fffaf0"]);
+  for (let i = 0; i < 4; i++) box(c, "#4a3670", 205 + i * 26 - shift, 48 + ((i * 7) % 13), 18, 30);
+  box(c, "#3f5596", 0, 68, W, 22);
+  for (let i = 0; i < 16; i++) box(c, i % 3 ? "#6f8fd0" : "#ffd0a0", loop(i * 27 - f, W), 82 + ((i * 3) % 7), 7, 1);
+  // the bridge
+  box(c, "#e8eef5", 0, 74, W, 4);
+  for (let i = 0; i < 6; i++) box(c, "#b4c2d6", loop(i * 32 - shift * 3, 192) - 20, 78, 4, 12);
+  [FRIENDS[2], FRIENDS[1], STAR, FRIENDS[0]].forEach((look, i) =>
+    person(c, look, 26 + i * 27, 33 - ((f + i * 2) % 6 < 3 ? 0 : 1), f + i * 2, { walk: true, arms: (i + (f >> 4)) % 3 ? "down" : "wave", talk: i === (f >> 4) % 4 }),
+  );
+};
+
+// 4: "guarantee of God": the clouds open and the light picks one
+const chosen: Scene = (c, f, q) => {
+  bands(c, ["#1b2340", "#27345c", "#374a7a", "#4d6596"], 90);
+  const open = Math.min(1, q * 2.2);
+  const half = mix(1, 26, open);
+  for (let y = 0; y < 82; y++) {
+    const w = Math.round(half * (0.55 + y / 120));
+    box(c, "#8f8a78", 80 - w, y, w * 2, 1);
+    box(c, "#d9bf74", 80 - Math.round(w * 0.75), y, Math.round(w * 1.5), 1);
+    box(c, "#ffe9a8", 80 - Math.round(w * 0.45), y, Math.round(w * 0.9), 1);
+  }
+  // clouds sliding apart
+  for (let i = 0; i < 4; i++) {
+    const away = open * 30 + i * 18;
+    [80 - away - 20, 80 + away + 20].forEach((x) => {
+      oval(c, "#cfd8ea", x, 9 + (i % 2) * 5, 17, 7);
+      oval(c, "#fffaf0", x, 6 + (i % 2) * 5, 14, 5);
+    });
+  }
+  oval(c, "#2a2f55", 80, 86, 62, 8);
+  const rise = mix(0, 9, (q - 0.35) * 2.5) + Math.sin(f / 7) * (q > 0.4 ? 1.5 : 0);
+  const y = 41 - rise;
+  if (q > 0.5) {
+    for (let i = 0; i < 14; i++) box(c, "#ffd23f", 80 + Math.cos((i / 14) * Math.PI * 2) * 11, y - 6 + Math.sin((i / 14) * Math.PI * 2) * 3, 2, 1);
+  }
+  person(c, STAR, 73, y, f, { arms: q > 0.35 ? "out" : "down", talk: f % 40 < 26 });
+  if (q > 0.35) mic(c, 96, y + 9);
+  for (let i = 0; i < 9; i++) sparkle(c, 56 + ((i * 19) % 50), 78 - loop(f * 0.6 + i * 12, 76), (f + i) % 8 < 4);
+};
+
+// 5: the whole team on stage, and everybody jumps
+const onStage: Scene = (c, f, q) => {
+  box(c, "#140f22", 0, 0, W, H);
+  // the lights sweep across
+  ["#ef5f7d", "#5fe0d6", "#ffd23f", "#8f7cc0"].forEach((color, i) => {
+    const swing = Math.sin(f / 10 + i * 1.6) * 30;
+    c.globalAlpha = 0.45;
+    for (let y = 0; y < 66; y += 1) box(c, color, 20 + i * 40 + (swing * y) / 66 - 2 - y / 9, y, 4 + Math.round(y / 4.5), 1);
+    c.globalAlpha = 1;
+    box(c, "#3a333b", 16 + i * 40, 0, 9, 4);
+  });
+  // speakers and stage
+  const thump = f % 6 < 2 ? 1 : 0;
+  [2, 136].forEach((x) => {
+    box(c, "#2a2338", x, 24, 22, 42);
+    [34, 52].forEach((y) => {
+      oval(c, "#5b5470", x + 11, y, 7 + thump, 7 + thump);
+      oval(c, "#140f22", x + 11, y, 4, 4);
+    });
+  });
+  box(c, "#4b3f76", 0, 64, W, 26);
+  for (let i = 0; i < 20; i++) box(c, (i + (f >> 1)) % 4 ? "#6f5ca6" : "#ffd23f", i * 8 + 2, 66, 4, 2);
+  [FRIENDS[0], STAR, FRIENDS[1], FRIENDS[2]].forEach((look, i) => {
+    const jump = Math.round(Math.abs(Math.sin(f / 4 + (i % 2) * 0.8)) * mix(3, 9, q));
+    person(c, look, 32 + i * 27, 24 - jump, f + i, { arms: i % 2 ? "up" : "wave", talk: true });
+  });
+  // the crowd, hands in the air
+  for (let i = 0; i < 15; i++) {
+    const y = 80 - Math.round(Math.abs(Math.sin(f / 4 + i * 0.9)) * 4);
+    const x = i * 11 - 1;
+    box(c, "#1d1630", x, y, 9, 14);
+    box(c, "#1d1630", x + (i % 2 ? 0 : 7), y - 7, 2, 9);
+    box(c, "#3a2f55", x + 1, y, 7, 1);
+  }
+  // confetti for the ending
+  if (q > 0.4)
+    for (let i = 0; i < 34; i++)
+      box(c, ["#ef5f7d", "#ffd23f", "#5fe0d6", "#fffaf0"][i % 4], loop(i * 37 + Math.sin(f / 6 + i) * 4, W), loop(i * 23 + f * 1.4, 96) - 4, 2, (f + i) % 6 < 3 ? 2 : 1);
+};
+
 // Any song without its own film gets dancing bars and a heart.
 const bars: Scene = (c, f) => {
   box(c, "#1f1626", 0, 0, W, H);
@@ -736,6 +1116,8 @@ const FILMS: Partial<Record<string, Scene[]>> = {
   "ghe-iu-dau": [mirror, ride, compliments, diamonds, sunrise],
   "simp-gai-808": [lookDown, herEyes, heart808, carrying, eyeToEye],
   loop: [goingRound, holdingOn, blueCloud, letMeKnow, together],
+  "mot-dem-nua": [mayI, truth, missing, safe, slowDance, oneMoreNight],
+  "team-tomodachi": [dominoes, assemble, twoCities, chosen, onStage],
 };
 
 const drawFilm = (c: Ctx, film: Scene[], time: number, duration: number, still: boolean) => {

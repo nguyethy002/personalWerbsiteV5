@@ -1,6 +1,7 @@
 // Songs I love. Each one is a record on the shelf.
 // note: what the song means to me, in my own words.
-// line: at most ONE short favorite line (never the whole lyrics).
+// line: one short favorite line, two at most (never the whole lyrics).
+//   \n starts the second line.
 // take: optional recording of me singing it, from my singing booth.
 // youtube: the id of the OFFICIAL video (from the artist's or label's channel),
 //   played in an embed so the music stays on YouTube.
@@ -58,6 +59,26 @@ export const SONGS: Song[] = [
     accent: "#ff9a76",
     line: "I cannot let you go, why you u sầu? Babe, let me know",
     youtube: "NEoFGaixiC8",
+  },
+  {
+    id: "mot-dem-nua",
+    title: "Chỉ Một Đêm Nữa Thôi",
+    artist: "RPT MCK (feat. tlinh)",
+    lang: "vi",
+    color: "#4b3f86",
+    accent: "#ffd98a",
+    line: "You make me feel safe, rằng mọi thứ sẽ okay khi ở trong vòng tay anh",
+    youtube: "5WkwBKu1le0",
+  },
+  {
+    id: "team-tomodachi",
+    title: "TEAM TOMODACHI (KR Remix)",
+    artist: "200, Koominjae, SIVAA, YOSI",
+    lang: "ko",
+    color: "#2b8c96",
+    accent: "#ffd23f",
+    line: "Bully, 싸가지 너네 다 짜침 다 나란히\nI'm talented to give a guarantee of God, my 하나님",
+    youtube: "j4_gC_E_Yu4",
   },
 ];
 

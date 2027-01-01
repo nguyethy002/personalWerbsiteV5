@@ -147,6 +147,7 @@ $serif: "Times New Roman", "Noto Serif", serif;
     font-family: $serif;
     font-size: 1.15rem;
     font-style: italic;
+    white-space: pre-line; // a quote can have two lines
   }
   .rc-note {
     margin: 1rem 0 0;
@@ -220,7 +221,7 @@ $serif: "Times New Roman", "Noto Serif", serif;
 .rc-crate {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-  gap: 1.5rem 1rem;
+  gap: 3rem 1rem; // the open record peeks out without covering the row above
   margin-top: 2rem;
   padding: 2.2rem 1.2rem 1.2rem;
   border-radius: 10px;
@@ -277,8 +278,12 @@ $serif: "Times New Roman", "Noto Serif", serif;
   .rc-cover-title {
     font-size: 0.85rem;
   }
+  // one line, so a long list of artists never pushes the title into the picture
   .rc-cover-artist {
+    overflow: hidden;
     font-size: 0.7rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 }
 .rc-cover-title {
@@ -300,6 +305,14 @@ $serif: "Times New Roman", "Noto Serif", serif;
   outline-offset: 3px;
 }
 
+.rc-share {
+  margin-top: 2rem;
+  text-align: center;
+  p {
+    margin: 0 0 0.7rem;
+    font-weight: 700;
+  }
+}
 .rc-back {
   margin: 28px 0 8px;
   text-align: center;
@@ -320,6 +333,13 @@ $serif: "Times New Roman", "Noto Serif", serif;
   }
   .rc-crate {
     grid-template-columns: repeat(2, 1fr);
+  }
+  // small sleeves: two lines of title and one of artist under the picture
+  .rc-pick .rc-cover.has-art {
+    padding: 0 0.5rem 0.4rem;
+    gap: 0.1rem;
+    .rc-cover-title { font-size: 0.68rem; }
+    .rc-cover-artist { font-size: 0.65rem; }
   }
   .rc-stage {
     flex-direction: column;

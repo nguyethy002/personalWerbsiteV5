@@ -246,9 +246,131 @@ const LoopLabel = () => (
   </g>
 );
 
+// "Chỉ Một Đêm Nữa Thôi": on a rooftop under a huge moon, her hand on its way
+// to his.
+const OneMoreNightSleeve = () => (
+  <svg viewBox="0 3 100 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="on-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#2a2358" />
+        <stop offset="0.4" stopColor="#5a4a9a" />
+        <stop offset="0.66" stopColor="#b583b8" />
+      </linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#on-sky)" />
+    <circle cx="50" cy="29" r="25" fill="#ffd98a" opacity="0.25" />
+    <circle cx="50" cy="29" r="21" fill="#ffe9b8" />
+    <circle cx="43" cy="18" r="3" fill="#f5d08a" />
+    <circle cx="58" cy="15" r="2" fill="#f5d08a" />
+    <circle cx="51" cy="24" r="1.6" fill="#f5d08a" />
+    <g fill="#fffaf0">
+      <circle cx="9" cy="13" r="0.9" />
+      <circle cx="20" cy="22" r="0.7" />
+      <circle cx="16" cy="36" r="0.8" />
+      <circle cx="83" cy="12" r="0.9" />
+      <circle cx="92" cy="26" r="0.7" />
+      <circle cx="80" cy="34" r="0.8" />
+    </g>
+    <path d="M0 58V44h8v-6h10v10h8v10zM74 58V47h8v-9h9v6h9v14z" fill="#3a2f70" />
+    <path d="M11 42h2M11 46h2M85 42h2M85 46h2M94 48h2" stroke="#ffd98a" strokeWidth="2" />
+    <rect y="55" width="100" height="45" fill="#241d4a" />
+    <rect y="53" width="100" height="3" fill="#6f5ca6" />
+    {/* him */}
+    <path d="M25 54q0-14 8-14t8 14z" fill="#e6ecfa" />
+    <circle cx="33" cy="33" r="6.6" fill="#ffd8bf" />
+    <path d="M26.2 33q-.7-9 6.8-9t6.8 9q-3-4.4-6.8-4.4T26.2 33z" fill="#2e1c15" />
+    <ellipse cx="36.8" cy="35" rx="1.4" ry="0.9" fill="#ff8f8f" />
+    <path d="M32 36.4q1.6 1.1 3.2 0" stroke="#7a2e24" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+    <path d="M39 46l5 6" stroke="#e6ecfa" strokeWidth="3.4" strokeLinecap="round" />
+    <circle cx="45.6" cy="52.4" r="1.9" fill="#ffd8bf" />
+    {/* her */}
+    <path d="M60 33h14v14H60z" fill="#1f1626" />
+    <path d="M59 54q0-14 8-14t8 14z" fill="#ef5f7d" />
+    <circle cx="67" cy="33" r="6.6" fill="#ffd8bf" />
+    <path d="M60.2 34q-.7-10 6.8-10t6.8 10q-3-5.4-6.8-5.4T60.2 34z" fill="#1f1626" />
+    <ellipse cx="63.4" cy="35" rx="1.4" ry="0.9" fill="#ff8f8f" />
+    <path d="M65 36.4q1.6 1.1 3.2 0" stroke="#7a2e24" strokeWidth="0.9" fill="none" strokeLinecap="round" />
+    <path d="M61 46l-6 6" stroke="#ef5f7d" strokeWidth="3.4" strokeLinecap="round" />
+    <circle cx="53" cy="52.4" r="1.9" fill="#ffd8bf" />
+    <path d={HEART} transform="translate(49.5 43) scale(.9)" fill="#ef5f7d" />
+  </svg>
+);
+
+// the record label: the moon, and one small heart next to it
+const OneMoreNightLabel = () => (
+  <g>
+    <circle cx="100" cy="100" r="36" fill="#4b3f86" />
+    <path d="M94 73a28 28 0 1 0 31 38 23 23 0 0 1-31-38z" fill="#ffe9b8" />
+    <path d={HEART} transform="translate(116 90) scale(1.7)" fill="#ef5f7d" />
+    <circle cx="106" cy="76" r="1.4" fill="#fffaf0" />
+    <circle cx="128" cy="105" r="1.2" fill="#fffaf0" />
+  </g>
+);
+
+// "TEAM TOMODACHI": four friends on a neon street, one light from above.
+const CREW = [
+  { x: 20, hair: "#f5d36a", top: "#ef5f7d" },
+  { x: 80, hair: "#2e1c15", top: "#8f7cc0" },
+  { x: 38, hair: "#ff8fab", top: "#fffaf0" },
+  { x: 61, hair: "#1f1626", top: "#ffd23f" },
+];
+
+const TeamSleeve = () => (
+  <svg viewBox="0 3 100 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="tt-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#12283f" />
+        <stop offset="0.65" stopColor="#2b8c96" />
+      </linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#tt-sky)" />
+    {/* buildings and their signs */}
+    <path d="M0 60V18h14v10h10v32zM76 60V24h9V12h15v48z" fill="#0d1d30" />
+    <rect x="3" y="22" width="5" height="16" rx="1" fill="#ef5f7d" />
+    <rect x="15" y="32" width="6" height="6" rx="1" fill="#ffd23f" />
+    <rect x="91" y="16" width="5" height="18" rx="1" fill="#5fe0d6" />
+    <rect x="79" y="28" width="7" height="5" rx="1" fill="#ff8fab" />
+    {/* the light */}
+    <path d="M54 0h14l11 62H43z" fill="#ffe9a8" opacity="0.4" />
+    <rect y="58" width="100" height="42" fill="#0d1d30" />
+    {CREW.map(({ x, hair, top }) => (
+      <g key={x} transform={`translate(${x} 0)`}>
+        <path d="M-9 60q0-18 9-18t9 18z" fill={top} />
+        <circle cy="35" r="7" fill="#ffd8bf" />
+        <path d="M-7.3 35q-.8-9.6 7.3-9.6T7.3 35q-3-4.6-7.3-4.6T-7.3 35z" fill={hair} />
+        <circle cx="-2.6" cy="35.4" r="0.9" fill="#2e1c15" />
+        <circle cx="2.6" cy="35.4" r="0.9" fill="#2e1c15" />
+        <path d="M-2 38.2q2 2.2 4 0z" fill="#7a2e24" />
+      </g>
+    ))}
+    {/* the one with the microphone */}
+    <path d="M68 49l6-15" stroke="#ffd23f" strokeWidth="4" strokeLinecap="round" />
+    <circle cx="74.5" cy="32" r="2.2" fill="#ffd8bf" />
+    <path d="M74.5 31v-5" stroke="#3a333b" strokeWidth="2.4" strokeLinecap="round" />
+    <circle cx="74.5" cy="23" r="3.2" fill="#e8e8ee" />
+  </svg>
+);
+
+// the record label: a microphone and four little stars, one for each friend
+const STAR = "M0-5 1.5-1.6 5-1.3 2.3 1 3.2 4.6 0 2.6-3.2 4.6-2.3 1-5-1.3-1.5-1.6z";
+const TeamLabel = () => (
+  <g>
+    <circle cx="100" cy="100" r="36" fill="#2b8c96" />
+    <path d="M100 108v17" stroke="#12283f" strokeWidth="7" strokeLinecap="round" />
+    <circle cx="100" cy="82" r="10" fill="#e8e8ee" />
+    <path d="M91 79h18M91 85h18M97 73v18M103 73v18" stroke="#9aa4b0" strokeWidth="1.2" />
+    <path d={STAR} transform="translate(77 92)" fill="#ffd23f" />
+    <path d={STAR} transform="translate(123 92)" fill="#ef5f7d" />
+    <path d={STAR} transform="translate(82 113)" fill="#fffaf0" />
+    <path d={STAR} transform="translate(118 113)" fill="#ff8fab" />
+  </g>
+);
+
 export const ART: Partial<Record<string, { sleeve: () => JSX.Element; label: () => JSX.Element }>> = {
   "nguoi-im-lang": { sleeve: QuietTalkativeSleeve, label: QuietTalkativeLabel },
   "ghe-iu-dau": { sleeve: SweetheartSleeve, label: SweetheartLabel },
   "simp-gai-808": { sleeve: BigEyesSleeve, label: BigEyesLabel },
   loop: { sleeve: LoopSleeve, label: LoopLabel },
+  "mot-dem-nua": { sleeve: OneMoreNightSleeve, label: OneMoreNightLabel },
+  "team-tomodachi": { sleeve: TeamSleeve, label: TeamLabel },
 };
