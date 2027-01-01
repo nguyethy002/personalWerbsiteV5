@@ -314,8 +314,11 @@ $serif: "Times New Roman", "Noto Serif", serif;
   }
 }
 .rc-back {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  justify-content: center;
   margin: 28px 0 8px;
-  text-align: center;
   a {
     font-weight: 700;
     color: #7a2e24;

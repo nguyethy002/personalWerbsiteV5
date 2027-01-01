@@ -125,6 +125,7 @@ const Records = () => {
       </div>
 
       <p className="rc-back">
+        <Link to="/books/singing">🎤 Hear me sing</Link>
         <Link to="/books">📚 Back to my bookshelf</Link>
       </p>
     </div>

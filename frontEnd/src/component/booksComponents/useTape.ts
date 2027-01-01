@@ -79,6 +79,14 @@ export function useTape() {
     else a.pause();
   }, []);
 
+  // jump to a spot, 0 at the start and 1 at the end
+  const seek = useCallback((to: number) => {
+    const a = el.current;
+    if (!a?.duration) return;
+    a.currentTime = to * a.duration;
+    setProgress(to);
+  }, []);
+
   const stop = useCallback(() => {
     const a = el.current;
     if (a) { a.pause(); a.currentTime = 0; }
@@ -91,5 +99,5 @@ export function useTape() {
     if (el.current) el.current.playbackRate = r;
   }, []);
 
-  return { state, progress, rate, setRate, play, toggle, stop, level };
+  return { state, progress, rate, setRate, play, toggle, seek, stop, level };
 }

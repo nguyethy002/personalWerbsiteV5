@@ -19,5 +19,6 @@ export { default as Prints } from "./printsComponents/Prints";
 export { default as TeaNotebook } from "./notebookComponents/TeaNotebook";
 export { default as Books } from "./booksComponents/Books";
 export { default as Records } from "./recordsComponents/Records";
+export { default as Singing } from "./singingComponents/Singing";
 export { default as PageChange } from "./PageChange";
 export { default as NotFound } from "./NotFound";

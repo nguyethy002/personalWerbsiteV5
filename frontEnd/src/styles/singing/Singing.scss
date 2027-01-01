@@ -1,0 +1,105 @@
+// My voice memos (Singing.tsx): a black page with my name and a white player.
+
+.sg-page {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  padding: 5rem 1.25rem;
+  background: #000;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #fff;
+  h1 {
+    margin: 0;
+    font-size: 3.25rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    margin: 0.8rem 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-align: center;
+    color: #b5b5b5;
+  }
+}
+.sg-take {
+  width: min(20rem, 100%);
+}
+.sg-player {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  height: 3.4rem;
+  padding: 0 1.4rem 0 0.4rem;
+  border-radius: 999px;
+  background: #f1f3f4;
+  color: #000;
+  button {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.65rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    &:hover { background: #dfe2e4; }
+    &:focus-visible { outline: 2px solid #000; }
+  }
+  svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+  }
+}
+.sg-time {
+  flex: none;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.sg-player input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem; // easy to tap, the line itself is thin
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(90deg, #000 var(--at), #b9bdc1 var(--at)) center / 100% 4px no-repeat;
+  cursor: pointer;
+  &:disabled { cursor: default; }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #000;
+  }
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: #000;
+  }
+  &:disabled::-webkit-slider-thumb { opacity: 0; }
+  &:disabled::-moz-range-thumb { opacity: 0; }
+  &:focus-visible {
+    outline: 2px solid #000;
+    border-radius: 4px;
+  }
+}
+.sg-back {
+  position: fixed;
+  bottom: calc(1.4rem + env(safe-area-inset-bottom));
+  padding: 0.5rem;
+  font-size: 0.85rem;
+  color: #a8a8a8;
+  &:hover { color: #fff; }
+}

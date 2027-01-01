@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import Icon from "./Icon";
 import "../styles/Sidebar.sass";
 import { NAV_ITEMS } from "./navItems";
@@ -12,6 +12,9 @@ import { PLACES } from "./map/places";
 const Header = () => {
   const [mapOpen, setMapOpen] = useState(false);
   const closeMap = useCallback(() => setMapOpen(false), []);
+  // the voice memo page is just black, with its own way back
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/books/singing")) return null;
 
   return (
     <>
