@@ -53,9 +53,10 @@ export const sideProjectList: ProjectItem[] = [
   {
     title: "Anime Dashboard",
     summary:
-      "Anime stats and rankings: my final project for a front-end engineering class.",
-    tags: ["Front end", "Class project"],
+      "Look up any anime: scores, rankings, characters and what to watch next. It began as a class project in 2020, and I remade it in 2027.",
+    tags: ["React", "TypeScript", "AniList API"],
     image: AnimeImage,
-    href: "https://final-project-cs410p-93e67.web.app/",
+    // the ending skips any copy of the 2020 version a browser still has saved
+    href: "https://final-project-cs410p-93e67.web.app/?from=tea",
   },
 ];
